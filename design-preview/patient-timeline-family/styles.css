@@ -1,0 +1,12 @@
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#292929;--van-primary-color:#333;--van-nav-bar-icon-color:#333;--van-nav-bar-text-color:#333;--van-cell-font-size:18px;--van-cell-line-height:28px;--van-cell-label-font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:#ececec}[v-cloak]{display:none}
+.phone{position:relative;width:414px;max-width:100%;height:min(920px,calc(100dvh - 40px));margin:20px auto;overflow:hidden;border:1px solid #ccc;border-radius:28px;background:#fafafa;transform:translateZ(0);isolation:isolate}
+.patient-frame{display:block;width:100%;height:100%;border:0;filter:grayscale(1)}
+.phone .van-popup,.phone .van-overlay{position:absolute}
+.report-page{width:100%;height:100%;display:flex;flex-direction:column;background:#f5f5f5}
+.report-page .van-nav-bar{flex:none;padding-top:env(safe-area-inset-top)}
+.report-page .van-nav-bar__left{min-width:70px;min-height:52px}
+.report-page .van-nav-bar__title{font-size:20px}.report-page .van-nav-bar__text{font-size:16px}
+.report-list{margin:16px;border:1px solid #ddd;border-radius:16px;overflow:hidden}.report-list .van-cell{padding:18px 14px;min-height:80px;align-items:center}
+.report-image{flex:1;min-height:0;overflow:auto;padding:16px 12px max(16px,env(safe-area-inset-bottom))}.report-image img{display:block;width:100%;height:auto;background:#fff;border:1px solid #ddd}
+@media(max-width:480px){body{background:#fafafa}.phone{width:100%;height:100dvh;margin:0;border:0;border-radius:0}}

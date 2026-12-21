@@ -1,0 +1,22 @@
+.cross-relations {
+  margin-top: 5px;
+  border-top: 1px solid #e1e7f1;
+  color: #405579;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.cross-relations > summary {
+  padding: 6px 4px;
+  color: #354ca1;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cross-relations > summary:focus-visible { outline: 2px solid #7868df; outline-offset: 1px; }
+.cross-relations-body { max-height: 320px; overflow: auto; overscroll-behavior: contain; }
+.cross-relation-group { margin: 0; padding: 5px 4px 8px; }
+.cross-relation-group + .cross-relation-group { border-top: 1px solid #e8edf5; }
+.cross-relation-group strong { display: block; font-size: 11px; color: #344767; }
+.cross-relation-group p { margin: 3px 0 5px; color: #60708a; font-size: 11px; }
+.cross-relation-group a { display: block; padding: 4px 5px; border-radius: 4px; color: #354ca1; text-decoration: none; overflow-wrap: anywhere; }
+.cross-relation-group a:hover { background: #edf0ff; text-decoration: underline; }
+.cross-relation-group a:focus-visible { outline: 2px solid #7868df; outline-offset: -2px; }

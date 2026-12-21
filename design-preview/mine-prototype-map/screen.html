@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>华溯问康 · 患者端</title>
+  <style>
+    html, body { margin: 0; background: #eaf3fb; }
+    iframe { display: block; width: 100%; height: 100dvh; border: 0; }
+    p { padding: 16px; color: #18365a; }
+  </style>
+</head>
+<body>
+  <iframe id="patient" title="患者端原型" credentialless></iframe>
+  <p id="error" role="alert" hidden></p>
+  <script type="module">
+    import {getScreen, showScreen} from './open-screen.mjs';
+    import {shareLink} from './review-board.mjs';
+
+    const frame = document.querySelector('#patient');
+    const view = new URLSearchParams(location.search).get('view') || 'enrolled';
+    const screen = await getScreen(view);
+    if (screen) document.title = [screen.title, screen.status, '患者端'].filter(Boolean).join(' · ');
+
+    frame.addEventListener('load', async () => {
+      const doc = frame.contentDocument;
+      if (!doc?.location.pathname.endsWith('/patient.html')) return;
+      try {
+        await showScreen(frame, screen);
+        document.documentElement.dataset.opened = view;
+      } catch (error) {
+        const message = document.querySelector('#error');
+        message.textContent = error.message;
+        message.hidden = false;
+      }
+    });
+
+    const patientURL = shareLink('../../patient.html');
+    if (screen?.patientId) patientURL.searchParams.set('patient', screen.patientId);
+    if (screen && !screen.patientId) patientURL.searchParams.set('previewState', screen.account || 'enrolled');
+    patientURL.hash = screen?.hash || 'mine';
+    if (screen) frame.src = patientURL.href;
+  </script>
+</body>
+</html>

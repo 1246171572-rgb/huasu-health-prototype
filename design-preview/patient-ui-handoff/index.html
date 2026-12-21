@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>患者端高保真原型</title>
+  <style>
+    :root { font: 18px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; color: #20417d; background: #f2f7fd; }
+    body { margin: 0; }
+    main { max-width: 900px; margin: 0 auto; padding: 28px 16px; }
+    h1 { margin: 0 0 18px; font-size: 26px; }
+    h2 { margin: 0; font-size: 20px; }
+    section { margin-bottom: 14px; padding: 16px; background: #fff; border: 1px solid #e0ebf8; border-radius: 24px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    a { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: 6px 14px; color: #075ba7; background: #eef7ff; border: 1px solid #d8eafe; border-radius: 12px; text-decoration: none; }
+    a:hover { background: #d8eafe; }
+    a:focus-visible { outline: 2px solid #0083e6; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>患者端高保真原型</h1>
+    <div id="scenes"></div>
+  </main>
+  <script type="module">
+    const modules = [['问康', 'home'], ['养护', 'management'], ['打卡', 'education'], ['商城', 'services'], ['我的', 'mine']];
+    const scenes = [
+      ['游客／未注册', 'visitor', [...modules, ['注册界面', 'register']]],
+      ['已注册／未登录', 'signed-out', [...modules, ['登录界面', 'login']]],
+      ['已登录／基线待填写／暂无个人方案', 'no-plan', [...modules, ['基线问卷', 'baseline-form']]],
+      ['已入组／李淑芬', 'enrolled', [...modules, ['个人方案', 'plan/contents'], ['执行计划', 'plan/execution'], ['随访计划', 'plan/followup']]],
+    ];
+    for (const [title, state, pages] of scenes) {
+      const section = document.createElement('section');
+      const heading = document.createElement('h2');
+      heading.textContent = title;
+      const nav = document.createElement('nav');
+      nav.setAttribute('aria-label', title);
+      for (const [label, route] of pages) {
+        const link = document.createElement('a');
+        link.textContent = label;
+        link.href = route.startsWith('plan/')
+          ? `../../patient.html?previewState=${state}&previewPlan=${route.split('/')[1]}#management`
+          : `../../patient.html?previewState=${state}#${route}`;
+        nav.append(link);
+      }
+      section.append(heading, nav);
+      document.querySelector('#scenes').append(section);
+    }
+  </script>
+</body>
+</html>

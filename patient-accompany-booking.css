@@ -1,0 +1,31 @@
+.ab-booking{min-width:0;color:#10265f}
+.ab-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 18px}
+.ab-steps span{padding:10px 0;border-bottom:2px solid #d5e5f7;font-size:14px;color:#6b7c95;white-space:nowrap;text-align:center}
+.ab-steps .active{color:#007fe4;border-color:#0083ff;font-weight:650}
+.ab-steps .done{border-color:#a5d5ff;color:#395b85}
+.ab-booking h2{margin:0 0 12px;font-size:var(--patient-text-body,18px);line-height:1.5}
+.ab-card{padding:var(--patient-gutter,16px);margin:0 0 14px;border:var(--patient-card-border,1px solid #d6e9fc);border-radius:var(--patient-card-radius,18px);background:var(--patient-card-fill,#fff)}
+.ab-card .van-cell{padding-inline:0;background:transparent;font-size:var(--patient-text-body,18px)}
+.ab-card .van-cell__value{color:#385b86;overflow-wrap:anywhere}
+.ab-options{padding:14px 0 0}
+.ab-personnel-group h3{margin:0 0 10px;font-size:var(--patient-text-assist,16px);line-height:1.5}
+.ab-person{display:flex;width:100%;align-items:center;gap:10px;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.ab-person.selected{border-color:#0083ff;background:#eaf6ff}
+.ab-avatar{display:grid;place-items:center;flex:none;width:44px;height:54px;background:#dfefff;color:#0083ff;border-radius:14px;font-size:30px}
+.ab-person-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:6px}
+.ab-person-copy small{font-size:var(--patient-text-assist,16px);color:#5271a0;line-height:1.4}
+.ab-person>.van-icon{font-size:22px;color:#0083ff;flex:none}
+.ab-context{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ab-context p{margin:8px 0 0;font-size:var(--patient-text-assist,16px)}
+.ab-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.ab-needs .van-button{font-size:var(--patient-text-assist,16px);min-height:var(--patient-target,44px)}
+.ab-confirm{margin:20px 0;font-size:var(--patient-text-assist,16px)}
+.ab-actions{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 max(12px,env(safe-area-inset-bottom));background:#f2f8ff;z-index:1}
+.ab-actions>.van-button{flex:1;min-height:var(--patient-primary-target,48px);height:auto;font-size:var(--patient-text-body,18px)}
+@media(max-width:360px){.ab-steps{gap:3px}.ab-steps span{font-size:13px}}
+
+.ab-home{color:#10265f;min-width:0}.ab-home h2,.ab-hospital-entry h2{font-size:var(--patient-section-title,20px);margin:0 0 12px}.ab-home .van-button+.van-button{margin-top:10px}.ab-home p,.ab-hospital-entry p{font-size:var(--patient-text-body,18px);line-height:1.6;color:#5271a0}.ab-home .mi-accompany-hero{width:100%;border-radius:18px;margin-bottom:14px}.ab-home>.ab-card>.van-button,.ab-hospital-entry>.van-button{min-height:48px;font-size:18px}
+.ab-records{margin-top:24px}.ab-records h2{margin:18px 0 12px}.ab-record{display:block;width:100%;text-align:left;font:inherit;color:#10265f;cursor:pointer}.ab-record-heading{display:flex;gap:12px;justify-content:space-between;align-items:start}.ab-record-heading strong{font-size:18px;line-height:1.5;overflow-wrap:anywhere}.ab-record-heading .van-tag{white-space:nowrap;font-size:15px;flex:none}.ab-record p{margin:8px 0 0;font-size:16px;line-height:1.5;color:#5271a0}
+.ab-progress{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 8px;font-size:14px;color:#71849e}.ab-progress>div{position:relative;display:flex;align-items:center;flex-direction:column;gap:8px;white-space:nowrap}.ab-progress>div:not(:last-child):after{content:'';position:absolute;top:12px;left:calc(50% + 14px);width:calc(100% - 28px);height:2px;background:#d3e3f1}.ab-progress-dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7eff6}.ab-progress .reached{color:#007fe4}.ab-progress .reached .ab-progress-dot{background:#0083e6;color:white}.ab-progress .current{font-weight:650}.ab-progress .reached:not(.current):after{background:#0083e6}.ab-cancelled{color:#6b7c95;font-size:17px;margin:14px 0}.ab-hospital-entry{text-align:center;padding:32px 20px}.ab-hospital-entry>img{display:block;width:140px;height:140px;margin:0 auto 16px}
+
+.ab-record .ab-status-done.van-tag{color:#168263;border-color:#9bd6c3;background:#edf9f3}.ab-record .ab-status-cancelled.van-tag{color:#66758a;border-color:#cbd5e0;background:#f1f4f7}

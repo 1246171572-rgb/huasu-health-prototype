@@ -1,0 +1,30 @@
+/* One questionnaire, four vertical sections. Approved blue/apricot Vant theme. */
+.pp-health-questionnaire{font-size:18px;line-height:28px;color:var(--van-text-color);padding-top:8px}
+.pp-health-questionnaire .hq-caption{font-size:16px;line-height:25px;color:var(--van-text-color-2);margin:0 2px 14px}
+.pp-health-questionnaire .pp-card{padding:16px;border-radius:15px}
+.pp-health-questionnaire .hq-section-heading{padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--van-border-color)}
+.pp-health-questionnaire .hq-section-heading h2{font-size:20px;line-height:30px;margin:0;font-weight:600;color:var(--van-text-color)}
+.pp-health-questionnaire .hq-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.pp-health-questionnaire .hq-field{grid-column:1/-1;min-width:0}
+.pp-health-questionnaire .hq-field.is-compact{grid-column:auto}
+.pp-health-questionnaire .hq-field h3{font-size:18px;line-height:28px;margin:0 0 10px;font-weight:500}
+.pp-health-questionnaire .van-field{display:block;padding:0;background:transparent;overflow:visible}
+.pp-health-questionnaire .van-field:after{display:none}
+.pp-health-questionnaire .van-field__label{width:auto;font-size:18px;line-height:28px;color:var(--van-text-color);margin-bottom:8px;white-space:normal}
+.pp-health-questionnaire .van-field__value{width:100%;min-width:0}
+.pp-health-questionnaire .van-field__body{min-height:48px;border:1px solid var(--van-border-color);border-radius:10px;background:#f7fbff;padding:8px 10px}
+.pp-health-questionnaire .van-field__control{font-size:18px;line-height:28px;min-width:0;color:var(--van-text-color)}
+.pp-health-questionnaire .van-field__right-icon{padding:0;margin:0 0 0 4px}
+.pp-health-questionnaire .hq-unit{font-size:14px;line-height:24px;color:var(--van-text-color-2);white-space:nowrap}
+.pp-health-questionnaire .van-radio-group{display:flex;flex-wrap:wrap;gap:10px}
+.pp-health-questionnaire .van-radio{min-height:44px;margin:0;padding:7px 12px;border:1px solid var(--van-border-color);border-radius:10px;background:#f7fbff}
+.pp-health-questionnaire .van-radio__label{font-size:18px;line-height:28px;color:var(--van-text-color);margin-left:7px}
+.pp-health-questionnaire>.van-button{min-height:48px;border-radius:12px;font-size:18px;margin-top:3px}
+.pp-health-questionnaire .hq-help{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;border:0;background:none;color:var(--van-primary-color);font-size:16px;margin:10px 0 0}
+.pp-health-questionnaire .hq-completed{display:flex;align-items:center;gap:8px;font-size:16px;line-height:26px;color:var(--van-primary-color);padding:12px 0}
+.pp-health-questionnaire .hq-disease-popup{padding:22px 16px calc(20px + env(safe-area-inset-bottom));max-height:80dvh;width:min(100%,520px);left:50%;transform:translateX(-50%);color:var(--van-text-color)}
+.pp-health-questionnaire .hq-disease-popup h2{font-size:20px;line-height:30px;padding-right:30px;margin-bottom:16px}
+.pp-health-questionnaire .hq-disease-popup .van-checkbox-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.pp-health-questionnaire .hq-disease-popup .van-checkbox{min-height:44px;border:1px solid var(--van-border-color);border-radius:10px;padding:8px}
+.pp-health-questionnaire .hq-disease-popup .van-checkbox__label{font-size:16px;color:var(--van-text-color)}
+@media(max-width:359px){.pp-health-questionnaire .hq-field.is-compact{grid-column:1/-1}}

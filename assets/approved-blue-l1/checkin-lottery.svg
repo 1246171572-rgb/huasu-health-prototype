@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="510" viewBox="0 0 448 510" role="img" aria-labelledby="lottery-title lottery-description">
+  <title id="lottery-title">幸运抽奖</title>
+  <desc id="lottery-description">静态抽奖原型图片。今日可抽一次，每次一百积分；六个奖项为二十积分、五十积分、幸福舱体验券、饮食咨询券、健康小礼及谢谢参与。</desc>
+  <rect x="1" y="1" width="446" height="508" rx="22" fill="#ffffff" stroke="#DCEAFA" stroke-width="2"/>
+  <g font-family="PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+    <text x="224" y="45" fill="#20417D" font-size="28" font-weight="600">幸运抽奖</text>
+    <text x="224" y="77" fill="#657996" font-size="22">今日可抽 1 次</text>
+    <circle cx="224" cy="275" r="181" fill="#F2F7FD"/>
+    <circle cx="224" cy="275" r="175" fill="#F6B56B"/>
+    <g stroke="#ffffff" stroke-width="2" stroke-linejoin="round">
+      <path d="M224 275L139 127.776A170 170 0 0 1 309 127.776Z" fill="#EAF5FF"/>
+      <path d="M224 275L309 127.776A170 170 0 0 1 394 275Z" fill="#FFF1DF"/>
+      <path d="M224 275L394 275A170 170 0 0 1 309 422.224Z" fill="#EAF5FF"/>
+      <path d="M224 275L309 422.224A170 170 0 0 1 139 422.224Z" fill="#FFF1DF"/>
+      <path d="M224 275L139 422.224A170 170 0 0 1 54 275Z" fill="#EAF5FF"/>
+      <path d="M224 275L54 275A170 170 0 0 1 139 127.776Z" fill="#FFF1DF"/>
+    </g>
+    <g fill="#20417D" font-size="22" font-weight="600">
+      <text x="224" y="161">20积分</text>
+      <text x="326" y="208">幸福舱</text>
+      <text x="326" y="237">体验券</text>
+      <text x="326" y="324">饮食</text>
+      <text x="326" y="353">咨询券</text>
+      <text x="224" y="403">健康小礼</text>
+      <text x="122" y="340" fill="#657996" font-weight="400">谢谢参与</text>
+      <text x="122" y="224">50积分</text>
+    </g>
+    <circle cx="224" cy="278" r="52" fill="#20417D" opacity=".12"/>
+    <circle cx="224" cy="275" r="51" fill="#ffffff"/>
+    <circle cx="224" cy="275" r="46" fill="#0083E6"/>
+    <text x="224" y="284" fill="#ffffff" font-size="26" font-weight="600">抽一次</text>
+    <path d="M211 96Q224 89 237 96L224 119Z" fill="#0083E6" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+    <text x="224" y="486" fill="#657996" font-size="22">100积分 / 次</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8cb428c2-a4d2-4b80-890b-393e0f5864ad",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/vannyino/Documents/ChatGPT/AI健康管理/.archify/workflow-hospital-integration-20261116-142124/candidate.json",
+  "output": "/Users/vannyino/Documents/ChatGPT/AI健康管理/demo/app/architecture-diagrams/hospital-integration.html",
+  "specification": {
+    "sha256": "45bc5c9e8fdf3e8f584af0e800af803f70108debbd19d074d260b25c2052ed42",
+    "bytes": 5292
+  },
+  "artifact": {
+    "sha256": "b8fb143f3b644a4935093b4d10878fa7862fd301369a808ed3545a227e4c542b",
+    "bytes": 826019
+  }
+}

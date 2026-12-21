@@ -1,0 +1,45 @@
+import {MOBILE_SHOWCASE_ID} from './patient-showcase-data.mjs?v=20261028c';
+import {presentProduct,productCopy} from './product-presentation.mjs';
+import {load,save,action,adminAction,TODAY} from './store.mjs';
+import {enhancePcUi} from './pc-ui.mjs?v=20261028c';
+export const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons={heart:'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z',home:'m3 10 9-7 9 7v10H3Z M9 20v-7h6v7',camera:'M4 6h4l2-3h4l2 3h4v14H4Z M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',file:'M14 2H5v20h14V7Z M14 2v5h5 M8 12h8 M8 16h6',upload:'M12 16V3 m-5 5 5-5 5 5 M4 15v6h16v-6',mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0Z M5 10v1a7 7 0 0 0 14 0v-1 M12 18v4 M8 22h8',arrow:'M5 12h14 m-6-6 6 6-6 6',chevron:'m9 5 7 7-7 7',check:'m5 12 4 4L19 6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2',user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 22v-3a8 8 0 0 1 16 0v3',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M17 4a4 4 0 0 1 0 8 M19 15a6 6 0 0 1 3 6',calendar:'M4 5h16v16H4Z M8 2v6 M16 2v6 M4 10h16',chat:'M3 3h18v14H8l-5 4Z M7 8h10 M7 12h7',bell:'M6 16V8a6 6 0 0 1 12 0v8l2 2H4Z M10 22h4',scale:'M4 4h16v16H4Z M8 7h8 M12 7l2 3',chart:'M3 3v18h18 M6 15l5-5 4 3 5-8',shield:'M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6Z m-5 10 3 3 5-6',hospital:'M5 21V3h14v18 M9 7h6 M12 4v6 M9 14h1 M14 14h1 M10 21v-4h4v4',bag:'M4 7h16l1 14H3Z M8 7V5a4 4 0 0 1 8 0v2',settings:'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2',logout:'M9 3H3v18h6 M10 12h11 m-5-5 5 5-5 5',plus:'M12 4v16 M4 12h16',back:'m14 5-7 7 7 7',alert:'m12 3 10 18H2Z M12 9v5 M12 17v1',sun:'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8 M12 1v3 M12 20v3 M1 12h3 M20 12h3 M4 4l2 2 M18 18l2 2 M20 4l-2 2 M6 18l-2 2',leaf:'M21 3c-13-2-20 4-16 13s18 4 16-13Z M4 20l12-12',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 m-2 5 6 6',refresh:'M20 11a8 8 0 1 0-2 7 M20 3v6h-6'};
+export const icon=(name,size=24)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]||icons.heart}"/></svg>`;
+export const logo=()=>`<span class="logo-symbol">${icon('leaf',25)}</span><span>华溯<span class="logo-light">健康</span></span>`;
+export const badge=(text,tone='')=>`<span class="badge ${tone}">${e(text)}</span>`;
+export const btn=(text,act,cls='primary',attrs='')=>`<button type="button" class="btn ${cls}" data-act="${act}" ${attrs}>${text}</button>`;
+export const link=(text,url,cls='btn secondary')=>`<a class="${cls}" href="${e(url)}">${text}</a>`;
+export const empty=(title,text='')=>`<div class="empty">${icon('leaf',38)}<h3>${e(title)}</h3><p>${e(text)}</p></div>`;
+export function field(label,name,value='',type='text',options={}) {
+ const {required=false,placeholder='',readonly=false}=options;
+ const attrs=`name="${name}" ${required?'required':''} ${readonly?'readonly':''} ${type==='number'?'step="any" min="0"':''} placeholder="${e(placeholder)}"`;
+ return `<label class="field"><span>${e(label)}</span>${type==='textarea'?`<textarea ${attrs} rows="3">${e(value)}</textarea>`:`<input type="${type}" ${attrs} value="${e(value)}">`}</label>`;
+}
+export const select=(label,name,options,value)=>`<label class="field"><span>${e(label)}</span><select name="${name}">${options.map(o=>{const [v,t]=Array.isArray(o)?o:[o,o];return `<option value="${e(v)}" ${v===value?'selected':''}>${e(t)}</option>`;}).join('')}</select></label>`;
+export const check=(label,name,checked=false)=>`<label class="checkbox"><input type="checkbox" name="${name}" ${checked?'checked':''}><span>${label}</span></label>`;
+export const form=(name,body,submit='保存',attrs='')=>`<form data-form="${name}" ${attrs}>${body}${submit?`<div class="form-actions"><button class="btn primary" type="submit">${submit}</button></div>`:''}</form>`;
+export function formValues(f){const v=Object.fromEntries(new FormData(f).entries());f.querySelectorAll('input[type=checkbox]').forEach(c=>v[c.name]=c.checked);return v;}
+export function toast(text){const t=document.querySelector('#toast');t.textContent=productCopy(text);t.classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('visible'),4200);}
+export function modal(title,content){const root=document.querySelector('#modal-root');root.innerHTML=`<div class="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-label="${e(title)}"><header><h2>${e(title)}</h2>${btn('×','close-modal','icon-button','aria-label="关闭"')}</header><div class="modal-content">${content}</div></section></div>`;presentProduct(root);if(document.body.dataset.app==='pc')enhancePcUi(root);document.body.classList.add('modal-open');modal.focus=document.activeElement;requestAnimationFrame(()=>root.querySelector('input,select,textarea,button')?.focus());}
+export function closeModal(){document.querySelector('#modal-root').innerHTML='';document.body.classList.remove('modal-open');modal.focus?.focus?.();}
+export function mutate(type,payload,actor,done='已保存'){const db=load();action(db,type,payload,actor);save(db);if(done)toast(done);return db;}
+export function configure(type,payload,done='配置已保存'){const db=load();adminAction(db,type,payload,actorFor('admin'));save(db);toast(done);return db;}
+export const currentPid=()=>{const q=new URLSearchParams(location.search);return q.get('patient')||(document.body?.dataset.app==='patient'&&q.get('mock')!=='pc'?MOBILE_SHOWCASE_ID:'p1');};
+export const currentPatient=()=>load().patients.find(p=>p.id===currentPid())||load().patients[0];
+export const professionalIdentity=app=>sessionStorage.getItem(`demo-role-${app}`)||'';
+export const roleCode=label=>label==='合作院方医生'?'doctor':label==='管理员'?'admin':'manager';
+export const actorFor=role=>{const app=document.body.dataset.app==='pc'?'pc':'professional',accountId=sessionStorage.getItem(`demo-account-${app}`);if(accountId){const account=load().accounts.find(a=>a.id===accountId&&roleCode(a.role)===role);return account?.name||'';}return role==='doctor'?'周医生':role==='admin'?'林管理员':'陈晓敏';};
+export const roleLabel=role=>role==='doctor'?'合作院方医生':role==='admin'?'管理员':'健康管理师';
+export function trend(p,key='体重',large=false){const vals=p.metrics.filter(m=>m.key===key);if(!vals.length)return empty('还没有记录','记录后可以看到这一阶段的变化');const min=Math.min(...vals.map(v=>Number(v.value)))-.3,max=Math.max(...vals.map(v=>Number(v.value)))+.3;const points=vals.map((v,i)=>[40+i*(420/Math.max(1,vals.length-1)),145-((v.value-min)/(max-min))*100]);return `<div class="trend"><div class="flex between"><span>${e(key)}变化</span><small>${e(vals[0].unit)} · ${e(vals.at(-1).source)}</small></div><svg viewBox="0 0 500 200" role="img" aria-label="${e(key)}历史变化"><path d="M40 45H460 M40 95H460 M40 145H460" stroke="#e3eae6"/><path d="M${points.map(pt=>pt.join(',')).join(' L')}" stroke="#24796d" stroke-width="3" fill="none"/>${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5" fill="#24796d"/><text x="${x}" y="${y-14}" font-size="${large?18:16}" fill="#355651" text-anchor="middle">${e(vals[i].value)}</text>`).join('')}<text x="40" y="188" font-size="14" fill="#6c7d78">${e(vals[0].date.slice(5))}</text><text x="460" y="188" font-size="14" fill="#6c7d78" text-anchor="end">${e(vals.at(-1).date.slice(5))}</text></svg></div>`;}
+export function reportOriginal(r){
+ if(r.mockText)return `<article class="original-text"><p class="small mb">已保存的原文记录 · ${e(r.source)}</p><pre>${e(r.mockText)}</pre></article>`;
+ if(r.sample)return '<img class="report-original" src="demo-report.svg" alt="虚构健康检测报告示例原件">';
+ if(r.attachments?.length)return `<div class="stack">${r.attachments.map((f,i)=>`<section><p class="small mb">第${i+1}页 · ${e(f.name)}</p>${f.type.startsWith('image/')?`<img class="report-original" src="${e(f.data)}" alt="${e(f.name)}原件">`:`<iframe title="${e(f.name)}原件" src="${e(f.data)}" style="width:100%;height:430px;border:1px solid #dce5dc;border-radius:12px"></iframe>`}<a class="text-button" href="${e(f.data)}" download="${e(f.name)}">下载这份演示原件</a></section>`).join('')}</div>`;
+ return `<div class="original-placeholder">${icon('file',50)}<h3>${e(r.fileName||r.name)}</h3><p>原件来源：${e(r.source)}<br>暂无本地原件，请重新选取演示文件。</p></div>`;
+}
+export function stats(p){const done=p.tasks.filter(t=>t.status==='已完成').length;return {done,total:p.tasks.length,rate:p.tasks.length?Math.round(done/p.tasks.length*100):0,minutes:p.followups.reduce((s,f)=>s+Number(f.minutes||0),0)};}
+if(typeof document!=='undefined')document.addEventListener('keydown',ev=>{
+ const root=document.querySelector('#modal-root');if(!root?.firstChild)return;
+ if(ev.key==='Escape')closeModal();
+ if(ev.key==='Tab'){const els=[...root.querySelectorAll('button,input,select,textarea,a[href]')].filter(x=>!x.disabled),first=els[0],last=els.at(-1);if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();last?.focus();}else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first?.focus();}}
+});

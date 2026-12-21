@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" role="img" aria-labelledby="title desc">
+ <title id="title">今天的安排，一眼看清</title><desc id="desc">老人查看今日安排，旁边有饭菜、记录清单和日常活动的温暖静态生活插画。</desc>
+ <rect width="640" height="260" rx="26" fill="#fbf3e7"/>
+ <circle cx="506" cy="93" r="115" fill="#f3e4c9"/>
+ <text x="28" y="51" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="34" font-weight="600" fill="#233c35">今天的安排，一眼看清</text>
+ <path d="M0 223q128-28 276-2t364-5v44H0z" fill="#eadfc9"/>
+ <g>
+  <rect x="48" y="86" width="149" height="140" rx="19" fill="#fff" stroke="#d3dcca" stroke-width="2"/>
+  <rect x="91" y="78" width="65" height="19" rx="9" fill="#9eb8a0"/>
+  <g fill="#e4eee3"><rect x="68" y="113" width="23" height="23" rx="6"/><rect x="68" y="152" width="23" height="23" rx="6"/><rect x="68" y="191" width="23" height="23" rx="6"/></g>
+  <path d="m74 124 5 5 8-10m-13 45 5 5 8-10" fill="none" stroke="#277862" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 124h65m-65 39h65m-65 39h49" stroke="#c2d1bf" stroke-width="7" stroke-linecap="round"/>
+ </g>
+ <g>
+  <path d="m339 209-13 45m39-45 14 45" stroke="#526e5d" stroke-width="17" stroke-linecap="round"/>
+  <path d="M315 161q7-27 37-27t39 29l6 54h-89z" fill="#cf9a67"/>
+  <ellipse cx="352" cy="110" rx="27" ry="30" fill="#eccbac"/>
+  <path d="M326 113q-9-39 26-38 34 1 28 39l-11-13-11 3-17-8z" fill="#d1d6cc"/>
+  <circle cx="342" cy="112" r="7" fill="none" stroke="#687965" stroke-width="2"/><circle cx="361" cy="112" r="7" fill="none" stroke="#687965" stroke-width="2"/><path d="M349 112h5" stroke="#687965" stroke-width="2"/>
+  <path d="m348 126 8 1" stroke="#ab7b64" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m320 164-17 26 35 5m47-30 16 24-33 11" fill="none" stroke="#cf9a67" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="337" y="167" width="34" height="52" rx="7" fill="#fff" stroke="#9fb39f" stroke-width="2" transform="rotate(9 337 167)"/>
+  <path d="m345 180 14 2m-15 10 14 2" stroke="#9db6a2" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <g>
+  <path d="M466 163h119v13H466z" fill="#b79061"/><path d="M480 176v73m92-73v73" stroke="#b79061" stroke-width="8"/>
+  <path d="M485 135h76q-7 30-38 30-32 0-38-30" fill="#fff" stroke="#c9d2be" stroke-width="2"/>
+  <ellipse cx="523" cy="135" rx="38" ry="9" fill="#bfd0a5"/>
+  <ellipse cx="507" cy="133" rx="8" ry="3" fill="#75966e"/><ellipse cx="527" cy="137" rx="8" ry="3" fill="#d4ab73"/><ellipse cx="546" cy="132" rx="8" ry="3" fill="#75966e"/>
+  <path d="m540 121 39-17" stroke="#9e7b57" stroke-width="5" stroke-linecap="round"/>
+  <rect x="591" y="129" width="24" height="34" rx="6" fill="#c2dcda"/>
+ </g>
+ <g fill="#8da983"><path d="M234 226v-49q23 6 13 25-5 9-13 11"/><path d="M234 208q-26-3-19-23 19 0 19 23"/></g>
+</svg>

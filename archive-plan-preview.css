@@ -1,0 +1,169 @@
+@import url('./pc-field-requirement.css');
+.arc-plan-preview{background:#edf1f5;padding:28px 22px 40px;color:#283548;font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;overflow-wrap:anywhere}
+.arc-plan-preview .arc-plan-paper{box-sizing:border-box;width:100%;max-width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:14mm 15mm 10mm;box-shadow:0 3px 16px #21344a12;border:1px solid #e0e6ed}
+.arc-plan-preview .arc-plan-cover{text-align:center;margin-bottom:26px}
+.arc-plan-preview .arc-plan-eyebrow{margin:0 0 12px;letter-spacing:3px;font-size:12px;color:#65758b}
+.arc-plan-preview .arc-plan-cover h1{font-size:26px;font-weight:650;line-height:1.45;margin:0 0 15px;color:#203653}
+.arc-plan-preview .arc-plan-subtitle{display:flex;justify-content:center;gap:0;flex-wrap:wrap;font-size:13px;color:#65758b}
+.arc-plan-preview .arc-plan-subtitle span+span:before{content:"·";padding:0 12px;color:#a6b0bc}
+.arc-plan-preview .arc-plan-cover-rule{width:46px;height:3px;background:#3b82b9;margin:22px auto 16px;border-radius:2px}
+.arc-plan-preview .arc-plan-cover-caption{font-size:15px;letter-spacing:2px;margin:0;color:#384f69}
+.arc-plan-preview .arc-plan-schedule{margin:23px 0 0;text-align:left;background:#f5f8fc;border:1px solid #e4eaf2;padding:12px 16px;font-size:13px}
+.arc-plan-preview .arc-plan-schedule>div{display:grid;grid-template-columns:72px 1fr;gap:12px;margin:4px 0}
+.arc-plan-preview .arc-plan-schedule dt{font-weight:600;color:#4b607a}
+.arc-plan-preview .arc-plan-schedule dd{margin:0}
+.arc-plan-preview .arc-plan-section{padding:23px 0 25px;border-top:1px solid #dce4ed}
+.arc-plan-preview .arc-plan-section-heading{display:flex;gap:13px;align-items:flex-start;margin-bottom:13px;break-after:avoid}
+.arc-plan-preview .arc-plan-section-number{flex:0 0 33px;height:33px;border-radius:4px;background:#edf4fc;color:#3b71a3;font-size:15px;line-height:33px;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
+.arc-plan-preview .arc-plan-section h2{font-size:18px;line-height:1.6;color:#253f5d;margin:0;font-weight:650}
+.arc-plan-preview .arc-plan-section-heading p{font-size:13px;color:#69798c;margin:3px 0 0}
+.arc-plan-preview .arc-plan-overview-forms{list-style:none;margin:0 0 16px;padding:0 0 0 46px}
+.arc-plan-preview .arc-plan-overview-forms li{position:relative;padding:6px 0 8px}
+.arc-plan-preview .arc-plan-overview-forms li:before{content:"";position:absolute;left:-13px;top:16px;width:4px;height:4px;border-radius:50%;background:#91a7bc}
+.arc-plan-preview .arc-plan-overview-forms strong{font-size:14px;font-weight:550;display:block;color:#364d66;line-height:1.7}
+.arc-plan-preview .arc-plan-overview-forms li>span{display:block;font-size:12px;line-height:1.9;color:#7b8898;margin-top:2px}
+.arc-plan-preview .arc-plan-details{margin-left:46px}
+.arc-plan-preview .arc-plan-details>summary{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;cursor:pointer;list-style:none;border:1px solid #d6e2ef;background:#fafcfe;border-radius:4px;padding:4px 10px;font-size:12px;line-height:1.7;color:#3975aa;user-select:none}
+.arc-plan-preview .arc-plan-details>summary::-webkit-details-marker{display:none}
+.arc-plan-preview .arc-plan-details>summary:focus-visible{outline:2px solid #3b82b9;outline-offset:3px}
+.arc-plan-preview .arc-plan-details-count{color:#7b8da1;font-size:11px}
+.arc-plan-preview .arc-plan-details-arrow{display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 2px 3px 2px}
+.arc-plan-preview .arc-plan-details[open]>summary .arc-plan-details-arrow{transform:rotate(225deg);margin-bottom:-2px}
+.arc-plan-preview .arc-plan-detail-body{padding:20px 0 2px}
+.arc-plan-preview .arc-plan-form+.arc-plan-form{margin-top:26px}
+.arc-plan-preview .arc-plan-form h3{font-size:15px;font-weight:600;color:#354e69;margin:0 0 9px;line-height:1.7;break-after:avoid}
+.arc-plan-preview .arc-plan-form h3>span{color:#8a9bae;font-variant-numeric:tabular-nums;margin-right:9px;font-size:13px}
+.arc-plan-preview .arc-plan-form-rules{margin:0 0 13px;padding:9px 12px 9px 27px;border-left:2px solid #b2c7de;background:#f7f9fc;color:#65768a;font-size:11px;line-height:1.85;list-style:disc}
+.arc-plan-preview .arc-plan-form-rules li+li{margin-top:3px}
+.arc-plan-preview .arc-plan-record-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;line-height:1.85;color:#3d4d60;border:1px solid #d8e0e9}
+.arc-plan-preview .arc-plan-project-col{width:27%}
+.arc-plan-preview .arc-plan-record-table th,.arc-plan-preview .arc-plan-record-table td{border:1px solid #d8e0e9;padding:9px 10px;text-align:left;vertical-align:top;white-space:normal;overflow:visible;text-overflow:clip;word-break:normal;overflow-wrap:anywhere}
+.arc-plan-preview .arc-plan-record-table thead th{background:#edf2f7;font-size:12px;font-weight:600;color:#425c77}
+.arc-plan-preview .arc-plan-record-table tbody th{font-weight:500;background:#fafbfd}
+.arc-plan-preview .arc-plan-record-table tbody tr:nth-child(even) td{background:#fcfdff}
+.arc-plan-preview .arc-plan-unit{display:block;font-size:11px;color:#8491a2;font-weight:400;margin-top:3px}
+.arc-plan-preview .arc-plan-field-rule{margin:0;color:#596c81;font-size:11px;line-height:1.85}
+.arc-plan-preview .arc-plan-group{margin:0 0 5px;color:#445e79;font-size:11px;font-weight:600}
+.arc-plan-preview .arc-plan-options{margin:6px 0 1px;font-size:11px;color:#405973}
+.arc-plan-preview .arc-plan-options>span{display:inline-block;margin-right:9px}
+.arc-plan-preview .arc-plan-blank-row{padding:6px 0 3px}
+.arc-plan-preview .arc-plan-blank{display:block;border-bottom:1px solid #bcc8d5;min-height:19px;width:100%;min-width:0}
+.arc-plan-preview .arc-plan-record-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:8px;margin-top:9px}
+.arc-plan-preview .arc-plan-record-columns>span{display:block;min-width:0}
+.arc-plan-preview .arc-plan-record-columns b{font-weight:400;font-size:10px;color:#8290a2}
+.arc-plan-preview .arc-plan-field-notes{margin:8px 0 0;padding-left:15px;color:#718196;font-size:10px;line-height:1.8}
+.arc-plan-preview .arc-plan-document-footer{border-top:1px solid #dce4ed;display:flex;justify-content:space-between;gap:20px;padding-top:16px;font-size:11px;color:#93a0b0}
+@media(max-width:1000px){.arc-plan-preview{padding:18px 12px 28px}.arc-plan-preview .arc-plan-paper{padding:28px 30px 24px}.arc-plan-preview .arc-plan-details{margin-left:0}.arc-plan-preview .arc-plan-overview-forms{padding-left:25px}}
+@media(max-width:600px){.arc-plan-preview{padding:12px 0 20px}.arc-plan-preview .arc-plan-paper{padding:25px 18px 20px}.arc-plan-preview .arc-plan-cover h1{font-size:22px}.arc-plan-preview .arc-plan-section h2{font-size:17px}.arc-plan-preview .arc-plan-record-table th,.arc-plan-preview .arc-plan-record-table td{padding:7px}.arc-plan-preview .arc-plan-project-col{width:30%}.arc-plan-preview .arc-plan-record-columns{grid-template-columns:1fr}}
+@media print{.arc-plan-preview{padding:0;background:#fff}.arc-plan-preview .arc-plan-paper{max-width:none;min-height:0;border:0;box-shadow:none;padding:0}.arc-plan-preview .arc-plan-section-heading,.arc-plan-preview .arc-plan-form h3{break-after:avoid}.arc-plan-preview .arc-plan-record-table thead{display:table-header-group}.arc-plan-preview .arc-plan-record-table tr{break-inside:avoid}.arc-plan-preview .arc-plan-details>summary{color:#4b607a;border-color:#d8e0e9}.arc-plan-preview .arc-plan-detail-body{padding-top:12px}}
+
+/* Same grouped form layout as the full template, with display-only blanks. */
+body[data-app=pc] .arc-plan-preview .arc-plan-details{margin-left:0}
+body[data-app=pc] .arc-plan-preview .record-sheet{box-shadow:none}
+body[data-app=pc] .arc-plan-preview .rs-preview-blank{min-height:36px;border:1px solid #dcdfe6;border-radius:4px;align-items:stretch}
+body[data-app=pc] .arc-plan-preview .rs-preview-blank>.rs-read-value{flex:1;min-width:0;padding:6px 10px;background:#fff;border:0;border-radius:0}
+body[data-app=pc] .arc-plan-preview .rs-preview-options{min-height:36px;align-items:center}
+body[data-app=pc] .arc-plan-preview .rs-supplement{break-inside:avoid}
+body[data-app=pc] .arc-plan-preview .rs-section{break-inside:auto}
+@media print{body[data-app=pc] .arc-plan-preview .rs-field{break-inside:avoid}}
+
+/* Customer-facing document: titles, arrangements and forms without explanatory prose. */
+.arc-plan-preview .arc-plan-cover{margin-bottom:20px}
+.arc-plan-preview .arc-plan-detail-body{padding:4px 0 2px}
+
+/* Compact document layout; shared editing forms keep their existing spacing. */
+body[data-app=pc] .arc-plan-preview{padding:16px 20px 24px;line-height:1.6}
+body[data-app=pc] .arc-plan-preview .arc-plan-paper{padding:28px 32px 24px;container-type:inline-size}
+body[data-app=pc] .arc-plan-preview .arc-plan-cover{margin-bottom:16px}
+body[data-app=pc] .arc-plan-preview .arc-plan-cover h1{font-size:24px;line-height:32px;margin-bottom:8px}
+body[data-app=pc] .arc-plan-preview .arc-plan-schedule{margin:16px 0 0;padding:8px 12px}
+body[data-app=pc] .arc-plan-preview .arc-plan-schedule>div{gap:8px;margin:2px 0}
+body[data-app=pc] .arc-plan-preview .arc-plan-section{padding:16px 0}
+body[data-app=pc] .arc-plan-preview .arc-plan-section-heading{gap:10px;align-items:center;margin-bottom:8px}
+body[data-app=pc] .arc-plan-preview .arc-plan-section-number{flex-basis:28px;height:28px;line-height:28px;font-size:14px}
+body[data-app=pc] .arc-plan-preview .arc-plan-section-heading h2{font-size:18px;line-height:28px}
+body[data-app=pc] .arc-plan-preview .arc-plan-detail-body{padding:0}
+body[data-app=pc] .arc-plan-preview .arc-plan-form+.arc-plan-form{margin-top:16px}
+body[data-app=pc] .arc-plan-preview .arc-plan-form>h3{margin:0 0 8px;font-size:14px;line-height:22px}
+body[data-app=pc] .arc-plan-preview .record-sheet{border:1px solid #dce4ed;border-radius:4px}
+body[data-app=pc] .arc-plan-preview .record-sheet .rs-sheet-body{padding:0 14px}
+body[data-app=pc] .arc-plan-preview .rs-section{padding:12px 0}
+body[data-app=pc] .arc-plan-preview .rs-section>header{gap:8px;margin-bottom:10px}
+body[data-app=pc] .arc-plan-preview .rs-section h2{font-size:16px;line-height:24px}
+body[data-app=pc] .arc-plan-preview .record-sheet .rs-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
+body[data-app=pc] .arc-plan-preview .rs-field-heading{min-height:26px;gap:8px}
+body[data-app=pc] .arc-plan-preview .rs-field-label{margin-bottom:4px;font-size:14px;line-height:22px}
+body[data-app=pc] .arc-plan-preview .rs-preview-blank{min-height:32px;gap:0;overflow:hidden}
+body[data-app=pc] .arc-plan-preview .rs-preview-blank>.rs-read-value{min-height:30px;padding:4px 8px;box-sizing:border-box;line-height:22px}
+body[data-app=pc] .arc-plan-preview .rs-preview-blank>.rs-unit{display:flex;align-items:center;padding:4px 8px;border-left:1px solid #e4eaf2;background:#f5f8fc;font-size:13px}
+body[data-app=pc] .arc-plan-preview .rs-preview-options{min-height:32px;gap:4px 12px;align-content:center}
+body[data-app=pc] .arc-plan-preview .rs-preview-options>.rs-option{border:0;background:transparent;padding:0;min-height:22px;line-height:22px;cursor:default}
+body[data-app=pc] .arc-plan-preview .rs-value-slots{gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+body[data-app=pc] .arc-plan-preview .rs-slot-label{margin-bottom:3px}
+body[data-app=pc] .arc-plan-preview .rs-supplements{gap:10px 16px}
+body[data-app=pc] .arc-plan-preview .rs-supplements:has(.rs-supplement:not([hidden])){padding:10px 12px;margin-top:8px}
+body[data-app=pc] .arc-plan-preview .rs-occurrences{gap:10px;margin-top:8px}
+body[data-app=pc] .arc-plan-preview .rs-occurrence{padding:10px 12px}
+body[data-app=pc] .arc-plan-preview .rs-occurrence h3{margin-bottom:8px}
+body[data-app=pc] .arc-plan-preview .rs-occurrence .rs-supplements:has(.rs-supplement:not([hidden])){padding:0;margin-top:8px}
+body[data-app=pc] .arc-plan-preview .arc-plan-document-footer{padding-top:12px}
+@container(max-width:620px){body[data-app=pc] .arc-plan-preview .record-sheet .rs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:420px){body[data-app=pc] .arc-plan-preview .record-sheet .rs-grid,body[data-app=pc] .arc-plan-preview .rs-supplements{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){body[data-app=pc] .arc-plan-preview{padding:12px 8px}body[data-app=pc] .arc-plan-preview .arc-plan-paper{padding:20px 16px}}
+@media print{body[data-app=pc] .arc-plan-preview{padding:0}body[data-app=pc] .arc-plan-preview .arc-plan-paper{padding:0;container-type:normal}}
+
+/* Three document views share the existing A4 preview. */
+body[data-app=pc] .arc-standard-preview-layout{display:grid;grid-template-columns:184px minmax(0,1fr);align-items:start;gap:16px;min-width:0}
+body[data-app=pc] .arc-standard-preview-nav{position:sticky;top:16px;display:flex;flex-direction:column;gap:4px;padding:8px;background:#fff;border:1px solid var(--ui-line,#e4e7ed);border-radius:6px}
+body[data-app=pc] .arc-standard-preview-nav>a{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:4px;color:var(--ui-secondary,#606266);font-size:14px;font-weight:500;line-height:22px;text-decoration:none}
+body[data-app=pc] .arc-standard-preview-nav>a:hover{background:var(--ui-hover,#f0f7f3);color:var(--ui-primary,#277862)}
+body[data-app=pc] .arc-standard-preview-nav>a.active,body[data-app=pc] .arc-standard-preview-nav>a[aria-current=page]{color:var(--ui-primary,#277862);background:#edf6f1;box-shadow:inset 3px 0 var(--ui-primary,#277862)}
+body[data-app=pc] .arc-standard-preview-content{min-width:0;width:100%}
+@media(max-width:1100px){body[data-app=pc] .arc-standard-preview-layout{grid-template-columns:160px minmax(0,1fr)}}
+@media print{body[data-app=pc] .arc-standard-preview-layout{display:block}body[data-app=pc] .arc-standard-preview-nav{display:none}}
+
+body[data-app=pc] .arc-client-execution-nav-head{display:flex;align-items:stretch;min-height:44px;border-radius:4px}
+body[data-app=pc] .arc-client-execution-nav-head:has(.active){background:#edf6f1;box-shadow:inset 3px 0 var(--ui-primary)}
+body[data-app=pc] .arc-client-execution-nav-head a{display:flex;flex:1;align-items:center;padding:10px 0 10px 12px;color:var(--ui-secondary);font-weight:500;text-decoration:none}
+body[data-app=pc] .arc-client-execution-nav-head button{width:32px;display:grid;place-items:center;padding:0;border:0;border-radius:4px;background:transparent;color:var(--ui-secondary);cursor:pointer}
+body[data-app=pc] .arc-client-execution-nav-head button span{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-1px,-1px)}
+body[data-app=pc] .arc-client-execution-nav-head button[aria-expanded=true] span{transform:rotate(225deg) translate(-1px,-1px)}
+body[data-app=pc] .arc-client-execution-nav-items{margin:4px 0 4px 9px;padding-left:4px;border-left:1px solid var(--ui-line)}
+body[data-app=pc] .arc-client-execution-nav-items a{display:block;padding:6px 7px;border-radius:4px;color:var(--ui-secondary);line-height:20px;text-decoration:none}
+body[data-app=pc] .arc-client-execution-nav-head:hover,body[data-app=pc] .arc-client-execution-nav-items a:hover{background:var(--ui-hover)}
+body[data-app=pc] .arc-client-execution-nav-head a.active,body[data-app=pc] .arc-client-execution-nav-items a[aria-current=page]{color:var(--ui-primary)}
+body[data-app=pc] .arc-client-execution-nav-items a[aria-current=page]{background:#edf6f1;font-weight:500}
+
+body[data-app=pc] .arc-client-execution-preview{container-type:inline-size;border:1px solid var(--ui-line);border-radius:6px;background:#fff;overflow:hidden}
+body[data-app=pc] .arc-client-execution-preview>header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;border-bottom:1px solid var(--ui-line)}
+body[data-app=pc] .arc-client-execution-preview h2{margin:0;font-size:16px;line-height:24px;font-weight:600}
+body[data-app=pc] .arc-client-execution-preview>header span{color:var(--ui-secondary);white-space:nowrap}
+body[data-app=pc] .arc-client-execution-scroll{max-height:max(360px,calc(100dvh - 210px));overflow:auto}
+body[data-app=pc] .arc-client-execution-table{width:100%;min-width:760px;table-layout:fixed}
+body[data-app=pc] .arc-execution-day,body[data-app=pc] .arc-execution-time{width:88px}
+body[data-app=pc] .arc-execution-date{width:120px}
+body[data-app=pc] .arc-execution-method{width:96px}
+body[data-app=pc] .arc-execution-state{width:112px}
+body[data-app=pc] .arc-client-execution-table th{position:sticky;top:0;z-index:2;text-align:left;white-space:nowrap;border-right:1px solid var(--ui-line);border-bottom:1px solid var(--ui-line);padding-inline:12px}
+body[data-app=pc] .arc-client-execution-table :is(th,td):is(:nth-child(-n+3),:nth-last-child(-n+2)){text-align:center;white-space:nowrap}
+body[data-app=pc] .arc-client-execution-table th:last-child,body[data-app=pc] .arc-client-execution-table td:last-child{position:sticky;right:0;border-left:1px solid var(--ui-line);border-right:0}
+body[data-app=pc] .arc-client-execution-table :is(th,td):nth-last-child(2){border-right:0}
+body[data-app=pc] .arc-client-execution-table th:last-child{z-index:3}
+body[data-app=pc] .arc-client-execution-table td:last-child{background:#fff}
+body[data-app=pc] .arc-client-execution-table time{white-space:nowrap;font-variant-numeric:tabular-nums}
+body[data-app=pc] .arc-client-execution-table tbody tr:last-child td{border-bottom:0}
+@container (max-width:790px){
+ body[data-app=pc] .arc-client-execution-table{min-width:520px}
+ body[data-app=pc] .arc-execution-day,body[data-app=pc] .arc-execution-time,body[data-app=pc] .arc-execution-method{width:68px}
+ body[data-app=pc] .arc-execution-date{width:94px}
+ body[data-app=pc] .arc-execution-state{width:88px}
+ body[data-app=pc] .arc-client-execution-preview .arc-client-execution-table :is(th,td){padding:8px 5px!important}
+ body[data-app=pc] .arc-client-execution-table th:is(:nth-child(4),:nth-child(5)){white-space:normal}
+}
+@media print{body[data-app=pc] .arc-client-execution-scroll{max-height:none;overflow:visible}body[data-app=pc] .arc-client-execution-table{min-width:0}}
+
+body[data-app=pc] .pc-plan-preview-paper .arc-plan-cover{text-align:left;border-bottom:1px solid var(--ui-line);padding-bottom:16px}
+body[data-app=pc] .pc-plan-preview-paper .pc-plan-preview-name{margin:0 0 4px;color:var(--ui-secondary)}
+body[data-app=pc] .pc-plan-preview-paper .arc-plan-subtitle{justify-content:flex-start}
+body[data-app=pc] .pc-plan-preview-arrangement{margin-top:20px}
+body[data-app=pc] .pc-plan-baseline-content>.badge{margin-bottom:12px}

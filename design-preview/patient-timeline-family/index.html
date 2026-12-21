@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>养护 · 我的家庭</title><link rel="stylesheet" href="../../vendor/vant.css"><link rel="stylesheet" href="styles.css?v=1"></head>
+<body><div id="app" v-cloak></div>
+<script type="text/x-template" id="page-template">
+ <main class="phone">
+  <iframe ref="patientFrame" class="patient-frame" :src="patientSource" title="患者端" credentialless @load="prepare"/>
+  <van-popup v-model:show="reportsOpen" position="right" class="report-page" aria-label="家庭成员报告">
+   <van-nav-bar :title="selectedReport?selectedReport.title:member+'的报告'" left-text="返回" left-arrow @click-left="back"/>
+   <div v-if="selectedReport" class="report-image"><img :src="selectedReport.image" :alt="member+'的'+selectedReport.title"/></div>
+   <div v-else class="report-list"><van-cell v-for="report in reports" :key="report.id" :title="report.title" :label="report.date" icon="description-o" is-link @click="selectedReport=report"/></div>
+  </van-popup>
+ </main>
+</script>
+<script src="../../vendor/vue.global.prod.mjs"></script><script src="../../vendor/vant.min.mjs"></script><script type="module" src="app.mjs?v=1"></script>
+</body></html>

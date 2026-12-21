@@ -1,0 +1,63 @@
+.assess-lead-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.assess-versions,
+.assess-comparison,
+.assess-plan {
+  padding: 20px;
+}
+
+.assess-lead-heading > .van-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #f0f0f0;
+  font-size: 22px;
+}
+
+.assess-versions > .van-button { margin-top: 15px; }
+.assess-report-title { overflow-wrap: anywhere; }
+.assess-document h3 { font-size: 18px; }
+.assess-document .van-cell__title, .assess-document .van-cell__value { min-width: 0; overflow-wrap: anywhere; }
+.assess-report-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assess-actions .van-button { flex: 1 1 136px; }
+.assess-share { display: grid; gap: 8px; padding: 16px; }
+.assess-share .van-field { padding-inline: 0; }
+.assess-version-options { display: grid; gap: 6px; margin-top: 12px; }
+.assess-version-options > .van-checkbox { min-height: 52px; padding: 8px 0; }
+.assess-version-name { display: grid; line-height: 1.4; }
+.assess-version-name small { color: #565656; font-size: 16px; }
+.assess-table-scroll { margin-top: 14px; overflow-x: auto; }
+.assess-table-scroll table { border-collapse: collapse; width: 100%; margin: 0; font-variant-numeric: tabular-nums; }
+.assess-table-scroll th,
+.assess-table-scroll td { text-align: center; padding: 10px 8px; border-bottom: 1px solid #e7e7e7; white-space: nowrap; }
+.assess-table-scroll tr > :first-child { text-align: left; }
+.assess-table-scroll thead { background: #f3f3f3; }
+.assess-table-scroll tbody tr:last-child > * { border-bottom: 0; }
+.assess-plan .assess-collapse { margin-top: 12px; }
+.assess-plan .assess-collapse .van-cell,
+.assess-plan .assess-collapse .van-collapse-item__content { padding-inline: 0; }
+.assess-plan .assess-collapse p { margin: 0; }
+
+.seven-dimensions .van-collapse-item__content { padding: 0 0 10px; }
+.seven-dimensions-detail { padding: 12px 14px; border-radius: 10px; background: var(--canvas); color: var(--ink); }
+.seven-dimensions-detail p { margin: 4px 0 12px; color: var(--muted); }
+.seven-dimensions-metrics > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding-top: 6px; }
+.seven-dimensions-metrics dd { margin: 0; font-weight: 600; }
+
+.personal-care-preview .fc-directory > button,
+.personal-care-preview .fc-breadcrumb button { min-height: 52px; }
+.personal-care-preview .personal-care-services p { margin-top: 6px; color: var(--muted); }
+.personal-care-preview .personal-care-section-title { margin-bottom: 8px; }
+.personal-care-preview .van-cell__label { font-size: 16px; }
+.personal-care-schedule .van-cell__title { min-width: 0; overflow-wrap: anywhere; }
+.personal-care-schedule .van-cell__value { flex: 0 0 auto; margin-inline-start: 12px; color: var(--muted); font-size: 16px; }
+.personal-care-schedule .personal-care-method { color: var(--muted); font-size: 16px; }
+.personal-care-dates { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.personal-care-dates li { padding: 3px 9px; border-radius: 8px; background: var(--canvas); font-size: 16px; }

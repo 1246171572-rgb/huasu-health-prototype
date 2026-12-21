@@ -1,0 +1,246 @@
+.pp-module-home {
+  --approved-l1-dock-height: 0px;
+}
+
+.review-page .pp-module-home-header,
+.review-page .pp-module-chat-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 66px;
+  height: auto;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--van-border-color);
+  background: #f9fbfe;
+}
+
+.pp-module-home-header > strong {
+  text-align: center;
+}
+
+.pp-module-home.review-page .pp-main,
+.pp-module-chat-open.review-page .pp-main {
+  min-height: calc(100dvh - 66px);
+}
+
+.pp-module-home-header .pp-module-ai-entry {
+  height: 54px;
+  padding: 0 10px 0 3px;
+  border: 0;
+  background: #1263b5;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.pp-module-ai-entry .van-button__text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pp-module-ai-portrait {
+  display: block;
+  flex: none;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 50%;
+}
+
+.pp-module-ai-entry .pp-module-ai-portrait {
+  border: 2px solid #fff;
+}
+
+.pp-module-chat-open.review-page {
+  background: var(--van-background);
+}
+
+.pp-module-chat-icon.van-button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-color: transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #20417d;
+  font-size: 22px;
+}
+
+.pp-module-chat-collapse.van-button {
+  border-color: var(--van-border-color);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 17px;
+}
+
+.pp-module-chat {
+  padding-block: 24px 12px;
+}
+
+.pp-module-chat-message {
+  max-width: 94%;
+  margin: 0 0 18px;
+}
+
+.pp-module-chat-message--user {
+  width: fit-content;
+  max-width: 86%;
+  margin-left: auto;
+}
+
+.pp-module-chat-byline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--van-text-color-2);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.pp-module-chat-bubble {
+  padding: 12px 15px;
+  border: 1px solid var(--van-border-color);
+  border-radius: 16px;
+  background: #fff;
+  font-size: 18px;
+}
+
+.pp-module-chat-message p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.pp-module-chat-message .van-button {
+  margin-top: 8px;
+}
+
+.pp-module-action-bubble {
+  margin-bottom: 18px;
+  padding: 12px;
+}
+
+.pp-module-chat .pp-module-more-actions {
+  background: #fff;
+  border: 1px solid var(--van-border-color);
+}
+
+.pp-module-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pp-module-action-grid .van-button {
+  height: auto;
+  min-height: 50px;
+  padding: 7px;
+  border-color: var(--van-border-color);
+  border-radius: 10px;
+  background: #edf5ff;
+  color: var(--van-text-color);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.pp-module-action-group {
+  margin-top: 14px;
+}
+
+.pp-module-action-group h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.pp-module-history-entry.van-cell {
+  border: 1px solid var(--van-border-color);
+  border-radius: 12px;
+  color: #20417d;
+  background: #edf5ff;
+}
+
+.pp-module-history.van-popup--left {
+  left: max(0px, calc((100% - 520px) / 2));
+  width: min(78vw, 385px);
+  height: 100%;
+  padding: 0 14px 16px;
+  background: #fff;
+}
+
+.pp-module-history-overlay {
+  --van-overlay-background: rgb(32 65 125 / 24%);
+}
+
+.pp-module-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 66px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--van-border-color);
+}
+
+.pp-module-history-group h3,
+.pp-module-history-time {
+  color: var(--van-text-color-2);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pp-module-history-group h3 {
+  margin: 20px 0 4px;
+  padding-inline: 10px;
+}
+
+.pp-module-history-group .van-cell {
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 17px;
+}
+
+.pp-module-history-group .van-cell[aria-current="true"] {
+  background: #edf5ff;
+}
+
+.pp-module-history-time {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.pp-app .pp-ai-dock.pp-module-history-return {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.pp-module-history-entry .van-cell__label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  .pp-module-action-bubble {
+    padding: 8px;
+  }
+
+  .review-page .pp-module-home-header {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .pp-module-ai-entry .van-button__text {
+    gap: 4px;
+  }
+
+  .pp-module-ai-entry .pp-module-ai-portrait {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pp-module-home-header .pp-module-ai-entry {
+    padding-right: 7px;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "deliver",
+  "status": "pending",
+  "receiptId": "d2de3b65-6fc4-4125-816a-8701d62a781e",
+  "input": "/Users/vannyino/Documents/ChatGPT/AI健康管理/.archify/workflow-intake-assessment-cycle-20261121-131820/candidate.json",
+  "output": "/Users/vannyino/Documents/ChatGPT/AI健康管理/demo/app/architecture-diagrams/intake-assessment-cycle-native.html"
+}

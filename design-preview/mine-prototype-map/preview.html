@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>华溯问康 · 患者端</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: #17264a; background: #eaf0f9; font: 15px/1.45 system-ui, -apple-system, "PingFang SC", sans-serif; }
+    .toolbar {
+      position: sticky; top: 0; z-index: 1; display: grid; grid-template-columns: auto minmax(0,1fr) auto;
+      align-items: center; gap: 9px; min-height: 54px; padding: 5px clamp(12px, 4vw, 48px);
+      border-bottom: 1px solid #dce5f2; background: #fff;
+    }
+    .toolbar a, .status button { color: #304ca1; font-weight: 650; text-decoration: none; }
+    .toolbar a { padding: 8px 6px; font-size: 13px; white-space: nowrap; }
+    .toolbar a:hover { text-decoration: underline; }
+    .title { margin: 0; text-align: center; font-size: clamp(14px, 2vw, 17px); overflow-wrap: anywhere; }
+    .title small { display: block; color: #566982; font-size: 11px; font-weight: 500; }
+    .viewport { position: relative; width: min(100%, 390px); margin-inline: auto; background: #fff; box-shadow: 0 8px 36px #263e6414; }
+    .viewport iframe { display: block; width: 100%; height: calc(100dvh - var(--bar-height, 54px)); border: 0; }
+    .viewport:not([data-ready]) iframe { position: absolute; inset: 0; visibility: hidden; }
+    .viewport img { display: block; width: 100%; height: auto; }
+    .viewport[data-image] { width: min(100%, 780px); }
+    .status { margin: 0; padding: 9px 12px; background: #f2f6ff; color: #29436e; font-size: 13px; text-align: center; }
+    .status button { background: #e3ebff; border: 0; border-radius: 6px; padding: 5px 9px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <a id="back" href="./index.html">‹ 返回画布</a>
+    <h1 class="title" id="title"></h1>
+    <a id="view-switch" hidden></a>
+  </header>
+  <main class="viewport">
+    <p class="status" id="loading" role="status">正在打开原型…</p>
+    <p class="status" id="error" role="alert" hidden>原型暂时无法打开。 <button type="button">重试</button></p>
+    <img id="still" alt="" hidden>
+    <iframe id="patient" title="患者端原型" credentialless></iframe>
+  </main>
+  <script type="module">
+    import {getScreen, showScreen} from './open-screen.mjs';
+    import {reviewHash, reviewImage, reviewModule, reviewPoster, reviewPreview, shareLink} from './review-board.mjs';
+    import {sharedScreens} from './shared-screens.mjs';
+
+    const bar = document.querySelector('.toolbar');
+    const viewport = document.querySelector('.viewport');
+    const frame = document.querySelector('#patient');
+    const still = document.querySelector('#still');
+    const loading = document.querySelector('#loading');
+    const error = document.querySelector('#error');
+    const query = new URLSearchParams(location.search);
+    const id = query.get('view') || '';
+    const module = reviewModule(id);
+    const screen = module && await getScreen(id);
+    let imageMode = query.get('mode') === 'image';
+
+    function showError() {
+      loading.hidden = true;
+      error.hidden = false;
+      document.documentElement.dataset.openError = id;
+    }
+
+    error.querySelector('button').addEventListener('click', () => location.reload());
+    new ResizeObserver(() => viewport.style.setProperty('--bar-height', bar.offsetHeight + 'px')).observe(bar);
+    if (!screen) {
+      document.querySelector('#title').textContent = '患者端原型';
+      error.querySelector('button').hidden = true;
+      showError();
+    } else {
+      const title = document.querySelector('#title');
+      title.textContent = screen.title;
+      if (screen.status) {
+        const status = document.createElement('small');
+        status.textContent = screen.status;
+        title.append(status);
+      }
+      document.title = screen.title + ' · 患者端';
+      document.querySelector('#back').href = shareLink('./index.html' + reviewHash(module, id)).href;
+      const viewSwitch = document.querySelector('#view-switch');
+      viewSwitch.href = reviewPreview(id, !imageMode);
+      viewSwitch.textContent = imageMode ? '打开原型' : '查看原图';
+      if (screen.mapOnly || screen.liveOnly) {
+        imageMode = false;
+      } else {
+        const shared = sharedScreens.get(id);
+        const poster = shared ? await getScreen(shared) : screen;
+        const sizes = await fetch('./screens/sizes.json?v=20261208-patient-map', {cache: 'no-cache'}).then(r => r.json());
+        const asset = poster && reviewPoster(poster, sizes);
+        if (asset && Object.hasOwn(sizes, asset)) {
+          viewSwitch.hidden = still.hidden = false;
+          still.src = reviewImage(asset);
+          still.alt = screen.title;
+        } else imageMode = false;
+      }
+    }
+
+    if (screen?.mapOnly) {
+      loading.textContent = screen.note || screen.status || screen.title;
+      frame.hidden = true;
+    } else if (screen && imageMode) {
+      viewport.setAttribute('data-image', '');
+      loading.hidden = frame.hidden = true;
+    } else if (screen) {
+      let started = false;
+      const timeout = setTimeout(showError, 18000);
+      frame.addEventListener('load', async () => {
+        if (started || !frame.contentDocument?.location.pathname.endsWith('/patient.html')) return;
+        started = true;
+        try {
+          await showScreen(frame, screen);
+          viewport.setAttribute('data-ready', '');
+          loading.hidden = still.hidden = error.hidden = true;
+          delete document.documentElement.dataset.openError;
+          document.documentElement.dataset.opened = id;
+        } catch {
+          showError();
+        } finally {
+          clearTimeout(timeout);
+        }
+      });
+      const url = shareLink('../../patient.html');
+      if (screen.patientId) url.searchParams.set('patient', screen.patientId);
+      else url.searchParams.set('previewState', screen.account || 'enrolled');
+      url.hash = screen.hash || module;
+      frame.src = url.href;
+    }
+  </script>
+</body>
+</html>

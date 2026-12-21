@@ -1,0 +1,28 @@
+/* Additive helpers, sharing the established mobile theme. */
+.pp-senior-sheet{left:0;right:0;max-width:480px;margin:auto;max-height:85dvh;overflow:auto;padding:26px 20px calc(22px + env(safe-area-inset-bottom));color:var(--van-text-color)}
+.pp-senior-sheet h2{margin:0 40px 12px 0;font-size:22px;line-height:1.5}
+.pp-senior-sheet p{font-size:18px;line-height:1.65}
+.pp-senior-sheet .van-popup__close-icon{top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px}
+.pp-senior-sheet-actions{display:grid;gap:12px;margin-top:22px}
+.pp-senior-sheet-actions .van-button{min-height:52px;height:auto;padding:12px;font-size:18px}
+.pp-senior-record{margin:18px 0;padding:0}
+.pp-senior-record>div{padding:14px 0;border-bottom:1px solid var(--van-border-color)}
+.pp-senior-record dt{font-size:18px;line-height:1.6;color:var(--van-text-color-2)}
+.pp-senior-record dd{margin:5px 0 0;font-size:28px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+.pp-senior-record dd small{font-size:18px;font-weight:400}
+.pp-senior-options{margin-top:18px}
+.pp-senior-options .van-cell{min-height:58px;align-items:center;padding:14px 12px;font-size:18px}
+.pp-senior-options .van-cell__title{padding-right:12px}
+.pp-senior-receipt{background:var(--van-background);border-radius:14px;padding:20px;margin:18px 0;display:grid;gap:10px}
+.pp-senior-receipt>.van-icon{font-size:32px;color:var(--van-primary-color)}
+.pp-senior-receipt strong{font-size:22px;line-height:1.5}
+.pp-senior-subject{overflow-wrap:anywhere}
+.pp-senior-task-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pp-senior-task-actions .van-button{min-height:48px;font-size:17px}
+.pp-senior-later{display:inline-flex;gap:6px;align-items:center;color:var(--van-primary-color);font-size:16px;padding-top:10px}
+.pp-senior-plan-help.van-button{margin-top:12px}
+.pp-ai-dock.pp-ai-dock--quick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;row-gap:0;padding-top:0}
+.pp-ai-dock--quick>.van-field{width:100%}
+.pp-senior-quick-phrases{grid-column:1/-1;display:flex;gap:6px;align-items:center;justify-content:space-between;min-height:48px}
+.pp-senior-quick-phrases button{min-height:44px;flex:1;padding:6px 2px;border:0;background:transparent;color:var(--van-primary-color);font-size:16px;white-space:nowrap}
+.pp-app:has(.pp-ai-dock--quick) .pp-main{padding-bottom:calc(220px + env(safe-area-inset-bottom))}

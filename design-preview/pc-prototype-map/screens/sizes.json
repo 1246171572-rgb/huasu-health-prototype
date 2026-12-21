@@ -1,0 +1,926 @@
+{
+  "clients": {
+    "width": 1440,
+    "height": 900,
+    "file": "clients-production-20261208.webp"
+  },
+  "pc-client-log": {
+    "width": 560,
+    "height": 223
+  },
+  "pc-client-plan-preview": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-client-plan-preview-production-20261208.webp"
+  },
+  "pc-client-detail": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-client-detail-production-20261208.webp"
+  },
+  "pc-client-execution": {
+    "width": 1440,
+    "height": 638
+  },
+  "pc-client-family": {
+    "width": 1440,
+    "height": 1378
+  },
+  "pc-plan-cycle-record": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-execution-new-form": {
+    "width": 330,
+    "height": 748
+  },
+  "device-management/rings": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-template-execution": {
+    "width": 1440,
+    "height": 620
+  },
+  "work/today": {
+    "width": 1440,
+    "height": 900,
+    "file": "work_today-production-20261208.webp"
+  },
+  "work/messages": {
+    "width": 1440,
+    "height": 620
+  },
+  "work-reminder-task": {
+    "width": 1440,
+    "height": 620
+  },
+  "work/contacts": {
+    "width": 1440,
+    "height": 620
+  },
+  "work-contact-detail": {
+    "width": 1440,
+    "height": 620
+  },
+  "work-contact-handle": {
+    "width": 1440,
+    "height": 620
+  },
+  "work-contact-history": {
+    "width": 1440,
+    "height": 620
+  },
+  "work-contact-history-detail": {
+    "width": 1440,
+    "height": 620
+  },
+  "reports": {
+    "width": 1440,
+    "height": 620
+  },
+  "work-report-entry": {
+    "width": 1440,
+    "height": 620
+  },
+  "work-extraction-review": {
+    "width": 1440,
+    "height": 620
+  },
+  "work-report-all": {
+    "width": 1440,
+    "height": 620
+  },
+  "work-report-all-detail": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-new": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-basic-info": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-client-basic-info-production-20261208.webp"
+  },
+  "pc-client-baseline-history": {
+    "width": 460,
+    "height": 257
+  },
+  "pc-client-baseline-enrollment": {
+    "width": 460,
+    "height": 136
+  },
+  "pc-client-plan-execution": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-client-plan-execution-production-20261208.webp"
+  },
+  "pc-client-reports": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-plan-followup": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-client-plan-followup-production-20261208.webp"
+  },
+  "pc-client-medication": {
+    "width": 1440,
+    "height": 637
+  },
+  "pc-client-checkins": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-followups": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-assessment": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-offline": {
+    "width": 1440,
+    "height": 623
+  },
+  "pc-client-devices": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-client-devices-production-20261208.webp"
+  },
+  "pc-client-points": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-client-points-production-20261208.webp"
+  },
+  "pc-client-orders": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-rights": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-team": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-favorites": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-report-record": {
+    "width": 660,
+    "height": 606,
+    "file": "pc-client-report-record-production-20261208.webp"
+  },
+  "pc-client-report-new": {
+    "width": 330,
+    "height": 365
+  },
+  "pc-client-execution-item": {
+    "width": 440,
+    "height": 312
+  },
+  "pc-client-checkin-record": {
+    "width": 480,
+    "height": 442
+  },
+  "pc-client-followup-new": {
+    "width": 330,
+    "height": 331
+  },
+  "pc-client-followup-history": {
+    "width": 460,
+    "height": 191
+  },
+  "pc-client-assessment-record": {
+    "width": 560,
+    "height": 695
+  },
+  "pc-client-points-detail": {
+    "width": 1120,
+    "height": 792,
+    "file": "pc-client-points-detail-production-20261208.webp"
+  },
+  "pc-client-rights-detail": {
+    "width": 330,
+    "height": 459
+  },
+  "pc-client-team-detail": {
+    "width": 330,
+    "height": 233
+  },
+  "clients/appointments": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-appointment-detail": {
+    "width": 330,
+    "height": 229
+  },
+  "customer-rights": {
+    "width": 1440,
+    "height": 620
+  },
+  "clients/redemptions": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-redemption-detail": {
+    "width": 330,
+    "height": 229
+  },
+  "clients/tags": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-tag-detail": {
+    "width": 330,
+    "height": 310
+  },
+  "pc-client-tag-new": {
+    "width": 330,
+    "height": 293
+  },
+  "archive-config/services/tiers": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/services/stages": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/services/plans": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/services/flows": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/services/team": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/services/reports": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/services/external": {
+    "width": 1440,
+    "height": 620
+  },
+  "care/intake/baseline": {
+    "width": 1440,
+    "height": 900,
+    "file": "care_intake_baseline-production-20261208.webp"
+  },
+  "reports?nav=intake": {
+    "width": 1440,
+    "height": 620
+  },
+  "report-monitoring/adopted?nav=intake": {
+    "width": 1440,
+    "height": 620
+  },
+  "care/plan": {
+    "width": 1440,
+    "height": 620
+  },
+  "execution/patients": {
+    "width": 1440,
+    "height": 620
+  },
+  "followups/today": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-execution-new": {
+    "width": 330,
+    "height": 117
+  },
+  "pc-followup-new": {
+    "width": 330,
+    "height": 117
+  },
+  "assessments/stage?nav=enrollment": {
+    "width": 1440,
+    "height": 620
+  },
+  "care/exit/handling": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-management-assessment-detail": {
+    "width": 1120,
+    "height": 792,
+    "file": "pc-management-assessment-detail-production-20261208.webp"
+  },
+  "execution/detections/watches?nav=reports": {
+    "width": 1440,
+    "height": 900,
+    "file": "execution_detections_watches_nav_reports-production-20261208.webp"
+  },
+  "execution/detections/rings?nav=reports": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-detection-detail-watches": {
+    "width": 660,
+    "height": 551,
+    "file": "pc-detection-detail-watches-production-20261208.webp"
+  },
+  "pc-detection-detail-rings": {
+    "width": 660,
+    "height": 551,
+    "file": "pc-detection-detail-rings-production-20261208.webp"
+  },
+  "report-monitoring/uploads": {
+    "width": 1440,
+    "height": 620
+  },
+  "execution/detections/robots?nav=reports": {
+    "width": 1440,
+    "height": 620
+  },
+  "execution/detections/tongue?nav=reports": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-detection-report-robots": {
+    "width": 480,
+    "height": 850
+  },
+  "pc-detection-report-tongue": {
+    "width": 480,
+    "height": 850
+  },
+  "assessments?nav=reports": {
+    "width": 1440,
+    "height": 900,
+    "file": "assessments_nav_reports-production-20261208.webp"
+  },
+  "pc-comprehensive-report-detail": {
+    "width": 560,
+    "height": 413
+  },
+  "operations/education-push": {
+    "width": 1440,
+    "height": 900,
+    "file": "operations_education-push-production-20261208.webp"
+  },
+  "customer-points": {
+    "width": 1440,
+    "height": 620
+  },
+  "education-push-record": {
+    "width": 330,
+    "height": 344
+  },
+  "point-movement": {
+    "width": 560,
+    "height": 466
+  },
+  "point-movement-source": {
+    "width": 560,
+    "height": 290
+  },
+  "operations/content/watch": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/content/read": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/content/play": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/content/quiz": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/content/measure": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/content/education-review": {
+    "width": 1440,
+    "height": 620
+  },
+  "education-video-add": {
+    "width": 330,
+    "height": 690
+  },
+  "education-article-view": {
+    "width": 330,
+    "height": 477
+  },
+  "education-article-more": {
+    "width": 330,
+    "height": 63
+  },
+  "education-article-preview": {
+    "width": 330,
+    "height": 111
+  },
+  "education-game-view": {
+    "width": 330,
+    "height": 233
+  },
+  "education-quiz-add": {
+    "width": 330,
+    "height": 690
+  },
+  "education-measure-add": {
+    "width": 330,
+    "height": 690
+  },
+  "education-review-detail": {
+    "width": 330,
+    "height": 350
+  },
+  "education-review-form": {
+    "width": 330,
+    "height": 301
+  },
+  "education-review-adjust": {
+    "width": 330,
+    "height": 279
+  },
+  "operations/education-config": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/content-types": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/content-columns": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/point-rules": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/redemption-config": {
+    "width": 1440,
+    "height": 620
+  },
+  "operations/lottery": {
+    "width": 1440,
+    "height": 620
+  },
+  "education-rule-detail": {
+    "width": 330,
+    "height": 283
+  },
+  "education-rule-add": {
+    "width": 330,
+    "height": 408
+  },
+  "education-type-detail": {
+    "width": 330,
+    "height": 122
+  },
+  "education-activity-detail": {
+    "width": 330,
+    "height": 141
+  },
+  "point-rule-edit": {
+    "width": 330,
+    "height": 291
+  },
+  "point-redemption-edit": {
+    "width": 330,
+    "height": 190
+  },
+  "point-lottery-edit": {
+    "width": 330,
+    "height": 306
+  },
+  "commerce/orders": {
+    "width": 1440,
+    "height": 900,
+    "file": "commerce_orders-production-20261208.webp"
+  },
+  "commerce-order-detail": {
+    "width": 330,
+    "height": 748
+  },
+  "commerce-order-more": {
+    "width": 330,
+    "height": 63
+  },
+  "commerce-order-delivery": {
+    "width": 330,
+    "height": 748
+  },
+  "commerce/products": {
+    "width": 1440,
+    "height": 620
+  },
+  "commerce-product-detail": {
+    "width": 560,
+    "height": 748
+  },
+  "commerce-product-add": {
+    "width": 560,
+    "height": 499
+  },
+  "commerce-product-external": {
+    "width": 330,
+    "height": 482
+  },
+  "commerce/packages": {
+    "width": 1440,
+    "height": 620
+  },
+  "commerce-package-detail": {
+    "width": 560,
+    "height": 748
+  },
+  "commerce-package-edit": {
+    "width": 560,
+    "height": 748
+  },
+  "commerce/categories": {
+    "width": 1440,
+    "height": 620
+  },
+  "commerce-category-edit": {
+    "width": 560,
+    "height": 748
+  },
+  "commerce/display": {
+    "width": 1440,
+    "height": 620
+  },
+  "commerce-display-edit": {
+    "width": 560,
+    "height": 748
+  },
+  "commerce/inventory": {
+    "width": 1440,
+    "height": 620
+  },
+  "commerce-stock-detail": {
+    "width": 330,
+    "height": 446
+  },
+  "commerce/aftersales": {
+    "width": 1440,
+    "height": 620
+  },
+  "commerce-aftersale-add": {
+    "width": 330,
+    "height": 505
+  },
+  "commerce/coupons": {
+    "width": 1440,
+    "height": 620
+  },
+  "commerce-coupon-add": {
+    "width": 330,
+    "height": 94
+  },
+  "commerce-coupon-config": {
+    "width": 330,
+    "height": 450
+  },
+  "stores/store-a/appointments": {
+    "width": 1440,
+    "height": 900,
+    "file": "stores_store-a_appointments-production-20261208.webp"
+  },
+  "store-appointment-add": {
+    "width": 330,
+    "height": 748
+  },
+  "store-stock-detail": {
+    "width": 330,
+    "height": 446
+  },
+  "store-rename": {
+    "width": 330,
+    "height": 117
+  },
+  "stores/store-b/appointments": {
+    "width": 1440,
+    "height": 620
+  },
+  "stores/store-c/appointments": {
+    "width": 1440,
+    "height": 620
+  },
+  "stores/store-d/appointments": {
+    "width": 1440,
+    "height": 620
+  },
+  "device-management/config": {
+    "width": 1440,
+    "height": 900,
+    "file": "device-management_config-production-20261208.webp"
+  },
+  "device-catalogue-detail": {
+    "width": 330,
+    "height": 229
+  },
+  "device-catalogue-add": {
+    "width": 330,
+    "height": 315
+  },
+  "device-catalogue-edit": {
+    "width": 330,
+    "height": 315
+  },
+  "device-management/watches": {
+    "width": 1440,
+    "height": 620
+  },
+  "device-management/robots": {
+    "width": 1440,
+    "height": 620
+  },
+  "device-rings-detail": {
+    "width": 1440,
+    "height": 900,
+    "file": "device-rings-detail-production-20261208.webp"
+  },
+  "device-watches-detail": {
+    "width": 1440,
+    "height": 620
+  },
+  "device-robots-detail": {
+    "width": 1440,
+    "height": 620
+  },
+  "device-wearable-edit": {
+    "width": 660,
+    "height": 377,
+    "file": "device-wearable-edit-production-20261208.webp"
+  },
+  "device-robot-edit": {
+    "width": 330,
+    "height": 190
+  },
+  "archive-config/forms?category=02": {
+    "width": 1440,
+    "height": 900,
+    "file": "archive-config_forms_category_02-production-20261208.webp"
+  },
+  "archive-config/forms?category=03": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/forms?category=04": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/forms?category=05": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/forms?category=06": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/forms?category=07": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/forms?category=08": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/forms?category=09": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/forms?category=10": {
+    "width": 1440,
+    "height": 620
+  },
+  "archive-config/forms?category=11": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-form-02": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-form-03": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-form-04": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-form-05": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-form-06": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-form-07": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-form-08": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-form-09": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-form-11": {
+    "width": 1440,
+    "height": 648
+  },
+  "cfg-form-10": {
+    "width": 1440,
+    "height": 1081
+  },
+  "archive-config/templates": {
+    "width": 1440,
+    "height": 900,
+    "file": "archive-config_templates-production-20261208.webp"
+  },
+  "cfg-template-full": {
+    "width": 1440,
+    "height": 900,
+    "file": "cfg-template-full-production-20261208.webp"
+  },
+  "cfg-template-schedules": {
+    "width": 1440,
+    "height": 768
+  },
+  "cfg-template-followup": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-template-preview": {
+    "width": 1440,
+    "height": 900,
+    "file": "cfg-template-preview-production-20261208.webp"
+  },
+  "cfg-template-preview-execution": {
+    "width": 1440,
+    "height": 900,
+    "file": "cfg-template-preview-execution-production-20261208.webp"
+  },
+  "cfg-template-preview-followup": {
+    "width": 1440,
+    "height": 660
+  },
+  "cfg-template-form-picker": {
+    "width": 1440,
+    "height": 2600
+  },
+  "cfg-template-packages": {
+    "width": 1440,
+    "height": 860
+  },
+  "cfg-template-edit-execution": {
+    "width": 1440,
+    "height": 860
+  },
+  "cfg-template-edit-followup": {
+    "width": 1440,
+    "height": 860
+  },
+  "system/design": {
+    "width": 1440,
+    "height": 620
+  },
+  "cfg-template-audit": {
+    "width": 1440,
+    "height": 860
+  },
+  "cfg-score-edit": {
+    "width": 1440,
+    "height": 620
+  },
+  "system/rules": {
+    "width": 1440,
+    "height": 620
+  },
+  "assessment-management": {
+    "width": 1440,
+    "height": 900,
+    "file": "assessment-management-production-20261208.webp"
+  },
+  "system/roles": {
+    "width": 1440,
+    "height": 900,
+    "file": "system_roles-production-20261208.webp"
+  },
+  "sys-role-manager": {
+    "width": 1440,
+    "height": 620
+  },
+  "sys-role-admin": {
+    "width": 1440,
+    "height": 620
+  },
+  "system/accounts": {
+    "width": 1440,
+    "height": 900,
+    "file": "system_accounts-production-20261208.webp"
+  },
+  "sys-account-new": {
+    "width": 1440,
+    "height": 620
+  },
+  "sys-account-detail": {
+    "width": 1440,
+    "height": 900,
+    "file": "sys-account-detail-production-20261208.webp"
+  },
+  "sys-account-edit": {
+    "width": 1440,
+    "height": 620
+  },
+  "system/agents": {
+    "width": 1440,
+    "height": 620
+  },
+  "sys-agent-edit": {
+    "width": 1440,
+    "height": 620
+  },
+  "sys-agent-schedule": {
+    "width": 1440,
+    "height": 620
+  },
+  "pc-client-bindings": {
+    "width": 1120,
+    "height": 564,
+    "file": "pc-client-bindings-production-20261208.webp"
+  },
+  "pc-client-binding-detail": {
+    "width": 660,
+    "height": 754,
+    "file": "pc-client-binding-detail-production-20261208.webp"
+  },
+  "pc-client-binding-new": {
+    "width": 660,
+    "height": 377,
+    "file": "pc-client-binding-new-production-20261208.webp"
+  },
+  "pc-client-binding-authorize": {
+    "width": 660,
+    "height": 204,
+    "file": "pc-client-binding-authorize-production-20261208.webp"
+  },
+  "pc-client-binding-unbind": {
+    "width": 660,
+    "height": 204,
+    "file": "pc-client-binding-unbind-production-20261208.webp"
+  },
+  "pc-report-category-health": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-report-category-health-production-20261208.webp"
+  },
+  "pc-report-category-cycle": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-report-category-cycle-production-20261208.webp"
+  },
+  "pc-report-category-stage": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-report-category-stage-production-20261208.webp"
+  },
+  "pc-report-category-detection": {
+    "width": 1440,
+    "height": 900,
+    "file": "pc-report-category-detection-production-20261208.webp"
+  },
+  "pc-report-preview-cycle": {
+    "width": 660,
+    "height": 372,
+    "file": "pc-report-preview-cycle-production-20261208.webp"
+  },
+  "pc-report-preview-stage": {
+    "width": 660,
+    "height": 310,
+    "file": "pc-report-preview-stage-production-20261208.webp"
+  },
+  "pc-report-preview-detection": {
+    "width": 660,
+    "height": 356,
+    "file": "pc-report-preview-detection-production-20261208.webp"
+  }
+}

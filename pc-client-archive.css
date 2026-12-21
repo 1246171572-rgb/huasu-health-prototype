@@ -1,0 +1,126 @@
+@import url('./pc-field-requirement.css');
+.pc-client-archive{color:#303133;font-size:14px;min-width:0;--pca-line:#e4e7ed;--pca-green:#277862}.pc-client-archive *{box-sizing:border-box}.pca-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:23px}.pca-heading h1{font-size:25px;font-weight:600}.pca-client-heading{display:flex;align-items:center;gap:16px;margin:18px 0 22px}.pca-client-heading>div{flex:1}.pca-client-heading h1{font-size:26px;font-weight:600}.pca-client-heading p{font-size:13px;color:#909399;margin:9px 0 0}.pca-client-heading>.avatar{width:52px;height:52px}.pc-client-archive .tabs{margin-bottom:22px}.pca-template-strip{display:flex;justify-content:space-between;align-items:center;gap:20px;background:white;border:1px solid var(--pca-line);border-radius:7px;padding:18px 22px;margin-bottom:22px}.pca-template-strip strong{font-size:13px;font-weight:500}.pca-template-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pca-template-tags>span{font-size:12px;background:#eff6f2;color:#507b63;border:1px solid #dcebe2;padding:5px 9px;border-radius:4px}.pca-archive-layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:20px;align-items:start}.pca-category-nav{background:white;border:1px solid var(--pca-line);border-radius:7px;padding:20px 9px;position:sticky;top:94px}.pca-category-nav h3{font-size:14px;font-weight:500;padding:0 12px;margin-bottom:14px}.pca-category-nav>a{display:flex;justify-content:space-between;align-items:center;gap:7px;color:#606266;font-size:12px;padding:13px 12px;border-radius:5px;text-decoration:none;line-height:1.6}.pca-category-nav>a small{font-size:11px;color:#a8abb2}.pca-category-nav>a.active{background:#edf6f1;color:var(--pca-green);font-weight:500}.pca-category-nav>a:hover{background:#f4f8f6}.pca-category-content{min-width:0}.pca-section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;padding:0 3px}.pca-section-title h2{font-size:18px;font-weight:500}.pca-section-title>span{font-size:12px;color:#909399}.pca-form-card{background:white;border:1px solid var(--pca-line);border-radius:7px;margin-bottom:15px;overflow:hidden}.pca-form-card>summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:19px 21px;cursor:pointer;list-style:none}.pca-form-card>summary::-webkit-details-marker{display:none}.pca-form-card>summary>span{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.pca-form-card>summary strong{font-size:14px;font-weight:500}.pca-form-card>summary svg{color:#79a08a;flex-shrink:0}.pca-form-card>summary small{font-size:11px;color:#909399}.pca-form-card[open]>summary{border-bottom:1px solid #ebeef5}.pca-form-card[open]>summary>svg{transform:rotate(90deg)}.pca-form-body{padding:20px}.pca-form-toolbar{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:16px}.pca-form-toolbar>span{color:#909399;font-size:12px;line-height:1.8}.pca-table-scroll{overflow:auto;max-height:620px;border:1px solid #ebeef5;border-bottom:0;border-radius:5px}.pca-table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:13px}.pca-table th{font-size:12px;font-weight:500;text-align:left;background:#f5f7fa;color:#606266;position:sticky;top:0;z-index:2;padding:14px 16px;border-bottom:1px solid #ebeef5}.pca-table td{border-bottom:1px solid #ebeef5;background:white;padding:15px 16px;line-height:1.7;overflow-wrap:anywhere}.pca-table tr:nth-child(even)>td{background:#fafafa}.pca-table tr:hover>td{background:#f2f7f4}.pca-table th.pca-operation{width:180px}.pca-table td.pca-operation,.pca-table th.pca-operation{position:sticky;right:0;z-index:1;border-left:1px solid #ebeef5}.pca-table th.pca-operation{z-index:3}.pca-table .pca-operation .btn{font-size:12px;padding:7px 12px}.pca-table .pca-operation .text-button{display:inline-block;font-size:12px;margin-top:5px}.pca-record-scroll{border:1px solid #ebeef5;border-bottom:0;overflow:auto;max-height:610px}.pca-record-table{min-width:540px}.pca-record-table td{vertical-align:top;border-right:1px solid #ebeef5;padding:14px 16px}.pca-record-table td:last-child{border-right:0}.pca-record-table td:first-child{color:#525f57;font-weight:500}.pca-record-table td .pca-unit{display:block;font-size:11px;color:#909399;font-weight:400;margin-top:4px}.pca-value{white-space:pre-wrap;line-height:1.8}.pca-blank{color:#b4b8b5;font-weight:400}.pca-field-rules{margin-top:6px;font-size:11px;color:#909399;font-weight:400}.pca-field-rules>summary{cursor:pointer;color:#82978a}.pca-field-rules>div{padding:8px 0;white-space:pre-wrap;line-height:1.9}.pca-context{display:block;font-size:11px;color:#909399;margin-top:6px;font-weight:400}.pca-form-rules{padding:12px 0 18px;color:#6c8275;font-size:12px}.pca-form-rules summary{cursor:pointer}.pca-form-rules ul{line-height:1.9;margin:10px 0 0;padding-left:20px}.pca-record-editor input:not([type=checkbox]),.pca-record-editor select,.pca-record-editor textarea{width:100%;min-width:0;padding:9px 11px;font-size:13px;line-height:1.6;color:#303133;border:1px solid #dcdfe6;border-radius:4px;background:white;font-family:inherit;outline:none}.pca-record-editor input:focus,.pca-record-editor textarea:focus,.pca-record-editor select:focus{border-color:#70a68f;box-shadow:0 0 0 2px #2778620b}.pca-record-editor input[readonly]{background:#f5f7fa;color:#909399}.pca-input-label{display:block}.pca-options{display:flex;gap:10px 18px;flex-wrap:wrap;padding:4px 0}.pca-options label{display:flex;align-items:center;gap:6px;font-size:12px}.pca-options input{accent-color:var(--pca-green)}.pca-record-editor>.checkbox{margin-top:18px}.pca-record-editor .form-actions{position:sticky;bottom:-1px;background:white;padding-top:18px}.pca-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}.pca-summary-grid>article{background:white;border:1px solid var(--pca-line);border-radius:7px;padding:21px;min-width:0}.pca-summary-grid small{display:block;color:#909399;font-size:12px}.pca-summary-grid strong{display:block;font-size:23px;font-weight:500;color:#375b4a;margin:12px 0;line-height:1.4;overflow-wrap:anywhere}.pca-summary-grid span{color:#909399;font-size:12px}.pca-summary-grid a{display:flex;align-items:center;gap:4px;color:#5d8d73;font-size:11px;text-decoration:none;margin-top:14px}.pca-overview-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:20px;align-items:start}.pca-overview-grid .card{min-width:0}.pca-overview-grid .pca-operation{width:95px!important}.pca-task{border-bottom:1px solid #ebeef5;padding:18px 0;display:grid;grid-template-columns:1fr auto;gap:9px}.pca-task strong{font-size:13px;font-weight:500}.pca-task span{color:#909399;font-size:12px;grid-column:1}.pca-task .btn{grid-column:2;grid-row:1/3;font-size:11px;padding:6px 11px}.pca-list-toolbar{margin-bottom:18px;display:flex;gap:14px}.pca-list-toolbar input{width:280px;font-size:13px;border:1px solid #dcdfe6;border-radius:4px;padding:10px 12px}.pca-empty{padding:30px;color:#909399;text-align:center}.pca-template-picker{border:1px solid #e4e7ed;border-radius:6px;padding:16px;margin-bottom:15px}.pca-template-picker legend{color:#466b57;font-size:14px;padding:0 7px}.pca-template-picker .checkbox{margin:8px 0}.pca-template-picker small{color:#a3aaa6;font-size:11px;margin-left:10px}.pca-original-meta{font-size:12px;color:#909399;margin-bottom:16px}.pca-no-match{color:#b18a4a;font-size:11px;margin-top:6px}.pc-client-archive .pca-table-scroll>table{min-width:600px}
+.pc-client-archive .pca-field-rules>summary{font-size:11px!important;font-weight:400!important;line-height:18px!important;padding:0!important;margin:0!important}.pc-client-archive .pca-field-rules>summary:before{font-size:9px}.pc-client-archive .pca-record-table input:not([type=checkbox]),.pc-client-archive .pca-record-table select{min-height:34px}.pc-client-archive .pca-record-table td{height:auto!important}.pc-client-archive .pca-record-editor>.checkbox{position:relative;z-index:2;background:white;padding:9px 0}.pc-client-archive .pca-record-editor .form-actions{position:static}
+@media(min-width:1100px){.modal:has(.pc-client-archive){width:min(1050px,94vw);max-width:1050px}}@media(max-width:1200px){.pca-archive-layout{grid-template-columns:190px minmax(0,1fr);gap:15px}.pca-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pca-overview-grid{grid-template-columns:1fr}.pca-form-body{padding:16px}.pca-category-nav>a{padding:12px 8px}}@media(max-width:800px){.pca-archive-layout{grid-template-columns:1fr}.pca-category-nav{position:static;display:flex;overflow:auto;gap:8px;padding:12px}.pca-category-nav h3{display:none}.pca-category-nav>a{white-space:nowrap;gap:12px}.pca-client-heading{flex-wrap:wrap}.pca-template-strip{flex-wrap:wrap}.pca-summary-grid{grid-template-columns:1fr 1fr}.pca-record-table{min-width:500px}.pca-form-toolbar{flex-wrap:wrap}}
+
+/* Indicator roles and attached details stay inside one mother row. */
+.pc-client-archive .pca-role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;min-width:0}
+.pc-client-archive .pca-role-entry{min-width:0;display:grid;align-content:start;gap:8px}
+.pc-client-archive .pca-role-label{font-size:14px;font-weight:600;color:var(--text-muted,#65726d)}
+.pc-client-archive .pca-supplements{display:grid;gap:12px;padding:12px;background:var(--surface-muted,#f7faf8);border-radius:6px}
+.pc-client-archive .pca-supplement{display:grid;gap:6px;min-width:0;font-size:14px}
+.pc-client-archive .pca-supplement>span{color:var(--text-muted,#65726d)}
+.pc-client-archive .pca-legacy-values{margin-top:16px;padding:12px;border:1px solid var(--border,#e0e8e3);border-radius:6px}
+.pc-client-archive .pca-legacy-values p{margin:10px 0;overflow-wrap:anywhere}
+
+/* Customer records use desktop field groups with the existing native controls. */
+body[data-app=pc] .pc-client-archive>.pc-list-panel,body[data-app=pc] .pc-client-archive>.card{margin-bottom:16px}
+body[data-app=pc] .pc-client-archive>.pca-client-heading{gap:12px;margin:8px 0 12px}
+body[data-app=pc] .pc-client-archive .pca-client-heading>.avatar{width:40px;height:40px;font-size:18px}
+body[data-app=pc] .pc-client-archive>.tabs{gap:24px;margin-bottom:16px;flex-wrap:wrap}
+body[data-app=pc] .pc-client-archive>.tabs a{padding:8px 0 10px}
+body[data-app=pc] .pc-client-archive .pca-template-strip{padding:12px 16px;gap:16px;margin-bottom:16px}
+body[data-app=pc] .pc-client-archive .pca-template-strip>div{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+body[data-app=pc] .pc-client-archive .pca-template-tags{margin-top:0;gap:8px}
+body[data-app=pc] .pc-client-archive .pca-archive-layout{grid-template-columns:208px minmax(0,1fr);gap:16px}
+body[data-app=pc] .pc-client-archive .pca-category-nav{padding:12px 8px;top:16px}
+body[data-app=pc] .pc-client-archive .pca-category-nav>a{padding:8px 10px;min-height:38px}
+body[data-app=pc] .pc-client-archive .pca-category-nav h3{padding:0 10px;margin-bottom:10px}
+body[data-app=pc] .pc-client-archive .pca-section-title{margin-bottom:12px}
+body[data-app=pc] .pc-client-archive .pca-form-card{border-radius:6px;margin-bottom:16px;overflow:visible}
+body[data-app=pc] .pc-client-archive .pca-form-card>summary{padding:12px 16px;gap:12px}
+body[data-app=pc] .pc-client-archive .pca-form-body{padding:16px}
+body[data-app=pc] .pc-client-archive .pca-form-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+body[data-app=pc] .pc-client-archive .pca-form-toolbar>.btn:only-child{margin-left:auto}
+body[data-app=pc] .pc-client-archive .pca-form-toolbar>span{font-size:12px;line-height:18px;color:var(--ui-muted)}
+body[data-app=pc] .pca-record-sheet{container:pca-sheet / inline-size;min-width:0}
+body[data-app=pc] .pca-sheet-section{padding:16px 0;border-bottom:1px solid var(--ui-line)}
+body[data-app=pc] .pca-sheet-section:first-child{padding-top:0}
+body[data-app=pc] .pca-sheet-section:last-child{padding-bottom:0;border-bottom:0}
+body[data-app=pc] .pca-sheet-section-heading{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+body[data-app=pc] .pca-sheet-section-heading>span{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;border-radius:4px;background:var(--ui-hover);color:var(--ui-primary);font-size:12px}
+body[data-app=pc] .pca-sheet-section-heading>h3{font-size:16px;font-weight:600;line-height:24px;margin:0}
+body[data-app=pc] .pca-sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-items:start}
+body[data-app=pc] .pca-sheet-field{min-width:0}
+body[data-app=pc] .pca-sheet-wide{grid-column:1/-1}
+body[data-app=pc] .pca-field-heading{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;min-height:22px}
+body[data-app=pc] .pca-field-label{font-size:14px;line-height:22px;font-weight:500;color:var(--ui-text);overflow-wrap:anywhere}
+body[data-app=pc] .pca-field-heading .pc-field-requirement{display:inline-flex;margin:0 0 0 auto;flex:none;line-height:18px}
+body[data-app=pc] .pca-field-heading .pc-requirement-status{font-size:12px;padding:0 4px}
+body[data-app=pc] .pca-field-heading .pca-unit{margin:0;font-size:12px;color:var(--ui-secondary);line-height:18px}
+body[data-app=pc] .pca-sheet-field .pc-requirement-condition{font-size:12px;line-height:18px;color:var(--ui-muted);margin:6px 0 0}
+body[data-app=pc] .pca-sheet-field .pca-role-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px 20px}
+body[data-app=pc] .pca-sheet-field .pca-value{min-height:36px;line-height:22px;padding:7px 10px;background:#f8fafb;border:1px solid #edf0f3;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+body[data-app=pc] .pca-sheet-field .pca-role-entry{gap:6px}
+body[data-app=pc] .pca-sheet-field .pca-role-label{font-size:12px;line-height:18px;font-weight:400;color:var(--ui-secondary)}
+body[data-app=pc] .pca-sheet-field .pca-field-rules{margin-top:6px}
+body[data-app=pc] .pca-sheet-field .pca-field-rules>div{padding:8px 10px;background:var(--ui-bg);border-radius:4px;line-height:20px!important}
+body[data-app=pc] .pca-sheet-field .pca-options{padding:0;gap:8px 16px;min-height:36px;align-items:center}
+body[data-app=pc] .pca-sheet-field .pca-options label{min-height:30px;display:inline-flex;align-items:center;gap:6px;font-size:14px;line-height:22px}
+body[data-app=pc] .pca-sheet-field .pca-supplements{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px 16px;border:1px solid var(--ui-line);background:#f8fafb;border-radius:4px}
+body[data-app=pc] .pca-sheet-field .pca-supplement:has(textarea){grid-column:1/-1}
+body[data-app=pc] .pca-sheet-field .pca-supplement>span{font-size:12px;line-height:18px}
+body[data-app=pc] .pca-sheet-field .pca-no-match{font-size:12px;line-height:18px}
+body[data-app=pc] .pc-client-archive .pca-record-editor .form-actions{padding-top:16px;margin-top:16px;border-top:1px solid var(--ui-line)}
+body[data-app=pc] .modal:has(.pca-record-sheet){width:min(1120px,calc(100vw - 48px));max-width:1120px}
+body[data-app=pc] .modal:has(.pc-client-archive){max-height:88dvh}
+body[data-app=pc] .modal .pc-client-archive>.pca-original-meta,body[data-app=pc] .modal .pc-client-archive>p{margin:0 0 12px;font-size:14px;line-height:22px}
+body[data-app=pc] .modal .pc-client-archive .pca-template-picker{padding:12px 16px;margin-bottom:12px;border-radius:4px}
+body[data-app=pc] .modal .pc-client-archive .pca-template-picker legend{font-size:14px;font-weight:500}
+body[data-app=pc] .modal .pc-client-archive .pca-template-picker .checkbox{display:inline-flex;margin:6px 24px 6px 0;min-height:28px}
+body[data-app=pc] .modal .pc-client-archive .pca-template-picker small{margin-left:6px;font-size:12px}
+body[data-app=pc] .pc-client-archive .pc-ui-empty{height:64px!important;padding:16px!important}
+body[data-app=pc] .pc-client-archive :is(.pc-ui-filters,.pc-ui-pagination){padding:10px 16px}
+body[data-app=pc] .pc-client-archive .pc-ui-table-scroll{max-height:540px}
+body[data-app=pc] .pc-client-archive .pc-list-panel:has(table:is([data-ui-list-id^=client-delivery-],[data-ui-list-id^=client-publication-])) :is(.pc-ui-filters,.pc-list-toolbar,.pc-ui-pagination){padding:4px 16px;min-height:44px}
+body[data-app=pc] .pc-client-archive .pc-list-panel:has(table:is([data-ui-list-id^=client-delivery-],[data-ui-list-id^=client-publication-])) .pc-ui-empty{height:40px!important;padding:8px 16px!important}
+body[data-app=pc] .modal .pc-client-archive .pca-record-editor>.form-actions{position:sticky;bottom:-20px;z-index:3;background:#fff;padding:12px 0;margin-top:16px;box-shadow:0 -5px 10px #30313306}
+body[data-app=pc] .pc-customer-commerce .pc-standard-list{min-width:980px}
+body[data-app=pc] .pc-customer-commerce .pc-standard-list:has(th:nth-child(10)){min-width:1320px}
+body[data-app=pc] .pc-customer-commerce .pc-standard-list th:first-child{width:170px}
+body[data-app=pc] .pc-customer-commerce .pc-standard-list th[data-ui-column-kind=date]{width:164px}
+body[data-app=pc] .modal:has(.personal-plan-prototype){width:min(1120px,calc(100vw - 48px));max-width:1120px}
+body[data-app=pc] .modal .personal-plan-prototype{font-size:14px;max-width:none}
+/* Summary fields retain the same table search, sorting, pagination and actions. */
+body[data-app=pc] .pc-client-archive .pca-table-scroll:has(.pca-value-card-table){max-height:none;overflow:visible}
+body[data-app=pc] .pc-client-archive table.pc-standard-list.pca-value-card-table{display:block;min-width:0;width:100%;padding:0 16px 16px}
+body[data-app=pc] .pca-value-card-table thead{display:block}
+body[data-app=pc] .pca-value-card-table thead tr{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0 12px}
+body[data-app=pc] .pc-client-archive .pca-value-card-table th{position:static;display:block;height:auto;min-height:28px;min-width:0;width:auto;padding:3px 8px!important;font-size:12px!important;line-height:20px;border:1px solid var(--ui-line);border-radius:4px;box-shadow:none}
+body[data-app=pc] .pca-value-card-table tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body[data-app=pc] .pca-value-card-table tbody tr{display:flex;flex-direction:column;min-width:0;padding:12px;border:1px solid var(--ui-line);border-radius:4px;background:#fff}
+body[data-app=pc] .pc-client-archive .pca-value-card-table tbody tr>td{display:block;position:static;height:auto!important;min-width:0;width:100%;padding:0!important;margin:0;border:0;box-shadow:none;background:transparent;text-align:left!important}
+body[data-app=pc] .pca-value-card-table tbody td:first-child{font-weight:500;color:var(--ui-secondary)}
+body[data-app=pc] .pca-value-card-table tbody td:nth-child(2){flex:1;padding-top:8px!important;white-space:pre-wrap;overflow-wrap:anywhere}
+body[data-app=pc] .pca-value-card-table tbody td:nth-child(3){font-size:12px;color:var(--ui-muted)}
+body[data-app=pc] .pca-value-card-table tbody td:last-child{padding-top:10px!important}
+body[data-app=pc] .pca-value-card-table .pc-ui-cell-content{white-space:normal;max-height:none;overflow:visible}
+body[data-app=pc] .pca-value-card-table tbody tr[data-ui-empty]{grid-column:1/-1;border:0}
+body[data-app=pc] .pca-value-card-table[data-ui-list-id=confirmed-plan] tbody{grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-app=pc] .pca-value-card-table[data-ui-list-id=confirmed-plan] tbody td:last-child{white-space:normal}
+body[data-app=pc] .pca-value-card-table .pca-role-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+body[data-app=pc] .modal:has(form[data-form=w-pc-archive-deliver]){width:min(560px,calc(100vw - 48px))}
+body[data-app=pc] .modal .pc-client-archive form[data-form=w-pc-care-confirm]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+body[data-app=pc] .modal .pc-client-archive form[data-form=w-pc-care-confirm]>.field{margin:0}
+body[data-app=pc] .modal .pc-client-archive form[data-form=w-pc-care-confirm]>.field:first-of-type,body[data-app=pc] .modal .pc-client-archive form[data-form=w-pc-care-confirm]>.checkbox,body[data-app=pc] .modal .pc-client-archive form[data-form=w-pc-care-confirm]>.form-actions{grid-column:1/-1}
+@media(max-width:1200px){body[data-app=pc] .pca-value-card-table tbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){body[data-app=pc] .pca-value-card-table tbody,body[data-app=pc] .modal .pc-client-archive form[data-form=w-pc-care-confirm]{grid-template-columns:minmax(0,1fr)}}
+@container pca-sheet (min-width:900px){body[data-app=pc] .pca-sheet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container pca-sheet (max-width:580px){body[data-app=pc] .pca-sheet-grid,body[data-app=pc] .pca-sheet-field .pca-supplements{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){body[data-app=pc] .pc-client-archive .pca-archive-layout{grid-template-columns:184px minmax(0,1fr)}}
+@media(max-width:800px){body[data-app=pc] .pc-client-archive .pca-archive-layout{grid-template-columns:minmax(0,1fr)}body[data-app=pc] .pc-client-archive .pca-template-strip{flex-wrap:wrap}body[data-app=pc] .modal:has(.pca-record-sheet){width:calc(100vw - 24px)}}
+
+/* Compact customer intake: existing fields and values keep their original bindings. */
+body[data-app=pc] [data-client-document-view=details]{width:100%;max-width:1120px;min-width:0}
+body[data-app=pc] [data-client-document-view=details] .pc-client-archive-sections{gap:16px}
+body[data-app=pc] [data-client-document-view=details] .pca-client-detail-section{padding:16px}
+body[data-app=pc] [data-client-document-view=details] .pca-section-title{margin-bottom:12px;padding:0}
+body[data-app=pc] [data-client-document-view=details] .pca-client-detail-form-title{margin-bottom:12px;font-size:14px;line-height:22px;font-weight:500;color:var(--ui-secondary)}
+body[data-app=pc] [data-client-document-view=details] .pca-client-detail-form+.pca-client-detail-form{padding-top:16px;margin-top:16px}
+/* Field layout is shared through pc-form-sheet.css and pc-form-sheet.mjs. */
+body[data-app=pc] .pca-create-profile{width:100%;max-width:1120px}
+body[data-app=pc] #app [data-filing-compact] .pc-form-content textarea{min-height:36px;field-sizing:content}
+@container pc-form (min-width:621px){
+ body[data-app=pc] #app .pc-form-grid:has(>[data-filing-compact]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-app=pc] #app .pc-form-field[data-filing-compact]{grid-column:auto}
+}

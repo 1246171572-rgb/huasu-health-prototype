@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>华溯健康 · PC工作台</title>
+  <link rel="stylesheet" href="./board.css?v=20261208-pc-map-2">
+</head>
+<body class="preview-page">
+  <header class="preview-bar" id="toolbar">
+    <a id="back" href="./index.html">‹ 返回画布</a>
+    <h1 id="title">PC工作台</h1>
+    <a id="switch" hidden></a>
+  </header>
+  <p id="status" role="status">正在打开…</p>
+  <img id="photo" alt="" hidden>
+  <iframe id="workbench" title="PC工作台" credentialless></iframe>
+  <script type="module">
+    import {screens,boardHash,imageURL,screenURL} from './catalog.mjs';
+    import {showScreen} from './open-screen.mjs';
+    const params = new URLSearchParams(location.search);
+    const id = params.get('view');
+    const node = screens.get(id);
+    const frame = document.querySelector('#workbench');
+    const status = document.querySelector('#status');
+    const capture = params.has('capture');
+
+    if (capture) {
+      document.body.classList.add('capture');
+      frame.src = '../../workbench.html#work/today';
+    } else if (!node) {
+      status.textContent = '页面入口不存在。';
+    } else {
+      const image = params.get('mode') === 'image';
+      document.title = node.title + ' · PC工作台';
+      document.querySelector('#title').textContent = node.title;
+      document.querySelector('#back').href = './index.html' + boardHash(node.group, id);
+      const toggle = document.querySelector('#switch');
+      toggle.hidden = false;
+      toggle.href = screenURL(id, !image);
+      toggle.textContent = image ? '打开原型' : '查看原图';
+      if (image) {
+        status.hidden = frame.hidden = true;
+        const photo = document.querySelector('#photo');
+        photo.hidden = false;
+        photo.alt = node.title;
+        const sizes = await fetch('./screens/sizes.json?v=20261208-pc-map', {cache:'no-cache'}).then(response => response.json());
+        photo.src = imageURL(id, sizes[id]);
+      } else {
+        let started = false;
+        frame.addEventListener('load', async () => {
+          if (started || !frame.contentDocument?.location.pathname.endsWith('/workbench.html')) return;
+          started = true;
+          try {
+            await showScreen(frame, id);
+            document.documentElement.dataset.opened = id;
+            status.hidden = true;
+          } catch (error) {
+            document.documentElement.dataset.openError = id;
+            status.textContent = error.message;
+          }
+        });
+        frame.src = '../../workbench.html?role=' + (node.role || 'admin') + '#work/today';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.pp-service-team-root{margin-top:24px;color:var(--van-text-color);font-family:inherit}
+.pp-service-team-heading{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.pp-service-team-heading h2,.pp-service-team-popup-panel h2{margin:0;font-size:var(--van-font-size-lg);line-height:var(--van-line-height-lg);font-weight:650}
+.pp-service-team-heading p{margin:4px 0 0;color:var(--van-text-color-2);font-size:var(--van-font-size-sm);line-height:var(--van-line-height-sm)}
+.pp-service-team-mark,.pp-service-team-role-icon,.pp-service-team-family-icon{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:14px;background:var(--van-background);color:var(--van-primary-color);font-size:26px}
+.pp-service-team-roles{overflow:hidden;border:1px solid var(--van-border-color);border-radius:var(--van-cell-group-inset-border-radius,14px);background:var(--van-background-2)}
+.pp-service-team-role{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:start;column-gap:12px;row-gap:10px;padding:16px}
+.pp-service-team-role+.pp-service-team-role{border-top:1px solid var(--van-border-color)}
+.pp-service-team-role-ai{background:var(--van-background)}
+.pp-service-team-role-copy{min-width:0}
+.pp-service-team-role h3,.pp-service-team-family h3{margin:0;font-size:var(--van-font-size-md);line-height:var(--van-line-height-md);font-weight:650;overflow-wrap:anywhere}
+.pp-service-team-role p,.pp-service-team-family p{margin:4px 0 0;font-size:var(--van-font-size-sm);line-height:var(--van-line-height-sm);color:var(--van-text-color-2)}
+.pp-service-team-role-label{display:block;margin-top:2px;color:var(--van-text-color-2);font-size:var(--van-font-size-sm);line-height:var(--van-line-height-sm)}
+.pp-service-team-role-action{grid-column:2;justify-self:start;min-width:96px;min-height:44px;height:auto;padding:8px 14px;font-size:var(--van-font-size-sm)}
+.pp-service-team-family{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;row-gap:12px;margin-top:16px;padding:16px;border-radius:var(--van-cell-group-inset-border-radius,14px);background:var(--van-background-2);border:1px solid var(--van-border-color)}
+.pp-service-team-family-action{grid-column:2;justify-self:start;min-height:44px;height:auto;padding:10px 16px;font-size:var(--van-font-size-md)}
+.pp-service-team-channels{display:flex;gap:12px;margin-top:16px}
+.pp-service-team-channel{flex:1;min-width:0;min-height:44px;height:auto;padding:10px 8px;font-size:var(--van-font-size-sm);background:var(--van-background-2)}
+.pp-service-team-popup{max-width:480px;left:0;right:0;margin:auto;max-height:85dvh;background:var(--van-background);color:var(--van-text-color)}
+.pp-service-team-popup>.van-popup__close-icon{display:flex;align-items:center;justify-content:center;top:8px;right:8px;width:44px;height:44px}
+.pp-service-team-popup-panel{padding:28px 16px 20px}
+.pp-service-team-popup-panel h2{padding-right:40px}
+.pp-service-team-popup-note{margin:10px 0 16px;color:var(--van-text-color-2);font-size:var(--van-font-size-sm);line-height:var(--van-line-height-sm)}
+.pp-service-team-reminder-choice{min-height:76px;padding:16px;border:1px solid var(--van-border-color);border-radius:14px;background:var(--van-background-2)}
+.pp-service-team-reminder-choice strong,.pp-service-team-reminder-choice span{display:block;font-size:var(--van-font-size-md);line-height:var(--van-line-height-md)}
+.pp-service-team-reminder-choice span{margin-top:4px;color:var(--van-text-color-2);font-size:var(--van-font-size-sm);line-height:var(--van-line-height-sm)}
+.pp-service-team-popup-action{margin-top:12px;min-height:44px;height:auto;padding:12px;font-size:var(--van-font-size-md)}
+.pp-service-team-reminder-card{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:20px;padding:32px 16px;background:var(--van-background-2);border:1px solid var(--van-border-color);border-radius:18px;text-align:center}
+.pp-service-team-reminder-icon{font-size:44px;color:var(--van-primary-color)}
+.pp-service-team-reminder-kicker{font-size:var(--van-font-size-sm);line-height:var(--van-line-height-sm);color:var(--van-text-color-2)}
+.pp-service-team-reminder-card h3{margin:0;font-size:var(--van-font-size-lg);line-height:var(--van-line-height-lg);color:var(--van-primary-color)}
+.pp-service-team-reminder-card p{margin:0;font-size:var(--van-font-size-md);line-height:var(--van-line-height-md)}

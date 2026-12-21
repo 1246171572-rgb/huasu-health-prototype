@@ -1,0 +1,110 @@
+{
+  "version": "20261130-wenkang-guided-wireframe-7.2",
+  "url": "http://127.0.0.1:8788/design-preview/wenkang-guided-wireframe/index.html?v=7.2",
+  "scope": "独立黑白线稿，未替换患者端，未发布外网",
+  "skills": [
+    "ui-consistent-implementation",
+    "product-design"
+  ],
+  "sources": [
+    "../../patient-wenkang-entries.mjs",
+    "../../patient-wenkang-menus.mjs",
+    "../../patient-scene-shell.mjs",
+    "../../vendor/",
+    "../../patient-mine-entries.mjs",
+    "../mine-prototype-map/open-screen.mjs"
+  ],
+  "layout": {
+    "desktopWidth": 414,
+    "desktopMaxHeight": 920,
+    "phoneHeight": "100dvh",
+    "pagePadding": 16,
+    "questionCount": 3,
+    "questionWidth": "fit-content，max-width:100%",
+    "questionGap": 8,
+    "bodyFont": 18,
+    "secondaryFont": 16,
+    "questionMinHeight": 48,
+    "inputMinHeight": 54,
+    "bottomNavHeight": 80,
+    "afterFirstMessage": "引导问题位于消息流开头，新消息显示在问题下方；问题不再固定于输入区",
+    "alignment": "开场白、引导问题和消息作为一个整体靠底部，空白在上方，内容超过一屏后滚动",
+    "lastReplyToComposerGap": 12,
+    "outreach": {
+      "position": "顶栏下方，聊天开始后隐藏",
+      "count": 1,
+      "minHeight": 84,
+      "pagePadding": 16,
+      "structure": "图标／日期与类型／当日主题与一句说明／箭头"
+    },
+    "questionToShortcutGap": 12,
+    "shortcutToComposerGap": 8,
+    "shortcutCount": 8,
+    "shortcutButtonHeight": 44,
+    "shortcutFont": 16,
+    "shortcutOverflow": "单行横向滚动，右箭头向后翻动，末尾禁用",
+    "initialAlignment": "三条问题、胶囊入口、输入框依次位于底部；开聊后问题回到消息流"
+  },
+  "prototypeData": {
+    "questionSets": 3,
+    "questionExamples": 9,
+    "response": "本地示例回复与关键词匹配，不调用模型",
+    "knowledgeRetrieval": false,
+    "context": "无真实待办或新报告状态，当前仅按当天日期显示季节健康教育；报告问题不声明已有新报告",
+    "businessPages": "在灰度iframe中复用现有患者端页面，不重写表单或保存规则",
+    "conversationStorage": "当前页面内存，刷新清空",
+    "verification": {
+      "home": "默认3条，卡片宽302/320/284px，输入框间距12px",
+      "refresh": "换一换已切换为另一组3条问题",
+      "freeText": "输入我要体检后，回复和智能检测入口均显示",
+      "clickPrompt": "点击机器人问题先出现对话和卡片，未自动打开页面",
+      "destination": "点击查看智能检测后，现有devices页面已加载",
+      "return": "关闭功能页后保留我要体检原对话",
+      "productIntro": "本轮实测加号菜单保留三项，点击产品介绍后在当前对话出现介绍卡片",
+      "menu": "扫一扫、产品介绍、立即分享保留",
+      "mobile": "第7.2版390×844：三句话在胶囊栏上方，胶囊栏距输入框8px，开场白完整，无页面横向溢出",
+      "screenshots": "最新画面07_当日触达与时令开场.png；01至06为此前版本",
+      "messageFlow": "已实测：三句话在对话内容区、新消息位于其下方、输入区无重复问题、输入框保持可见",
+      "opening": "第6版实测：新建对话仍带当前时段及季节背景，措辞变化",
+      "bottomAlignment": "已实测短对话最后一条回复距离输入框12px，新消息位于三句话之后",
+      "outreach": "第6版实测：当天日期及小雪主题显示；点击进入原对话展开健康教育，无强制检测页面跳转",
+      "shortcuts": "八个原功能均已点击打开并返回；输入保留、换一换和右箭头末尾状态已实测"
+    },
+    "opening": "按浏览器时段、季节及2026年小雪日期生成本地样例，新对话轮换；未接大模型或实时知识检索"
+  },
+  "productRules": [
+    {
+      "id": "rule/smallest-intervention",
+      "decision": "只改变首页默认内容及引导区域，保留原菜单入口"
+    },
+    {
+      "id": "rule/preserve-mental-model",
+      "decision": "点击问题先对话，点回复卡片再打开业务页，关闭回原对话"
+    },
+    {
+      "id": "rule/navigation-vs-action",
+      "decision": "换一换为按钮，底部其他模块为现有页面链接"
+    },
+    {
+      "id": "rule/accessible-name-required",
+      "decision": "头像、声音、加号、发送等图标按钮具有可读名称"
+    }
+  ],
+  "files": {
+    "index.html": "285cf7bc6dc7d2f471465fbeccfd24000cd9fa900915b19e476a692b0d990d0a",
+    "styles.css": "e388cd9ad862f9da9081bea659b7d1406a9ccb8d5b2cff768e745dd290fb32be",
+    "设计说明.md": "0c7f3f378600042421899de7147aeb20ef23cc92a48e1873420aff55d02e1f34",
+    "app.mjs": "b3af4d257683aa3db9368d74ad93a0c5be2943ba04f9aaf7e3724ab0f8507fac",
+    "screens/03_产品介绍.png": "07704132e74a40c87c64c8866a74d7f000690e85f557877495eead3aaabfde64",
+    "screens/01_首页.png": "94f961d1ec400585032a1747a2f4a07da5418b80ce1de340eb7fa104da2e9f23",
+    "screens/07_当日触达与时令开场.png": "1c64fd074abdfa0ef078d213ba4eb8231a86d65e6c0567e6218042ef6fa77e98",
+    "screens/02_引导对话与入口.png": "2858a53086c8ce335c49ce44f049fd610ce8d2f0a0e7898e8e89315c23ffbdb0",
+    "screens/05_首页触达与引导.png": "dd326a8ac9b449a86bc51981c6996b2be1f265b054e9cefd24051380dd19a01d",
+    "screens/06_触达后的对话.png": "288576dbc96176b4fcbf1580f4391f04a477a5afa7ebacb44b219ab35c76f94f",
+    "screens/04_开场与底部对话.png": "74df5cabb2d8414a181828ffc233eae85f74a2460ab28a0f28bc62fe24994d6a",
+    "screens/08_首页胶囊入口.png": "4050d5b0c65e97dfdfea2e6a1dcf56a1e1b1370c18a999eef2be407631fcba55"
+  },
+  "reference": "https://chat.carbondesignsystem.com/tag/latest/docs/documents/UI_customization.html",
+  "currentScreenshot": "screens/08_首页胶囊入口.png",
+  "previousScreenshots": "screens/01至04为此前线稿；06为本轮触达后的对话"
+}

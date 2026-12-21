@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="304" viewBox="0 0 288 304" role="img" aria-labelledby="title desc">
+ <title id="title">看一看</title><desc id="desc">视频、图文。看视频30秒得5积分，原型示例。</desc>
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e4f2e9"/><stop offset="1" stop-color="#f6faf4"/></linearGradient></defs>
+ <rect width="288" height="304" rx="20" fill="url(#bg)"/><circle cx="270" cy="22" r="90" fill="#c9e2d1" opacity=".45"/>
+ <rect x="23" y="28" width="141" height="87" rx="13" fill="#bfd7c7" opacity=".35"/><rect x="23" y="23" width="141" height="87" rx="13" fill="#fff"/>
+ <rect x="31" y="31" width="125" height="71" rx="8" fill="#d9ebdd"/><path d="M31 87q34-39 66-6t59-12v25a8 8 0 0 1-8 8H39a8 8 0 0 1-8-8z" fill="#b9d9c3"/>
+ <circle cx="94" cy="66" r="23" fill="#277862"/><path d="m88 54 18 12-18 12z" fill="#fff"/>
+ <g transform="rotate(9 222 69)"><rect x="185" y="28" width="73" height="85" rx="10" fill="#fff"/><rect x="195" y="39" width="53" height="26" rx="5" fill="#e7f1e8"/><path d="M197 78h49M197 88h39M197 98h29" stroke="#83ac91" stroke-width="5" stroke-linecap="round"/></g>
+ <g font-family="PingFang SC,Microsoft YaHei,sans-serif"><text x="22" y="166" font-size="40" font-weight="650" fill="#233c35">看一看</text><text x="22" y="211" font-size="32" fill="#60716c">视频 · 图文</text><rect x="14" y="236" width="260" height="54" rx="13" fill="#fff" opacity=".8"/><text x="22" y="273" font-size="32" font-weight="600" fill="#986018">30秒 +5积分</text></g>
+</svg>

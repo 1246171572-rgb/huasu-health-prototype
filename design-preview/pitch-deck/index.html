@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI健康管家系统｜路演展示框架</title>
+  <link rel="stylesheet" href="./wireframe.css?v=5">
+  <script src="./wireframe.mjs?v=5" type="module"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">AI 健康管家系统 <span>路演展示框架</span></div>
+    <button id="fullscreen" type="button">全屏查看</button>
+  </header>
+  <div class="workspace">
+    <aside aria-label="页面目录">
+      <div class="directory-head">页面目录 <span id="total"></span></div>
+      <nav id="slides-nav" aria-label="选择页面"></nav>
+    </aside>
+    <main id="viewer">
+      <div class="viewer-heading"><span id="section-name"></span><span>16 : 9</span></div>
+      <div class="canvas-wrap"><section id="slide" aria-label="当前页面"></section></div>
+      <div id="layout-note" class="layout-note" aria-live="polite"></div>
+      <footer class="viewer-footer">
+        <button id="prev" type="button">上一页</button>
+        <div class="page-state" aria-live="polite"><span id="page-number"></span><span id="page-title"></span></div>
+        <button id="next" type="button">下一页</button>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

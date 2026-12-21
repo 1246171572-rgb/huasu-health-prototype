@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="460" viewBox="0 0 448 460" role="img" aria-labelledby="title desc">
+ <title id="title">打卡有奖励</title>
+ <desc id="desc">坚持打卡，每天攒积分。已连续打卡2天，今日打卡可领20积分。七天奖励示意。</desc>
+ <rect x="1" y="1" width="446" height="458" rx="18" fill="#fff" stroke="#e2eae6"/>
+ <g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#233c35">
+  <text x="24" y="45" font-size="27" font-weight="600">打卡有奖励</text>
+  <rect x="24" y="68" width="400" height="112" rx="16" fill="#eaf4ee"/>
+  <text x="44" y="103" font-size="20" fill="#60716c">坚持打卡</text>
+  <text x="42" y="153" font-size="32" font-weight="600" fill="#277862">每天攒积分</text>
+  <g transform="translate(310 92)">
+   <rect x="0" y="24" width="64" height="48" rx="9" fill="#edc271"/>
+   <rect x="-5" y="17" width="74" height="17" rx="5" fill="#f3d59a"/>
+   <path d="M32 17V72" stroke="#fff5d8" stroke-width="10"/>
+   <path d="M32 17C-5 13 5-19 24-1l8 18c33-4 28-36 8-18z" fill="none" stroke="#d3a451" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <text x="24" y="219" font-size="22" font-weight="600">已连续打卡 <tspan fill="#277862">2</tspan> 天</text>
+  <g text-anchor="middle" font-size="18">
+   <g transform="translate(48 0)"><text y="257" fill="#60716c">第1天</text><circle cy="289" r="22" fill="#277862"/><path d="m-9 289 6 6 12-13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text y="335" fill="#277862">+10</text></g>
+   <g transform="translate(106 0)"><text y="257" fill="#60716c">第2天</text><circle cy="289" r="22" fill="#277862"/><path d="m-9 289 6 6 12-13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text y="335" fill="#277862">+10</text></g>
+   <g transform="translate(164 0)"><text y="257" fill="#277862">今天</text><circle cy="289" r="23" fill="#fff5df" stroke="#d9ad5d" stroke-width="2"/><text y="296" fill="#946a25" font-size="21" font-weight="600">20</text><text y="335" fill="#946a25">+20</text></g>
+   <g transform="translate(222 0)"><text y="257" fill="#60716c">第4天</text><circle cy="289" r="22" fill="#f1f5f2"/><text y="296" fill="#71817b">4</text><text y="335" fill="#60716c">+10</text></g>
+   <g transform="translate(280 0)"><text y="257" fill="#60716c">第5天</text><circle cy="289" r="22" fill="#f1f5f2"/><text y="296" fill="#71817b">5</text><text y="335" fill="#60716c">+10</text></g>
+   <g transform="translate(338 0)"><text y="257" fill="#60716c">第6天</text><circle cy="289" r="22" fill="#f1f5f2"/><text y="296" fill="#71817b">6</text><text y="335" fill="#60716c">+10</text></g>
+   <g transform="translate(396 0)"><text y="257" fill="#60716c">第7天</text><circle cy="289" r="22" fill="#fff5df"/><text y="296" fill="#946a25">7</text><text y="335" fill="#946a25">+50</text></g>
+  </g>
+  <rect x="24" y="363" width="400" height="60" rx="14" fill="#277862"/>
+  <text x="224" y="401" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">立即打卡 · 领20积分</text>
+  <text x="224" y="447" text-anchor="middle" font-size="18" fill="#60716c">坚持好习惯，每天有收获</text>
+ </g>
+</svg>

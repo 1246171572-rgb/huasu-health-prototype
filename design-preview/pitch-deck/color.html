@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI健康管家系统｜彩色设计版</title>
+  <link rel="stylesheet" href="./color.css?v=2">
+  <script src="./color.mjs?v=3" type="module"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><span class="brand-symbol" aria-hidden="true"></span>AI 健康管家系统 <span class="edition">彩色设计版</span></div>
+    <div class="header-actions"><a href="./index.html?v=5#page-01">黑白框架</a><button id="fullscreen" type="button">全屏演示</button></div>
+  </header>
+  <div class="workspace">
+    <aside aria-label="页面目录">
+      <div class="directory-head">页面目录 <span id="total"></span></div>
+      <nav id="slides-nav" aria-label="选择页面"></nav>
+    </aside>
+    <main id="viewer">
+      <div class="viewer-heading"><span id="section-name"></span><span>16 : 9</span></div>
+      <div class="canvas-wrap"><section id="slide" aria-label="当前页面"></section></div>
+      <div id="layout-note" class="layout-note"></div>
+      <footer class="viewer-footer">
+        <button id="prev" type="button">上一页</button>
+        <div class="page-state" aria-live="polite"><span id="page-number"></span><span id="page-title"></span></div>
+        <button id="next" type="button">下一页</button>
+      </footer>
+    </main>
+  </div>
+  <dialog id="image-viewer" class="image-viewer" aria-labelledby="image-title">
+    <div class="image-heading"><span id="image-title">原型画面</span><button id="image-close" type="button">关闭</button></div>
+    <div class="image-content"><img id="image-full" alt=""></div>
+  </dialog>
+</body>
+</html>

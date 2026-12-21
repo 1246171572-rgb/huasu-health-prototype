@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>访问自检</title>
+<style>
+body{margin:0;padding:0 0 50px;background:#fff;color:#111;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:17px;line-height:1.6}
+#verdict{padding:20px 16px;font-size:22px;font-weight:700;line-height:1.5;background:#f2f2f2;color:#333}
+#verdict.ok{background:#e6f6ee;color:#0a7d4f}
+#verdict.bad{background:#fdeaea;color:#b3261e}
+#verdict small{display:block;font-size:14px;font-weight:400;margin-top:6px;color:#555}
+.list{padding:0 16px}
+.row{padding:11px 0;border-bottom:1px solid #eee;display:flex;gap:10px;align-items:flex-start}
+.row.bad{background:#fff5f5}
+.tag{flex:none;width:46px;font-weight:700;font-size:15px}
+.ok{color:#0a7d4f}.bad{color:#c62828}.wait{color:#888}
+.name{font-weight:600}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#666;word-break:break-all}
+#frame{width:100%;height:200px;border:1px solid #ddd;margin-top:10px;background:#fafafa}
+</style>
+</head>
+<body>
+<div id="verdict">正在检测…<small>约 8 秒后出结论</small></div>
+<div class="list" id="list"></div>
+
+<script>
+var list=document.getElementById('list');
+var verdict=document.getElementById('verdict');
+var results=[];
+function add(key,label){
+  var row=document.createElement('div');row.className='row';
+  var tag=document.createElement('span');tag.className='tag wait';tag.textContent='…';
+  var body=document.createElement('div');
+  body.innerHTML='<div class="name">'+label+'</div><div class="detail"></div>';
+  row.appendChild(tag);row.appendChild(body);list.appendChild(row);
+  var rec={key:key,label:label,state:'wait',detail:'',row:row,tag:tag};
+  rec.set=function(state,detail){
+    rec.state=state;rec.detail=detail||'';
+    if(state==='bad') row.className='row bad';
+    tag.className='tag '+state;
+    tag.textContent=state==='ok'?'正常':(state==='bad'?'失败':'…');
+    body.querySelector('.detail').innerHTML=detail?'<code>'+detail+'</code>':'';
+  };
+  results.push(rec);
+  return rec;
+}
+function probe(key,label,url){
+  var rec=add(key,label);
+  fetch(url,{cache:'no-store'}).then(function(r){
+    return r.text().then(function(t){
+      rec.set(r.ok?'ok':'bad','HTTP '+r.status+'，'+t.length+' 字节');
+    });
+  }).catch(function(e){
+    rec.set('bad','请求失败：'+e.message);
+  });
+}
+
+probe('page','患者端页面 patient.html','patient.html');
+probe('vue','Vue 运行时（170KB）','patient-20261027/vendor/vue.global.prod.mjs');
+probe('vant','Vant 组件库（245KB）','patient-20261027/vendor/vant.min.mjs');
+probe('entry','患者端入口脚本 patient-preview.mjs','patient-preview.mjs');
+
+var esm=add('esm','浏览器支持 ES 模块');
+try{
+  new Function('u','return import(u)');
+  esm.set('ok','支持');
+}catch(e){
+  esm.set('bad','不支持 ES 模块：'+e.message);
+}
+
+var frame=document.createElement('iframe');
+frame.id='frame';frame.title='渲染检测';frame.src='patient.html';
+frame.style.display='none';
+document.body.appendChild(frame);
+
+var render=add('render','页面实际渲染');
+setTimeout(function(){
+  try{
+    var doc=frame.contentDocument;
+    var app=doc?doc.getElementById('app'):null;
+    var text=app?app.innerText.trim():'';
+    if(text && text!=='华溯健康') render.set('ok','已渲染，首屏文字 '+text.length+' 字');
+    else if(text) render.set('bad','停在加载占位符，脚本没跑起来（#app 文字：'+text+'）');
+    else render.set('bad','页面元素为空');
+  }catch(e){ render.set('bad','读取内嵌页面出错：'+e.message); }
+  verdict.setAttribute('class','');
+  verdict.textContent='正在检测…';
+},7000);
+
+setTimeout(function(){
+  var bad=results.filter(function(r){return r.state==='bad';});
+  var pending=results.filter(function(r){return r.state==='wait';});
+  if(pending.length){ verdict.textContent='检测未完成，请稍等或刷新'; return; }
+  if(!bad.length){
+    verdict.className='ok';
+    verdict.innerHTML='全部正常，页面能渲染<small>如果仍看到白屏，问题在入口跳转方式，不在这批文件</small>';
+    return;
+  }
+  verdict.className='bad';
+  var first=bad[0];
+  var head=first.key==='render'?'页面没能渲染出来':(first.key==='esm'?'浏览器不支持 ES 模块':first.label+' 加载失败');
+  verdict.innerHTML=head+'<small>共 '+bad.length+' 项失败：'+bad.map(function(r){return r.label+(r.detail?'（'+r.detail+'）':'');}).join('；')+'</small>';
+  // 失败项置顶
+  bad.slice().reverse().forEach(function(r){ list.insertBefore(r.row, list.firstChild); });
+},8200);
+</script>
+</body>
+</html>

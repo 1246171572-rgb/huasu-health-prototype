@@ -1,0 +1,16 @@
+.paper-report-view{display:flex;flex-direction:column;gap:14px;min-width:0;color:#10265f}
+.paper-report-switch .van-tabs__nav{background:#e4f1fd;border:1px solid white;border-radius:24px;padding:4px;height:44px}
+.paper-report-switch .van-tab{border-radius:22px;font-size:var(--patient-text-body);color:#5271a0}
+.paper-report-switch .van-tab--active{background:white;color:#006dc2;font-weight:600;box-shadow:0 2px 7px #2b74ab12}
+.paper-report-switch .van-tabs__line{display:none}
+.paper-report-controls{padding:12px;background:#ffffffb8;border:1px solid white;border-radius:22px;display:flex;flex-direction:column;gap:10px}
+.paper-report-controls .van-field{background:transparent;padding:8px 0;font-size:var(--patient-text-assist)}
+.paper-report-controls .van-field__label{width:4em;color:#5271a0}
+.paper-report-controls .van-field__control{overflow:hidden;text-overflow:ellipsis}
+.paper-report-controls .van-button{font-size:var(--patient-text-body);min-height:var(--patient-target);background:#0083e6;border-color:#0083e6}
+.paper-report-sheet{margin:0;min-width:0}
+.paper-report-image-button{display:block;width:100%;padding:0;background:white;border:1px solid #d1e1ee;border-radius:8px;overflow:hidden;box-shadow:0 4px 18px #23496b12}
+.paper-report-image-button img{display:block;width:100%;height:auto}
+.paper-report-sheet figcaption{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.paper-report-sheet figcaption .van-button{font-size:var(--patient-text-assist);min-height:var(--patient-target);padding-inline:14px;color:#006dc2;background:#ffffffb8;border-color:#b7d9f8}
+.paper-report-error{margin:0;padding:10px 14px;background:#fff3eb;border-radius:12px;color:#98491e;font-size:var(--patient-text-assist)}

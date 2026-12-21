@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "91c62762-7d50-4f85-92df-f2125003c656",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/vannyino/Documents/ChatGPT/AI健康管理/.archify/workflow-health-five-stage-20261121-115250/candidate.json",
+  "output": "/Users/vannyino/Documents/ChatGPT/AI健康管理/demo/app/architecture-diagrams/health-five-stage-detail.html",
+  "specification": {
+    "sha256": "d7c3456fac1393f61d6992b50c07efb66202c79473c8cb77006fc1c3f9310c1a",
+    "bytes": 9061
+  },
+  "artifact": {
+    "sha256": "76fe08716b90f3a4727048a88b047106853578067d1c74b0a253f9ffd890a5c5",
+    "bytes": 842158
+  }
+}

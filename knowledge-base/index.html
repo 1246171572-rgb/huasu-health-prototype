@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企业知识库 · 华溯健康</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="prototype.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true">华</span><strong>华溯健康</strong><span class="divider"></span><span>企业知识库</span></div>
+    <label class="account">当前角色 <select id="role" aria-label="当前角色"></select></label>
+  </header>
+  <div class="shell">
+    <aside class="sidebar">
+      <nav id="navigation" aria-label="知识库工作区"></nav>
+      <section id="directory" aria-labelledby="directory-title">
+        <div class="aside-title"><h2 id="directory-title">分类目录</h2><button class="icon-button" data-action="new-category" title="新建分类" aria-label="新建分类">＋</button></div>
+        <div id="tree"></div>
+      </section>
+    </aside>
+    <main id="workspace"></main>
+  </div>
+  <dialog id="detail" class="drawer" aria-labelledby="dialog-title"></dialog>
+  <div id="notice" hidden role="status"></div>
+<script>
+(function(){
+  try{
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label','返回演示入口');b.title='返回';
+    b.style.cssText='position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:2147483000;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(35,60,53,.78);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.22);cursor:pointer;-webkit-tap-highlight-color:transparent;';
+    b.textContent='\u2190';
+    b.addEventListener('click',function(){
+      var sc=new URLSearchParams(location.search).get('sharecode');
+      location.href='../index.html'+(sc?'?sharecode='+encodeURIComponent(sc):'');
+    });
+    document.body.appendChild(b);
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

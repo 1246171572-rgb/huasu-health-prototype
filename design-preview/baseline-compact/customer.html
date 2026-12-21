@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>客户详情 · 基线档案</title>
+  <link rel="stylesheet" href="../../pc-form-sheet.css">
+  <link rel="stylesheet" href="./styles.css?v=customer-fidelity-8">
+  <link rel="stylesheet" href="./customer-fidelity.css?v=8">
+</head>
+<body class="customer-fidelity">
+  <aside class="primary-rail" aria-label="一级菜单"><div class="rail-brand">♡</div><div>⌂<span>工作台</span></div><div class="selected">♧<span>客户管理</span></div><div>♧<span>客户运营</span></div><div>▣<span>入组管理</span></div><div>◇<span>评估管理</span></div><a href="./index.html">▤<span>健管档案配置</span></a><div>▣<span>设备管理</span></div><div>♙<span>商城管理</span></div><div>⌂<span>门店管理</span></div></aside>
+  <aside class="sidebar">
+    <div class="brand"><span>华</span><strong>华溯健康</strong></div>
+    <p class="nav-title">客户管理</p>
+    <nav aria-label="客户管理"><div class="nav-item active">客户列表</div><div class="nav-item">客户预约列表</div><div class="nav-item">客户权益列表</div><div class="nav-item">权益核销</div><div class="nav-item">客户标签管理</div><div class="nav-item">服务管理配置</div></nav>
+  </aside>
+  <main id="top">
+    <header class="topbar"><span>工作空间 / 客户管理 / 客户详情</span><span>健康管理师</span></header>
+    <div class="workspace">
+      <section class="client-pinned">
+        <div id="client-identity"></div>
+        <nav id="customer-tabs" class="customer-tabs" aria-label="客户信息分类"></nav>
+      </section>
+      <div id="details-content">
+      <section id="baseline-overview" class="section"></section>
+      <div id="editor-heading" class="editor-heading" hidden><h2 id="editor-title">新增基线建档</h2><button type="button" id="cancel-edit">返回客户详情</button></div>
+      <form id="baseline" novalidate hidden>
+        <section class="section focus-section" aria-labelledby="focus-heading">
+          <div class="section-heading"><span class="section-no">01</span><h2 id="focus-heading">本次健康管理诉求</h2></div>
+          <label class="request-label" for="request">本人最希望改善的内容 <span class="required">*</span></label>
+          <textarea id="request" name="request" placeholder="填写本次最想解决的问题" rows="2" required></textarea>
+          <details class="focus-more"><summary>补充健康情况</summary><div id="focus-fields" class="field-grid"></div></details>
+        </section>
+        <section class="section" aria-labelledby="body-heading">
+          <div class="section-heading"><span class="section-no">02</span><h2 id="body-heading">共用基线指标</h2><span class="section-meta">填写一次</span></div>
+          <div id="body-fields"></div>
+        </section>
+        <section class="section metrics-section" aria-labelledby="metrics-heading">
+          <div class="section-heading"><span class="section-no">03</span><h2 id="metrics-heading">病种基线指标</h2><span class="section-meta" id="selection-summary"></span><div class="add-wrap"><button type="button" id="add-direction" aria-expanded="false" aria-controls="direction-menu">＋ 添加病种</button><div id="direction-menu" class="direction-menu" hidden></div></div></div>
+          <div id="direction-fields"></div>
+        </section>
+        <div class="form-footer"><div id="form-status" role="status">未暂存</div><div class="footer-actions"><button type="button" id="draft">暂存</button><button type="button" id="preview" class="primary">预览填写结果</button></div></div>
+      </form>
+      </div>
+      <div id="related-content" hidden></div>
+    </div>
+  </main>
+  <dialog id="answers-dialog" aria-labelledby="answers-title"><header><h2 id="answers-title">基线填写结果</h2><button type="button" id="close-preview" aria-label="关闭填写结果">×</button></header><div id="answer-content"></div><footer><button type="button" id="back-edit" class="primary">返回填写</button></footer></dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><header><h2 id="detail-title"></h2><button type="button" data-detail-close aria-label="关闭详情">×</button></header><div id="detail-content"></div><footer><button type="button" class="primary" data-detail-close>关闭</button></footer></dialog>
+  <script type="module" src="./customer.mjs?v=customer-fidelity-8"></script>
+</body>
+</html>

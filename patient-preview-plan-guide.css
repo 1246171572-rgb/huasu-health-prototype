@@ -1,0 +1,18 @@
+.pp-plan-guide-entry{margin:12px 0}
+.pp-plan-guide-entry>.van-button{min-height:52px;height:auto;font-size:18px;padding:12px}
+.pp-plan-guide-popup{left:0;right:0;max-width:480px;margin:auto;max-height:86dvh;overflow:auto;padding:26px 20px calc(22px + env(safe-area-inset-bottom));color:var(--van-text-color)}
+.pp-plan-guide-popup .van-popup__close-icon{top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center}
+.pp-plan-guide-header{display:flex;align-items:center;gap:12px;margin-right:30px}
+.pp-plan-guide-header>span{display:grid;place-items:center;flex-shrink:0;width:48px;height:48px;border-radius:16px;background:var(--van-background);color:var(--van-primary-color);font-size:32px}
+.pp-plan-guide-header h2{font-size:22px;line-height:1.5}
+.pp-plan-guide-header p,.pp-plan-guide-source{font-size:16px;color:var(--van-text-color-2);line-height:1.6}
+.pp-plan-guide-source{margin:16px 0}
+.pp-plan-guide-steps{list-style:none;margin:20px 0;padding:0;display:grid;gap:22px}
+.pp-plan-guide-steps li{display:flex;gap:12px;align-items:flex-start}
+.pp-plan-guide-steps li>span{display:grid;place-items:center;width:30px;height:30px;flex-shrink:0;border-radius:50%;background:var(--van-primary-color);color:#fff;font-size:18px}
+.pp-plan-guide-steps li>div{min-width:0}
+.pp-plan-guide-steps h3{font-size:18px;line-height:1.6;margin:0 0 6px}
+.pp-plan-guide-steps p{font-size:18px;line-height:1.7;margin:0}
+.pp-plan-guide-steps button{padding:6px 0;min-height:44px;border:0;background:none;color:var(--van-primary-color);font:inherit;font-size:17px}
+.pp-plan-guide-popup>.van-button{min-height:52px;height:auto;padding:12px;font-size:18px}
+.pp-checkin-encouragement.van-notice-bar{margin-bottom:16px;color:var(--van-primary-color);background:var(--van-background);border:1px solid var(--van-border-color)}

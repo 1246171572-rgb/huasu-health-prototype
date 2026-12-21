@@ -1,0 +1,177 @@
+body:is([data-app="patient"],[data-app="professional"]) {
+  --patient-text-body: 18px;
+  --patient-text-assist: 16px;
+  --patient-title: 24px;
+  --patient-section-title: 20px;
+  --patient-body-line-height: 28px;
+  --patient-assist-line-height: 24px;
+  --patient-target: 44px;
+  --patient-primary-target: 52px;
+  --patient-gutter: 16px;
+  --patient-card-radius: 24px;
+  --patient-card-gap: 14px;
+  --patient-card-fill: linear-gradient(140deg,#ffffffe0,#f1f8ffc9);
+  --patient-card-border: 1px solid #ffffffe6;
+  --patient-trend-radius: 12px;
+  --patient-value-size: 32px;
+  --patient-header-height: 72px;
+  --patient-tabbar-height: 80px;
+  --patient-tabbar-space: calc(var(--patient-tabbar-height) + env(safe-area-inset-bottom));
+}
+.pp-app.ps-root{--van-primary-color:#0083e6;--van-text-color:#20417d;padding:0;background:#f2f7fd!important}
+.ps-root.review-page>.pp-main{padding:0!important;height:calc(100dvh - var(--patient-tabbar-space));min-height:0!important}
+.ps-shell{display:flex;flex-direction:column;height:100%;min-height:0;color:#20417d;background:radial-gradient(ellipse at 100% 22%,#f6b56b26,transparent 28%),linear-gradient(145deg,#eaf5ff,#f9fcff 52%,#f2f7fd)}
+:is(.ps-header,.ck-topbar,.mi-topbar,.sh-topbar){
+  display:flex;align-items:center;flex:none;gap:12px;
+  min-height:calc(var(--patient-header-height) + env(safe-area-inset-top));
+  padding:calc(12px + env(safe-area-inset-top)) var(--patient-gutter) 12px;
+}
+:is(.ps-header>strong,.ck-topbar h1,.mi-topbar h1,.sh-topbar h1){
+  flex:1;min-width:0;margin:0;font-size:var(--patient-title);line-height:1.4;font-weight:650;
+}
+.ps-header .van-button{width:var(--patient-target);height:var(--patient-target);min-height:var(--patient-target)!important;padding:0;border:0;background:transparent;color:#20417d;font-size:24px}
+.ps-header-tools{display:flex;margin-left:auto;background:#ffffffa8;border:1px solid #fff;border-radius:24px;overflow:hidden}
+.ps-header-tools .van-button{min-width:var(--patient-target);font-size:22px}
+.ps-header-tools .van-button+button{border-left:1px solid #20417d0c}
+.ps-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 var(--patient-gutter) 24px}
+.ps-starter{position:relative;padding-top:132px;min-height:100%}
+.ps-portrait{position:absolute;top:30px;left:50%;transform:translateX(-50%);width:116px;height:124px;padding:3px;border:2px solid #87d5f68c;background:#ffffffb8;border-radius:35px;z-index:1;overflow:hidden;box-shadow:0 0 0 7px #ffffff45;clip-path:polygon(50% 0,96% 20%,100% 73%,50% 100%,0 73%,4% 20%)}
+.ps-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 8%;border-radius:28px;transform:scale(1.43);transform-origin:50% 14%;pointer-events:none}
+.ps-starter-surface{min-height:calc(100dvh - 410px);padding:34px 18px 24px;border:1px solid #fff;border-radius:28px;background:linear-gradient(150deg,#ffffff63,#f2f7fd22);}
+.ps-starter h1,.ps-chat-empty h1{font-size:23px;font-weight:650;line-height:1.5;margin:0 0 20px;color:#20417d}
+.ps-action-list{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ps-action-list .van-button{min-height:48px!important;height:auto;padding:11px 20px;width:min(248px,88%);border:1px solid #fff;border-radius:28px;background:#ffffffd9;box-shadow:0 3px 12px #20417d05;color:#20417d;font-size:18px;line-height:24px;text-align:left}
+.ps-action-list .van-button__text{display:flex;gap:12px;align-items:center;flex:1}
+.ps-action-list .van-icon{color:#0083e6;font-size:24px;margin-right:12px}
+.ps-text-link.van-button{min-height:44px!important;height:auto;padding:10px 2px;background:transparent!important;border:0!important;color:#0083e6;font-size:16px}
+.ps-text-link .van-icon{font-size:14px;margin-left:3px}
+.ps-dock{flex:none;align-self:center;width:100%;padding:0 var(--patient-gutter) 12px;background:linear-gradient(0deg,#f2f7fd 62%,#f2f7fded 90%,#f2f7fd00);z-index:23}
+.ps-switch{display:flex;align-items:center;justify-content:space-evenly;height:52px}
+.ps-switch button{position:relative;min-width:76px;min-height:48px;padding:8px 12px 12px;background:transparent;border:0;font-size:18px;line-height:24px;color:#20417d}
+.ps-switch button.active{color:#0083e6;font-weight:650}
+.ps-switch button.active:after{content:'';position:absolute;width:30px;height:2px;bottom:5px;left:50%;transform:translateX(-50%);border-radius:2px;background:#0083e6}
+.ps-composer{display:flex;align-items:center;min-height:52px;padding:2px 5px;background:#ffffffed;border:1px solid #e0ebf8;border-radius:28px;box-shadow:0 2px 10px #20417d06}
+.ps-composer>.van-button{flex:none;width:44px;height:46px;min-height:44px!important;border:0;padding:0;background:transparent;color:#20417d;font-size:24px}
+.ps-hold{flex:1;min-width:0;min-height:46px;background:transparent;border:0;color:#20417d;font-size:18px;font-weight:600;touch-action:manipulation}
+.ps-composer .van-field{flex:1;min-width:0;padding:8px 2px;background:transparent;border:0;font-size:18px}
+.ps-composer .van-field:after{display:none}
+.ps-plan-empty{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:100px;padding:4px 0 16px;color:#657996;font-size:16px}
+.ps-plan-empty>.van-icon{font-size:38px;color:#87a4c5}
+.ps-personal-plan.van-button{width:100%;height:auto;min-height:68px;padding:14px;border:0;background:#fff;border-radius:16px;color:#20417d;text-align:left;font-size:18px}
+.ps-plans h2{font-size:18px;line-height:26px;margin:20px 0 12px}
+.ps-standard-links{display:flex;gap:10px}
+.ps-standard-links .van-button{flex:1;height:auto;min-height:48px!important;padding:10px 6px;border:1px solid #fff;background:#ffffffd9;border-radius:24px;color:#20417d;font-size:16px;line-height:22px}
+.ps-standard-links .van-icon{color:#0083e6;font-size:22px;margin-right:5px}
+.ps-dialogue{padding:12px 0}
+.ps-dialogue .wk-chat-welcome,.ps-dialogue .wk-chat>.wk-chat-assistant:first-child{display:none}
+.ps-dialogue .wk-chat-avatar{background:#f2f7fd url('assets/approved-blue-l1/health-manager-hd.png') center 8%/150% auto no-repeat;border:1px solid #e0ebf8;border-radius:50%}
+.ps-dialogue .wk-chat-avatar .van-icon{visibility:hidden}
+.ps-dialogue .wk-chat-assistant{font-size:15px;color:#657996}
+.ps-dialogue .wk-chat-bubble{padding:16px;margin-left:12px;border-radius:20px;font-size:18px;line-height:1.7;border-color:#e0ebf8;box-shadow:none}
+.ps-dialogue .wk-chat-user{margin-left:46px;background:#dceeff;color:#20417d}
+.ps-dialogue .ps-inline-task{position:static!important;width:100%!important;height:auto!important;max-height:none!important;margin:16px 0;padding:16px!important;border-radius:20px!important;background:#fff!important;transform:none!important;overflow:visible;box-shadow:0 3px 12px #20417d05}
+.ps-dialogue .ps-inline-task .wk-entry-body{overflow:visible}
+.ps-dialogue .ps-inline-task .wk-entry-body>h2{font-size:20px;margin:0 0 16px}
+.ps-dialogue .wk-chat-upload-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ps-dialogue .wk-chat-upload-actions label{flex-direction:column;gap:7px;padding:14px 6px;background:#f2f7fd;color:#20417d;font-size:17px}
+.ps-dialogue .wk-chat-upload-actions .van-icon{font-size:26px;color:#0083e6}
+.ps-chat-empty{padding:90px 18px 22px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ps-chat-empty h1{margin-bottom:8px}
+.ps-chat-empty .van-button{height:auto;min-height:48px!important;padding:12px 16px;border:0;border-radius:25px;background:#fff;color:#20417d;font-size:18px;line-height:24px}
+.ps-sheet.van-popup{width:min(100%,520px);max-height:88dvh;padding:22px 16px calc(24px + env(safe-area-inset-bottom));color:#20417d;background:#f2f7fd;left:50%;transform:translateX(-50%);border-radius:28px 28px 0 0}
+.ps-sheet h2,.ps-history h2{font-size:22px;margin:0 36px 20px 0;line-height:32px}
+.ps-sheet .van-search{background:transparent;padding:0 0 16px}
+.ps-sheet .van-cell{font-size:18px;line-height:28px;min-height:56px;background:#fff}
+.ps-sheet .van-cell .van-icon{font-size:24px;color:#0083e6}
+.ps-sheet .pp-first-level{padding-bottom:0}
+.ps-history{width:min(88vw,420px);height:100%;padding:28px 16px;color:#20417d;background:#fff}
+.ps-history h3{font-size:16px;color:#657996;margin:20px 12px 8px}
+.pp-app:is(.review-page,.patient-detail-theme,.ps-root)>.pp-tabbar {
+  height:var(--patient-tabbar-space);
+  padding:7px 0 calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid #ffffffad!important;
+  border-radius:var(--patient-card-radius) var(--patient-card-radius) 0 0;
+  background:#e4f1ffed!important;
+}
+.pp-app .pp-tabbar .van-tabbar-item__text{font-size:var(--patient-text-assist);line-height:22px}
+.pp-app .pp-tabbar .van-tabbar-item--active{background:transparent!important;color:#0083e6}
+
+/* The same detail panel is used by care, check-in, shop and personal pages. */
+:is(.care-detail-popup,.ck-detail,.sh-detail,.mi-detail).van-popup {
+  --van-primary-color:#0083ff;
+  --van-text-color:#10265f;
+  --van-nav-bar-height:56px;
+  display:flex;flex-direction:column;
+  width:min(100vw,480px);height:100dvh;max-height:none;
+  top:0;right:auto;left:50%;transform:translateX(-50%);
+  color:#10265f;
+  background:radial-gradient(ellipse at 0 0,#8ad4f7 0,transparent 60%),linear-gradient(145deg,#c4e9ff,#dceeff 60%,#cbe6ff);
+}
+:is(.care-detail-popup,.ck-detail,.sh-detail,.mi-detail) .van-nav-bar {
+  flex:none;
+  padding-top:env(safe-area-inset-top);
+  background:#e9f5ffed;
+}
+:is(.care-detail-popup,.ck-detail,.sh-detail,.mi-detail) .van-nav-bar__content {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);
+  min-height:var(--van-nav-bar-height);
+  height:auto;
+}
+:is(.care-detail-popup,.ck-detail,.sh-detail,.mi-detail) .van-nav-bar__title {
+  grid-column:2;grid-row:1;max-width:100%;padding:6px 2px;
+  font-size:var(--patient-section-title);line-height:1.35;
+  color:#10265f;white-space:normal;overflow-wrap:anywhere;
+}
+:is(.care-detail-popup,.ck-detail,.sh-detail,.mi-detail) :is(.van-nav-bar__left,.van-nav-bar__right) {
+  position:static;grid-row:1;min-height:var(--patient-target);padding:4px 8px;
+}
+:is(.care-detail-popup,.ck-detail,.sh-detail,.mi-detail) .van-nav-bar__left{grid-column:1}
+:is(.care-detail-popup,.ck-detail,.sh-detail,.mi-detail) .van-nav-bar__right{grid-column:3;justify-content:flex-end}
+:is(.care-detail-popup,.ck-detail,.sh-detail,.mi-detail) .van-nav-bar__text {
+  color:#0083e6;font-size:var(--patient-text-assist);line-height:1.3;
+}
+:is(.care-detail-popup,.ck-detail,.sh-detail,.mi-detail) .van-nav-bar .van-icon{color:#0083e6}
+:is(.ck-detail,.mi-detail) .device-return-nav .van-nav-bar__content {
+  grid-template-columns:minmax(max-content,1fr) minmax(0,2fr) minmax(0,1fr);
+}
+:is(.ck-detail,.mi-detail) .device-return-nav .van-nav-bar__left .van-nav-bar__text {white-space:nowrap}
+:is(.care-detail-body,.ck-detail-body,.sh-detail-body,.mi-detail-body) {
+  flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;
+  padding:18px var(--patient-gutter) calc(28px + env(safe-area-inset-bottom));
+  font-size:var(--patient-text-body);line-height:var(--patient-body-line-height);
+}
+:is(.care-detail-body,.ck-detail-body,.sh-detail-body,.mi-detail-body) > :is(.pp-card,.mi-card,.cn-card) {
+  margin:0 0 var(--patient-card-gap);
+  padding:var(--patient-gutter);
+  border:var(--patient-card-border);
+  border-radius:var(--patient-card-radius);
+  background:var(--patient-card-fill);
+  box-shadow:none;
+}
+:is(.care-detail-body,.ck-detail-body,.sh-detail-body,.mi-detail-body) .van-field__control,
+:is(.ps-root,.patient-detail-theme) .van-field__control {
+  font-size:var(--patient-text-body);
+  line-height:var(--patient-body-line-height);
+}
+.pcx-flow .pp-card {
+  padding: var(--patient-gutter);
+  border: var(--patient-card-border);
+  border-radius: var(--patient-card-radius);
+  background: var(--patient-card-fill);
+}
+.pcx-flow .pcx-balance { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.pcx-flow .pcx-balance strong { display: block; font-size: var(--patient-value-size); color: var(--van-primary-color); line-height: 1.2; }
+.pcx-flow .pcx-gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.pcx-flow .pcx-gift { min-width: 0; margin: 0; text-align: left; font: inherit; overflow-wrap: anywhere; }
+.pcx-flow .pcx-gift img { display: block; width: 100%; height: 96px; object-fit: contain; }
+.pcx-flow .pcx-gift-large { display: block; max-width: 100%; max-height: 200px; margin: 0 auto 12px; object-fit: contain; }
+.pcx-flow .pcx-gift h2 { margin: 8px 0 4px; font-size: var(--patient-section-title); line-height: 1.4; }
+.pcx-flow .pcx-gift :is(p, span), .pcx-flow .pp-muted { font-size: var(--patient-text-assist); line-height: var(--patient-assist-line-height); }
+.pcx-flow .pcx-gift span { display: block; color: var(--van-primary-color); }
+.pcx-flow .van-tabs__nav { background: transparent; }
+.pcx-flow > .van-button { min-height: var(--patient-target); height: auto; margin: 8px 0 0; border-radius: var(--patient-card-radius); font-size: var(--patient-text-body); }
+.pcx-flow > .van-button--primary:not(.van-button--plain) { min-height: var(--patient-primary-target); }
+
+@media(min-height:850px){.ps-starter{padding-top:184px}.ps-portrait{top:82px}.ps-starter-surface{min-height:calc(100dvh - 462px)}}
+@media(max-height:700px){.ps-starter{padding-top:108px}.ps-portrait{top:6px}.ps-starter-surface{padding-top:30px}.ps-action-list{gap:8px}}

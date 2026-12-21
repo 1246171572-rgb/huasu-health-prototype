@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>病种基线档案</title>
+  <link rel="stylesheet" href="../../pc-form-sheet.css">
+  <link rel="stylesheet" href="./styles.css?v=customer-scope-5">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span>华</span><strong>华溯健康</strong></div>
+    <p class="nav-title">健管档案配置</p>
+    <nav aria-label="档案配置">
+      <div class="nav-group">分类表单库 <span>⌄</span></div>
+      <div class="nav-item">基本信息档案</div>
+      <a class="nav-item active" href="#library" data-page="library" aria-current="page">病种基线档案</a>
+      <div class="nav-item">风险等级与管理安排</div>
+      <div class="nav-item">生活干预</div>
+      <div class="nav-item">运动干预</div>
+      <div class="nav-item">心理支持</div>
+      <div class="nav-item">调理支持和服务组合</div>
+      <div class="nav-item">用药提醒</div>
+      <div class="nav-item">健康教育</div>
+      <div class="nav-item">持续监测和本档随访</div>
+      <div class="nav-item">阶段评估</div>
+      <a class="nav-group second" href="#templates" data-page="templates">标准模板 <span>›</span></a>
+      <div class="nav-group">服务管理配置 <span>›</span></div>
+    </nav>
+    <a class="return-link" href="#library">← 返回分类表单库</a>
+  </aside>
+  <main id="top">
+    <header class="topbar"><span id="breadcrumb">健管档案配置 <b>/</b> 分类表单库 <b>/</b> 病种基线档案</span><span>林管理员</span></header>
+    <div class="workspace">
+      <div class="page-heading"><h1 id="page-title">分类表单库 · 病种基线档案</h1></div>
+      <section id="library-view">
+        <div class="section library-filter"><label for="library-search">病种／表单名称</label><input id="library-search" type="search" placeholder="搜索病种或表单名称"><button type="button" id="clear-search">重置</button></div>
+        <div class="section library-panel"><div class="library-toolbar"><h2>病种基线表单</h2><span id="library-count"></span></div><div class="table-scroll"><table class="definition-table library-table"><thead><tr><th>序号</th><th>病种／管理方向</th><th>表单名称</th><th>指标数量</th><th>分型选项</th><th>操作</th></tr></thead><tbody id="library-rows"></tbody></table></div></div>
+      </section>
+      <section id="definition-view" class="section" hidden></section>
+      <section id="template-view" hidden>
+        <div class="section template-filter"><label for="template-picker">标准模板</label><select id="template-picker" aria-label="选择标准模板"></select></div>
+        <div class="section" id="template-reference"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="./app.mjs?v=customer-scope-5"></script>
+</body>
+</html>

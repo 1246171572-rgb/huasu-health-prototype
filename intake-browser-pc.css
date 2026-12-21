@@ -1,0 +1,3 @@
+.pc-client-workspace:has([data-browser-intake-panel]) > .pc-client-workspace-pinned {
+  position: static;
+}

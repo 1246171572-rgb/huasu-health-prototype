@@ -1,0 +1,23 @@
+.pp-first-level .pl-shop-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pp-first-level .pl-member-card{display:flex;align-items:center;flex-wrap:nowrap;gap:12px}
+.pp-first-level .pl-member-profile{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:0;border:0;background:none;text-align:left;color:var(--van-text-color)}
+.pp-first-level .pl-member-profile>span:nth-child(2){display:grid;gap:4px;flex:1;min-width:0}
+.pp-first-level .pl-member-profile strong{font-size:22px;line-height:32px}
+.pp-first-level .pl-member-profile small{font-size:16px;line-height:26px;color:var(--van-text-color-2)}
+.pp-first-level .pl-member-assets{display:flex;align-items:stretch;gap:8px}
+.pp-first-level .pl-member-assets>button,.pp-first-level .pl-member-beans{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;min-width:56px;padding:0;border:0;background:none;color:var(--van-text-color)}
+.pp-first-level .pl-member-assets strong{font-size:20px;line-height:30px;color:var(--van-primary-color)}
+.pp-first-level .pl-member-assets span{font-size:16px;line-height:24px}
+.pp-first-level .pl-member-beans{border-left:1px solid var(--van-border-color);padding-left:8px}
+
+.pp-first-level .pl-member-profile .pl-avatar{width:44px;height:44px;border-radius:14px;font-size:26px}
+.pp-first-level .pl-member-profile strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pp-wenkang .wk-local-image{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:var(--van-background);margin:12px 0}
+.pp-wenkang .wk-original-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:18px;line-height:28px;color:var(--van-primary-color);text-decoration:none}
+.pp-wenkang .wk-upload-error{padding:0 16px;font-size:16px;line-height:26px;color:var(--van-danger-color)}
+.pp-wenkang .wk-candidate{padding:16px 0;border-top:1px solid var(--van-border-color)}
+.pp-wenkang .wk-candidate h3{font-size:18px;line-height:28px;margin:0}
+.pp-wenkang .wk-candidate .wk-heading{align-items:flex-start;gap:8px}
+.pp-wenkang .wk-candidate .van-field{padding-right:0;padding-left:0}
+.pp-first-level .pl-recommendation-views{margin-bottom:12px}

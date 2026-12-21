@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>陪诊预约</title>
+  <link rel="stylesheet" href="../../patient-20261027/vendor/vant.css">
+  <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+  <main id="app" v-cloak>
+    <header><h1>{{titles[step]}}</h1></header>
+    <nav v-if="step>0&&step<5" aria-label="预约步骤">
+      <span v-for="(title,index) in stages" :class="{active:step===index+1,done:step>index+1}">{{index+1}} {{title}}</span>
+    </nav>
+    <section class="content">
+      <template v-if="step===0">
+        <h2>我的陪诊</h2>
+        <article class="card"><div class="between"><strong>陪诊服务</strong><van-icon name="friends-o"/></div><p>剩余 <b>3</b> 次</p><small>已购买 3 次 · 已使用 0 次</small></article>
+        <h2>我的预约</h2>
+        <article v-if="booking" class="card"><div class="between"><strong>{{booking.hospital}}</strong><span class="badge">待确认</span></div><p>{{booking.date}}　{{booking.period}}</p><small>{{booking.person}} · {{booking.name}}</small><van-button block plain @click="step=5">查看预约</van-button></article>
+        <p v-else class="muted">暂无预约</p>
+      </template>
+      <template v-else-if="step===1">
+        <h2>选择医院</h2>
+        <button v-for="hospital in hospitals" class="choice" :class="{selected:form.hospital===hospital}" @click="form.hospital=hospital"><span>{{hospital}}</span><van-icon :name="form.hospital===hospital?'checked':'circle'"/></button>
+        <h2>就诊日期</h2>
+        <div class="dates"><button v-for="date in dates" class="choice" :class="{selected:form.date===date.value}" @click="form.date=date.value">{{date.label}}<small>{{date.value.slice(5)}}</small></button></div>
+        <h2>就诊时段</h2>
+        <div class="periods"><button v-for="period in ['上午','下午']" class="choice" :class="{selected:form.period===period}" @click="form.period=period">{{period}}</button></div>
+      </template>
+      <template v-else-if="step===2">
+        <article class="summary"><strong>{{form.hospital}}</strong><span>{{form.date}}　{{form.period}}</span><button @click="step=1">修改</button></article>
+        <h2>选择陪诊人员</h2>
+        <button v-for="person in people" class="person card" :class="{selected:form.person===person.name}" @click="form.person=person.name">
+          <span class="portrait"><van-icon name="contact-o"/></span>
+          <span class="person-copy"><strong>{{person.name}}</strong><small>所属机构：华溯陪诊服务</small><small>{{person.skills}}</small><small>{{person.years}}年服务经验 · 评价 {{person.rating}}</small></span>
+          <van-icon :name="form.person===person.name?'checked':'circle'"/>
+        </button>
+      </template>
+      <template v-else-if="step===3">
+        <h2>服务对象</h2>
+        <van-cell-group inset>
+          <van-field v-model="form.name" label="姓名" placeholder="填写接受陪诊的人"/>
+          <van-field v-model="form.phone" label="联系电话" type="tel" placeholder="填写联系手机号"/>
+        </van-cell-group>
+        <h2>需要哪些帮助</h2>
+        <div class="needs"><button v-for="need in needs" class="choice" :class="{selected:form.needs.includes(need)}" @click="toggleNeed(need)">{{need}}</button></div>
+        <h2>补充说明</h2>
+        <van-field v-model="form.note" type="textarea" rows="3" placeholder="例如行动不便、需要轮椅"/>
+      </template>
+      <template v-else-if="step===4">
+        <h2>核对本次预约</h2>
+        <article class="card details">
+          <dl><dt>医院</dt><dd>{{form.hospital}}</dd><dt>时间</dt><dd>{{form.date}}　{{form.period}}</dd><dt>陪诊人员</dt><dd>{{form.person}}</dd><dt>服务对象</dt><dd>{{form.name}}</dd><dt>联系电话</dt><dd>{{form.phone}}</dd><dt>需要的帮助</dt><dd>{{form.needs.join('、')||'由管家沟通确认'}}</dd><template v-if="form.note"><dt>补充说明</dt><dd>{{form.note}}</dd></template></dl>
+        </article>
+        <van-checkbox v-model="confirmed" shape="square">已核对预约信息</van-checkbox>
+      </template>
+      <template v-else-if="step===5">
+        <div class="result"><van-icon name="clock-o"/><h2>预约已提交</h2><p>等待机构确认人员与时间</p></div>
+        <article class="card details"><div class="between"><strong>本次预约</strong><span class="badge">待确认</span></div><dl><dt>医院</dt><dd>{{booking.hospital}}</dd><dt>时间</dt><dd>{{booking.date}}　{{booking.period}}</dd><dt>陪诊人员</dt><dd>{{booking.person}}</dd><dt>服务对象</dt><dd>{{booking.name}}</dd></dl></article>
+      </template>
+    </section>
+    <footer>
+      <template v-if="step===0"><van-button block type="primary" @click="start">预约陪诊</van-button></template>
+      <template v-else-if="step<5"><van-button plain @click="step--">{{step===1?'返回陪诊首页':'上一步'}}</van-button><van-button type="primary" :disabled="!canContinue" @click="next">{{step===4?'提交预约':'下一步'}}</van-button></template>
+      <van-button v-else block plain @click="step=0">返回陪诊首页</van-button>
+    </footer>
+  </main>
+  <script src="../../patient-20261027/vendor/vue.global.prod.mjs"></script>
+  <script src="../../patient-20261027/vendor/vant.min.mjs"></script>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

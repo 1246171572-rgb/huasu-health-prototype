@@ -1,0 +1,18 @@
+import {e,field,select,modal,closeModal,toast} from './ui.mjs?v=20261028c';
+
+const KEY='pc-agent-schedule-ui-20261110';
+const agents={
+ 'agent-customer-tags':{name:'客户标签生成智能体',repeat:'每周',weekday:'周一',time:'09:00',description:'检查适用客户最近7天的建档、打卡、学习、沟通摘要及服务记录，依据已批准的标签定义和规则，生成客户标签新增、移除或调整建议。逐条列出客户、当前标签、建议标签、变更依据和来源记录时间，提交该客户负责的健康管家审核；审核前不覆盖已生效标签。\n同时汇总标签分组、组内标签及定义的调整建议，提交有标签管理权限的人员审核；审核前不发布、不删除现有标签或分组。\n没有变化不重复生成待办，不自行判断病种，不修改客户基线或已审核方案。'},
+ 'agent-health-education':{name:'健康教育推送智能体',repeat:'每天',weekday:'周一',time:'09:00',description:'检查适用客户已确认的病种、服务档位、管理阶段、已生效标签，以及近期打卡、学习和沟通摘要。依据个性化教育配置，从已发布的非医疗健康教育内容中筛选，生成逐客户、逐次的推送建议，列出客户、具体内容、推荐依据和计划发送时间。\n每次建议均提交该客户负责的健康管家审核，不使用待审核标签，不重复推荐近期已学习的相同内容。智能体不代替真人审核，不直接向患者发送内容。\n计划时间已过且未审核时，保留待审核任务，由健康管家重新确定发送时间；内容调整后重新审核。每天的定时检查与教育配置中的其他触发安排分别执行，不以定时任务代替真人审核。'}
+};
+const mounted=new WeakSet();
+function read(){try{return JSON.parse(localStorage.getItem(KEY)||'{}');}catch{return {};}}
+export const agentScheduleAction=id=>agents[id]?'<button type="button" class="text-button" data-agent-schedule="'+e(id)+'">定时任务</button>':'';
+function open(id){
+ const agent=agents[id];if(!agent)return;const saved=read()[id],r=saved||{...agent,notification:'重要更新',saveRuns:true};
+ modal('设置定时任务 · '+agent.name,'<form data-agent-schedule-form data-id="'+e(id)+'"><div class="grid2">'+field('任务说明','description',r.description,'textarea',{required:true}).replace('rows="3"','rows="7"')+select('重复','repeat',['每天','每周'],r.repeat)+select('星期','weekday',['周一','周二','周三','周四','周五','周六','周日'],r.weekday).replace('<label class="field">','<label class="field" data-agent-weekday'+(r.repeat==='每周'?'':' hidden')+'>')+field('时间','time',r.time,'time',{required:true})+field('时区','timezone','中国时间（Asia/Shanghai）','text',{readonly:true})+select('通知','notification',['重要更新','所有更新','不通知'],r.notification)+'</div><details><summary>高级</summary><div class="grid2">'+field('运行位置','runLocation','系统后台','text',{readonly:true})+'<div class="field pc-form-field"><span class="pc-form-label">执行记录</span><div class="pc-form-content"><label class="checkbox"><input type="checkbox" name="saveRuns"'+(r.saveRuns?' checked':'')+'>每次运行保留记录</label></div></div>'+field('模型','model','沿用智能体配置','text',{readonly:true})+'</div></details><div class="form-actions"><button type="button" class="btn secondary" data-agent-schedule-close>取消</button><button type="submit" class="btn primary">'+(saved?'保存任务':'创建任务')+'</button></div></form>');
+}
+function click(event){const close=event.target.closest('[data-agent-schedule-close]');if(close){closeModal();return;}const b=event.target.closest('[data-agent-schedule]');if(b){event.preventDefault();open(b.dataset.agentSchedule);}}
+function change(event){const form=event.target.closest('[data-agent-schedule-form]');if(!form||event.target.name!=='repeat')return;form.querySelector('[data-agent-weekday]').hidden=event.target.value!=='每周';}
+function submit(event){const form=event.target.closest('[data-agent-schedule-form]');if(!form)return;event.preventDefault();const f=new FormData(form),id=form.dataset.id;if(!agents[id])return;const data=read();data[id]={description:f.get('description'),repeat:f.get('repeat'),weekday:f.get('weekday'),time:f.get('time'),timezone:'Asia/Shanghai',notification:f.get('notification'),saveRuns:f.has('saveRuns'),runLocation:'系统后台',model:'沿用智能体配置'};localStorage.setItem(KEY,JSON.stringify(data));closeModal();toast('已保存');}
+export function mountAgentSchedulePrototype(root,route,context){if(route.split('?')[0]!=='system/agents'||context.role!=='admin')return;for(const node of [root,document.querySelector('#modal-root')]){if(!node||mounted.has(node))continue;mounted.add(node);node.addEventListener('click',click);node.addEventListener('change',change);node.addEventListener('submit',submit);}}

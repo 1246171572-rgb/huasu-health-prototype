@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>健康报告 · PC工作台</title>
+<style>
+:root{font:14px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#151515;background:#f6f6f6}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}a{color:inherit}
+.shell{min-height:100dvh;display:grid;grid-template-columns:104px 176px minmax(0,1fr)}
+.primary,.secondary{padding:22px 12px;display:flex;flex-direction:column;gap:6px}
+.primary{color:#fff;background:#272727}.brand{font-size:17px;font-weight:700;margin-bottom:26px;text-align:center}
+.primary span,.secondary span{padding:10px 8px;border-radius:4px}.primary span{padding-inline:5px;white-space:nowrap}.primary .current{background:#565656}
+.secondary{background:#fff;border-right:1px solid #d5d5d5}.secondary b{padding:0 8px;margin-bottom:16px;font-size:16px}.secondary .current{background:#ededed;font-weight:700}
+.workspace{min-width:0}.top{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:white;border-bottom:1px solid #d5d5d5;color:#515151}
+main{padding:24px 28px}h1{margin:0 0 18px;font-size:25px}h2,h3{margin:0;font-size:17px}
+.panel{background:#fff;border:1px solid #cbcbcb;border-radius:6px}
+.tabs{display:flex;padding:0 16px;gap:12px;border-bottom:1px solid #d9d9d9;overflow:auto}
+.tabs button{padding:14px 13px;white-space:nowrap;border:0;border-bottom:2px solid transparent;background:transparent}.tabs [aria-selected=true]{border-bottom-color:#151515;font-weight:700}
+.filters{display:flex;align-items:end;gap:12px;padding:16px;flex-wrap:wrap}.filters label{display:grid;gap:4px;color:#383838}input,select,.button{border:1px solid #bdbdbd;border-radius:4px;background:#fff;padding:7px 9px;min-height:36px}.button:hover{background:#eee}.strong{background:#222;color:white;border-color:#222}.strong:hover{background:#444}.filters input{width:145px}
+.table-heading{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid #e5e5e5}.table-heading span,.footer{color:#575757}
+.table-wrap{overflow:auto}table{width:100%;min-width:690px;border-collapse:collapse;text-align:left}th,td{padding:12px 13px;border-top:1px solid #dedede;vertical-align:middle}th{background:#efefef;font-weight:650;white-space:nowrap}tbody tr:hover{background:#fafafa}
+.row-actions{display:flex;gap:9px;flex-wrap:wrap}.link{padding:0;border:0;background:none;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}.badge{border:1px solid #aaa;border-radius:4px;display:inline-block;padding:2px 6px;white-space:nowrap}.footer{text-align:right;padding:12px 16px;border-top:1px solid #dedede}.empty{text-align:center;padding:35px;color:#555}
+dialog{width:min(640px,calc(100vw - 30px));max-height:85dvh;padding:0;border:1px solid #777;border-radius:7px;background:#fff;color:#151515}dialog::backdrop{background:rgba(0,0,0,.35)}
+.dialog-heading{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #ccc}.dialog-body{padding:15px 20px 20px}.dialog-body table{min-width:0}.dialog-body p{margin:10px 0}.dialog-body dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;margin:0 0 16px}.dialog-body dd{margin:0}.comparison-pane{padding-top:14px}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.primary,.secondary{display:none}.top{padding:0 12px}main{padding:16px 12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <aside class="primary" aria-label="一级菜单"><b class="brand">华溯健康</b><span>工作台</span><span>客户管理</span><span>方案管理</span><span class="current" aria-current="true">报告与监测</span><span>客户运营</span></aside>
+ <aside class="secondary" aria-label="报告与监测菜单"><b>报告与监测</b><span>设备监测采集</span><span class="current" aria-current="page">健康报告</span></aside>
+ <div class="workspace">
+  <header class="top"><span>工作空间 / 报告与监测 / 健康报告</span><a href="./index.html">查看患者端</a></header>
+  <main>
+   <h1>健康报告</h1>
+   <section class="panel" aria-label="健康报告列表">
+    <div id="tabs" class="tabs" role="tablist" aria-label="报告分类"></div>
+    <form class="filters" id="filters">
+     <label>客户<input id="customer" type="search" placeholder="请输入客户姓名"></label>
+     <label>报告范围<select id="scope"><option value="all">全部报告</option><option value="latest">最新报告</option><option value="history">历史报告</option></select></label>
+     <label id="type-label"><span id="type-title">报告类型</span><select id="type"></select></label>
+     <button class="button strong" type="submit">查询</button>
+     <button class="button" type="reset">重置</button>
+    </form>
+    <div class="table-heading"><h2 id="list-title"></h2><span id="record-count" role="status"></span></div>
+    <div class="table-wrap"><table aria-labelledby="list-title">
+     <thead><tr><th scope="col">客户姓名</th><th scope="col">报告名称</th><th scope="col">报告类型</th><th scope="col">报告日期</th><th scope="col">资料来源</th><th scope="col">报告状态</th><th scope="col">交付状态</th><th scope="col">操作</th></tr></thead>
+     <tbody id="report-rows"></tbody>
+    </table></div>
+    <div class="footer">第 1 页</div>
+   </section>
+  </main>
+ </div>
+</div>
+<dialog id="report-dialog" aria-labelledby="dialog-title">
+ <div class="dialog-heading"><h2 id="dialog-title"></h2><form method="dialog"><button class="button">关闭</button></form></div>
+ <div class="dialog-body" id="dialog-body"></div>
+</dialog>
+<script>
+const categories=[
+ {name:'健康评估报告',filter:'资料来源',options:['客户自评','入组评估']},
+ {name:'周报月报',filter:'报告类型',options:['周报','月报']},
+ {name:'阶段性评估',filter:'报告阶段',options:['阶段性评估','期末评估']},
+ {name:'检测报告',filter:'资料来源',options:['客户上传','自动化检测']},
+];
+// Records are fixed layout examples for this wireframe.
+const reportRows=[
+ ['a1',0,'李淑芬','综合评估报告','健康评估报告','2026-12-02','客户自评','已生成','已推送','客户自评',86],
+ ['a2',0,'李淑芬','综合评估报告','健康评估报告','2026-11-24','客户自评','已生成','已推送','客户自评',84],
+ ['a3',0,'李淑芬','综合评估报告','健康评估报告','2026-11-18','客户自评','已生成','已推送','客户自评',81],
+ ['a4',0,'李淑芬','首次健康评估报告','健康评估报告','2026-11-14','入组评估','已审核','已推送','入组评估',80],
+ ['a5',0,'刘秀兰','综合评估报告','健康评估报告','2026-12-01','客户自评','已生成','已推送','客户自评',82],
+ ['r1',1,'李淑芬','健康周报','周报','2026-11-29','系统生成','已生成','已推送','周报'],
+ ['r2',1,'李淑芬','健康周报','周报','2026-11-22','系统生成','已生成','已推送','周报'],
+ ['r3',1,'李淑芬','健康月报','月报','2026-11-30','系统生成','已生成','已推送','月报'],
+ ['s1',2,'李淑芬','阶段性健康管理评估报告','阶段性评估','2026-12-01','入组管理评估','已审核','已推送','阶段性评估'],
+ ['s2',2,'李淑芬','阶段性健康管理评估报告','阶段性评估','2026-11-15','入组管理评估','已审核','已推送','阶段性评估'],
+ ['s3',2,'刘秀兰','期末健康管理评估报告','期末评估','2026-11-28','入组管理评估','已审核','已推送','期末评估'],
+ ['d1',3,'李淑芬','体检报告','上传报告','2026-11-27','客户上传','已收录','—','客户上传'],
+ ['d2',3,'李淑芬','体质检测报告','舌诊检测','2026-11-28','自动化检测','已收录','—','自动化检测'],
+ ['d3',3,'李淑芬','门店检测报告','机器人检测','2026-11-30','自动化检测','已收录','—','自动化检测'],
+].map(([id,category,customer,name,type,date,source,status,delivery,filter,score])=>({id,category,customer,name,type,date,source,status,delivery,filter,score}));
+const savedComparisons=[{id:'c1',customer:'李淑芬',source:'客户自评',at:'2026-11-24',previous:'a3',current:'a2'}];
+const node=id=>document.getElementById(id);
+const dialog=node('report-dialog');
+let active=0;
+const reportOrder=(a,b)=>b.date.localeCompare(a.date);
+const typeKey=row=>[row.customer,row.type,row.filter].join('/');
+const scopeKey=row=>active===3?[row.customer,row.type,row.source].join('/'):typeKey(row);
+const rowFields=['customer','name','type','date','source','status','delivery'];
+const fieldLabels=['客户姓名','报告名称','报告类型','报告日期','资料来源','报告状态','交付状态'];
+function setCategory(index){
+ active=index;
+ for(const tab of node('tabs').children)tab.setAttribute('aria-selected',Number(tab.dataset.index)===index);
+ const group=categories[index];
+ node('list-title').textContent=group.name;
+ node('type-title').textContent=group.filter;
+ node('type').replaceChildren(new Option('全部',''),...group.options.map(value=>new Option(value,value)));
+ node('scope').value='all';
+ render();
+}
+function render(){
+ const category=reportRows.filter(row=>row.category===active).sort(reportOrder);
+ const latest=new Set([...new Set(category.map(scopeKey))].map(key=>category.find(row=>scopeKey(row)===key).id));
+ const query=node('customer').value.trim(),scope=node('scope').value,type=node('type').value;
+ const rows=category.filter(row=>row.customer.includes(query)&&(!type||row.filter===type)&&(scope==='all'||(scope==='latest')===latest.has(row.id)));
+ node('record-count').textContent='共 '+rows.length+' 份';
+ node('report-rows').innerHTML=rows.length?rows.map(row=>{
+  const actions=[['detail','详情']];
+  if(active===0&&latest.has(row.id)){actions.push(['compare','对比报告']);}
+  return '<tr>'+rowFields.map(key=>'<td>'+(key==='status'?'<span class="badge">'+row[key]+'</span>':row[key])+'</td>').join('')+
+   '<td><div class="row-actions">'+actions.map(([key,label])=>'<button class="link" data-action="'+key+'" data-id="'+row.id+'">'+label+'</button>').join('')+'</div></td></tr>';
+ }).join(''):'<tr><td class="empty" colspan="8">暂无符合条件的报告</td></tr>';
+}
+function openDialog(title,markup){
+ node('dialog-title').textContent=title;
+ node('dialog-body').innerHTML=markup;
+ if(!dialog.open)dialog.showModal();
+}
+const reportFor=id=>reportRows.find(row=>row.id===id);
+const comparisonTable=(previous,current)=>'<dl><dt>客户姓名</dt><dd>'+current.customer+'</dd><dt>资料来源</dt><dd>'+current.source+'</dd></dl><table><thead><tr><th>项目</th><th>'+previous.date+'</th><th>'+current.date+'</th><th>变化</th></tr></thead><tbody><tr><td>健康评分</td><td>'+previous.score+'</td><td>'+current.score+'</td><td>'+(current.score-previous.score>0?'+':'')+(current.score-previous.score)+'</td></tr></tbody></table>';
+node('report-rows').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-action]');if(!button)return;
+ const row=reportFor(button.dataset.id);
+ if(button.dataset.action==='detail'){
+  openDialog(row.name,'<dl>'+rowFields.map((key,index)=>'<dt>'+fieldLabels[index]+'</dt><dd>'+row[key]+'</dd>').join('')+(Number.isFinite(row.score)?'<dt>健康评分</dt><dd>'+row.score+'</dd>':'')+'</dl>');
+ }else if(button.dataset.action==='compare')showComparison(row);
+});
+function showComparison(row,view='latest',result){
+ const tabs='<div class="tabs" role="tablist" aria-label="对比报告视图">'+
+  [['latest','最新对比报告'],['history','历史对比报告']].map(([key,label])=>'<button role="tab" aria-selected="'+(key===view)+
+    '" data-comparison-view="'+key+'" data-row="'+row.id+'">'+label+'</button>').join('')+'</div>';
+ let content;
+ if(view==='latest'){
+  const [current,previous]=reportRows.filter(item=>item.category===0&&typeKey(item)===typeKey(row)).sort(reportOrder);
+  content=previous?comparisonTable(previous,current):'<p>已有两份报告后即可对比</p>';
+ }else if(result){
+  content=comparisonTable(reportFor(result.previous),reportFor(result.current))+
+   '<p><button class="link" data-comparison-view="history" data-row="'+row.id+'">返回历史对比报告</button></p>';
+ }else{
+  const history=savedComparisons.filter(item=>item.customer===row.customer&&item.source===row.source);
+  content=history.length?'<table><thead><tr><th>对比日期</th><th>报告范围</th><th>操作</th></tr></thead><tbody>'+
+   history.map(item=>'<tr><td>'+item.at+'</td><td>'+reportFor(item.previous).date+' 至 '+reportFor(item.current).date+
+     '</td><td><button class="link" data-saved="'+item.id+'" data-row="'+row.id+'">查看结果</button></td></tr>').join('')+
+   '</tbody></table>':'<p>暂无历史对比结果</p>';
+ }
+ openDialog('对比报告',tabs+'<div class="comparison-pane">'+content+'</div>');
+}
+node('dialog-body').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-comparison-view],button[data-saved]');if(!button)return;
+ const row=reportFor(button.dataset.row);
+ const match=savedComparisons.find(item=>item.id===button.dataset.saved);
+ showComparison(row,button.dataset.comparisonView||'history',match);
+});
+node('tabs').innerHTML=categories.map((group,index)=>'<button type="button" role="tab" data-index="'+index+'">'+group.name+'</button>').join('');
+node('tabs').addEventListener('click',event=>{const tab=event.target.closest('[data-index]');if(tab)setCategory(Number(tab.dataset.index));});
+node('filters').addEventListener('submit',event=>{event.preventDefault();render();});
+node('filters').addEventListener('reset',()=>requestAnimationFrame(render));
+node('scope').addEventListener('change',render);
+node('type').addEventListener('change',render);
+setCategory(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+export const coreScreens = [
+  {id: 'visitor', title: '我的', status: '未注册', account: 'visitor'},
+  {id: 'signed-out', title: '我的', status: '已注册未登录', account: 'signed-out'},
+  {id: 'register', title: '注册账号', parent: 'visitor', account: 'visitor', hash: 'register'},
+  {id: 'login', title: '登录', parent: 'signed-out', account: 'signed-out', hash: 'login'},
+  {id: 'enrolled', title: '我的', status: '已登录', parent: 'login', poster: 'enrolled-production-20261208'},
+  {id: 'profile', title: '个人详细信息', parent: 'enrolled', route: 'profile'},
+  {id: 'edit', title: '编辑基本资料', parent: 'profile', route: ['profile', 'profile-edit']},
+  {id: 'edit-error', title: '编辑基本资料', status: '必填项缺失', parent: 'edit', route: ['profile', 'profile-edit'],
+    actions: [
+      {fill: '.mi-detail-body .patient-basic-info-fields input[type="text"]', value: ''},
+      {click: '.mi-detail-body button', text: '保存资料'},
+    ], expect: '请填写姓名和联系方式'},
+  {id: 'baseline', title: '健康病史', status: '已入组 · 查阅', parent: 'enrolled', liveOnly: true,
+    route: 'member/archive/history', expect: '健康诉求与病史'},
+  {id: 'baseline-fill', title: '健康病史', status: '填写', parent: 'enrolled', account: 'no-plan', liveOnly: true,
+    route: 'member/archive/history', expect: '保存病史'},
+  {id: 'baseline-empty', title: '健康病史', parent: 'baseline-fill', account: 'no-plan', liveOnly: true, archived: true,
+    route: 'member/archive/history', expect: '保存病史'},
+  {id: 'baseline-disease', title: '健康病史', parent: 'baseline', liveOnly: true, archived: true,
+    route: 'member/archive/history', expect: '健康诉求与病史'},
+];

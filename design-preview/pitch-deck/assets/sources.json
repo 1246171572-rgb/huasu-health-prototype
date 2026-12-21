@@ -1,0 +1,156 @@
+{
+  "environment": "Dev 8788",
+  "kind": "prototype browser captures",
+  "sources": [
+    {
+      "file": "patient-chat.png",
+      "url": "http://127.0.0.1:8788/patient.html#home",
+      "capture": "Ego Lite native browser screenshot",
+      "cssRegion": {
+        "x": 810.99609375,
+        "y": 0,
+        "width": 519.99609375,
+        "height": 1036
+      },
+      "browserZoom": 0.6666666865348816,
+      "pixels": [
+        693,
+        1381
+      ]
+    },
+    {
+      "file": "patient-care.png",
+      "url": "http://127.0.0.1:8788/patient.html#management",
+      "capture": "Ego Lite native browser screenshot",
+      "cssRegion": {
+        "x": 810.99609375,
+        "y": 0,
+        "width": 519.99609375,
+        "height": 1036
+      },
+      "browserZoom": 0.6666666865348816,
+      "pixels": [
+        693,
+        1381
+      ]
+    },
+    {
+      "file": "patient-plan.png",
+      "url": "http://127.0.0.1:8788/patient.html#management",
+      "capture": "Ego Lite native browser screenshot",
+      "cssRegion": {
+        "x": 831,
+        "y": 0,
+        "width": 480,
+        "height": 1036
+      },
+      "browserZoom": 0.6666666865348816,
+      "pixels": [
+        640,
+        1381
+      ]
+    },
+    {
+      "file": "professional-work.png",
+      "url": "http://127.0.0.1:8788/professional.html#work",
+      "capture": "Ego Lite native browser screenshot",
+      "cssRegion": {
+        "x": 831,
+        "y": 24,
+        "width": 480,
+        "height": 1012
+      },
+      "browserZoom": 0.6666666865348816,
+      "pixels": [
+        640,
+        1349
+      ]
+    },
+    {
+      "file": "pc-clients.png",
+      "url": "http://127.0.0.1:8788/workbench.html#clients",
+      "capture": "Ego Lite native browser screenshot",
+      "cssRegion": {
+        "x": 300.2222222222222,
+        "y": 0,
+        "width": 1841.7777777777778,
+        "height": 1036
+      },
+      "browserZoom": 0.6666666865348816,
+      "pixels": [
+        2456,
+        1381
+      ]
+    },
+    {
+      "file": "pc-baseline.png",
+      "url": "http://127.0.0.1:8788/workbench.html#client/mobile-diabetes-preview/details",
+      "capture": "Ego Lite native browser screenshot",
+      "cssRegion": {
+        "x": 300.2222222222222,
+        "y": 0,
+        "width": 1841.7777777777778,
+        "height": 1036
+      },
+      "browserZoom": 0.6666666865348816,
+      "pixels": [
+        2456,
+        1381
+      ]
+    },
+    {
+      "file": "pc-form-library.png",
+      "url": "http://127.0.0.1:8788/workbench.html#archive-config/forms?category=02",
+      "capture": "Ego Lite native browser screenshot",
+      "cssRegion": {
+        "x": 300.2222222222222,
+        "y": 0,
+        "width": 1841.7777777777778,
+        "height": 1036
+      },
+      "browserZoom": 0.6666666865348816,
+      "pixels": [
+        2456,
+        1381
+      ]
+    },
+    {
+      "file": "pc-standard-template.png",
+      "url": "http://127.0.0.1:8788/workbench.html#archive-config/templates/ast_0f3c96fd5804",
+      "capture": "Ego Lite native browser screenshot",
+      "cssRegion": {
+        "x": 300.2222222222222,
+        "y": 0,
+        "width": 1841.7777777777778,
+        "height": 1036
+      },
+      "browserZoom": 0.6666666865348816,
+      "pixels": [
+        2456,
+        1381
+      ]
+    },
+    {
+      "file": "pc-followup.png",
+      "url": "http://127.0.0.1:8788/workbench.html#client/mobile-diabetes-preview/framework/followups",
+      "capture": "Ego Lite native browser screenshot",
+      "cssRegion": {
+        "x": 300.2222222222222,
+        "y": 0,
+        "width": 1841.7777777777778,
+        "height": 1036
+      },
+      "browserZoom": 0.6666666865348816,
+      "pixels": [
+        2456,
+        1381
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "slot": "综合分析报告",
+      "observed": "全局分析评估入口显示待开发；当前客户评估列表无首次综合分析报告。"
+    }
+  ]
+}

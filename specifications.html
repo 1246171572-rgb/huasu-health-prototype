@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>模块、字段与业务流程 · 华溯健康</title>
+  <link rel="stylesheet" href="specifications.css?v=20261012b">
+</head>
+<body>
+  <header class="spec-header">
+    <a href="index.html" class="back">← 返回系统演示</a>
+    <h1>模块、字段与业务流程</h1>
+    <p>10月9日历史字段表，可在线查看和下载；本次精简原型尚未同步至这些表格。</p>
+  </header>
+  <main>
+    <nav id="books" aria-label="选择终端"></nav>
+    <div class="spec-layout">
+      <aside><h2>工作表</h2><nav id="sheets" aria-label="选择工作表"></nav></aside>
+      <section class="spec-content" aria-label="工作表内容">
+        <div class="sheet-tools">
+          <div><h2 id="sheet-title">正在加载表格…</h2><p id="sheet-info"></p></div>
+          <a id="download" class="download" hidden>下载 Excel</a>
+        </div>
+        <label class="search" for="field-search">查找当前工作表
+          <input id="field-search" type="search" placeholder="输入模块、字段或流程关键词" autocomplete="off">
+        </label>
+        <p class="hint" id="sheet-hint">首表按列展示大模块，下方依次是二级子模块；点击左侧工作表查看具体字段与箭头流程。</p>
+        <div class="table-scroll" tabindex="0" aria-label="可横向滚动的完整表格"><table id="sheet-table"></table></div>
+        <p id="result-count" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="specifications.mjs?v=20261012b"></script>
+<script type="module" src="product-presentation.mjs"></script></body>
+</html>

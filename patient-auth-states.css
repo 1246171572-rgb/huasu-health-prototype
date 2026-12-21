@@ -1,0 +1,147 @@
+.patient-account-view {
+  display: grid;
+  gap: var(--patient-card-gap, 14px);
+  min-width: 0;
+}
+
+.patient-account-view .patient-account-card {
+  display: grid;
+  gap: var(--patient-card-gap, 14px);
+  padding: var(--patient-gutter, 16px);
+  border-radius: var(--patient-card-radius, 24px);
+}
+
+.patient-account-card h1 {
+  margin: 0;
+  font-size: var(--patient-title, 24px);
+  line-height: 1.4;
+}
+
+.patient-account-card .van-form {
+  display: grid;
+  gap: var(--patient-card-gap, 14px);
+}
+
+.patient-account-card .van-cell-group {
+  margin: 0;
+  overflow: visible;
+}
+
+.patient-account-card .van-field {
+  padding: 0;
+}
+
+:is(.patient-account-card, .patient-basic-info-fields, [data-field-key="profile.name"], [data-field-key="profile.phone"])
+.van-field__body:has(> input:not([readonly], :disabled), > textarea:not([readonly], :disabled)) {
+  min-width: 0;
+  border: 1px solid #6b86a6;
+  border-radius: 12px;
+  background: #f2f7fd;
+}
+
+:is(.patient-account-card, .patient-basic-info-fields, [data-field-key="profile.name"], [data-field-key="profile.phone"])
+.van-field__body:focus-within:has(> input:not([readonly], :disabled), > textarea:not([readonly], :disabled)) {
+  border-color: var(--van-primary-color, #0083e6);
+  background: #fff;
+  box-shadow: 0 0 0 2px #87d5f6;
+}
+
+:is(.patient-account-card, .patient-basic-info-fields, [data-field-key="profile.name"], [data-field-key="profile.phone"])
+.van-field__body > :is(input, textarea):not([readonly], :disabled) {
+  min-height: var(--patient-target, 44px);
+  min-width: 0;
+  padding: 7px 12px;
+}
+
+.patient-account-view .van-button,
+.mi-home .mi-guest .van-button {
+  min-height: var(--patient-primary-target, 52px);
+  font-size: var(--patient-text-body, 18px);
+}
+
+.patient-registration-form,
+.patient-registration-form .van-cell-group {
+  display: grid;
+  gap: var(--patient-card-gap, 14px);
+}
+
+.patient-registration-form .pp-card {
+  margin: 0;
+  padding: var(--patient-gutter, 16px);
+}
+
+.patient-registration-form .van-cell-group > .van-field {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 0;
+}
+
+.patient-registration-form .van-field::after {
+  display: none;
+}
+
+.patient-registration-form .van-field__label {
+  width: auto;
+  margin: 0;
+  font-weight: 600;
+}
+
+.patient-registration-form .van-field__label--required::before {
+  position: static;
+  margin-inline-end: 4px;
+}
+
+.patient-registration-form .van-field__right-icon {
+  margin: 0;
+  padding-inline-end: 12px;
+  color: var(--van-text-color-2);
+}
+
+.patient-registration-form .van-radio-group {
+  gap: 0 14px;
+}
+
+.patient-registration-form .van-radio {
+  min-height: var(--patient-target, 44px);
+  margin: 0;
+}
+
+.patient-registration-form .van-checkbox {
+  min-height: var(--patient-target, 44px);
+  padding-inline: var(--patient-gutter, 16px);
+  align-items: flex-start;
+  padding-block: 8px;
+}
+
+.patient-registration-form .van-checkbox__label {
+  line-height: var(--van-line-height-md, 28px);
+}
+
+.patient-registration-form .pp-intake-consent-purpose {
+  display: inline-block;
+}
+
+.patient-registration-form .pp-intake-actions {
+  margin: 0;
+}
+
+.patient-account-view .patient-account-switch.van-button {
+  justify-self: center;
+  min-height: var(--patient-target, 44px);
+  border: 0;
+  background: transparent;
+}
+
+.patient-account-popup.van-popup {
+  width: min(86vw, 350px);
+  max-height: 85vh;
+  max-height: 85dvh;
+  padding: 24px 18px 20px;
+  background: #f3faff;
+  color: #10265f;
+}
+
+.patient-account-popup .patient-account-card {
+  margin: 0;
+}

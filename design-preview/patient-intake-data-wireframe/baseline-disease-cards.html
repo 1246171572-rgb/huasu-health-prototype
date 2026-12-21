@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>患者端 · 病种基线档案线稿</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #efefef; color: #1e1e1e; font: 16px/1.5 system-ui, "PingFang SC", sans-serif; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 408px); gap: 32px; width: min(100% - 32px, 780px); margin: 28px auto; align-items: start; }
+    h1 { margin: 0 0 12px; font-size: 26px; }
+    h2, p, dl, dd { margin: 0; }
+    p { color: #555; }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid #222; outline-offset: 3px; }
+    .review { display: grid; gap: 10px; }
+    .modes { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
+    .modes button, .actions button { min-height: 44px; padding: 7px 14px; border: 1px solid #666; border-radius: 8px; background: #fff; }
+    .modes button[aria-pressed="true"], .actions .primary { background: #252525; color: #fff; }
+    .phone { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: min(760px, 84dvh); min-height: 460px; border: 1.5px solid #333; border-radius: 16px; background: #f5f5f5; overflow: hidden; }
+    .top { display: grid; grid-template-columns: 78px minmax(0, 1fr) 78px; align-items: center; min-height: 54px; padding: 0 8px; border-bottom: 1px solid #ccc; background: #fff; }
+    .top h2 { text-align: center; font-size: 18px; }
+    .top button { min-height: 44px; border: 0; background: none; text-align: left; font-size: 14px; }
+    .body { padding: 12px; overflow: auto; }
+    .overview, .diseases { display: grid; gap: 10px; }
+    .card, .disease { border: 1px solid #aaa; border-radius: 10px; background: #fff; }
+    .card { padding: 12px 14px; }
+    .card h3 { margin: 0 0 4px; font-size: 18px; }
+    .row { padding: 9px 0; border-bottom: 1px solid #ddd; }
+    .row:last-child { border: 0; }
+    .row dt { color: #414141; font-weight: 600; }
+    .row dd { margin-top: 3px; overflow-wrap: anywhere; }
+    .row textarea, .row input { width: 100%; min-width: 0; min-height: 44px; padding: 7px 9px; border: 1px solid #999; border-radius: 6px; background: #fff; color: #222; }
+    .row textarea { min-height: 60px; resize: vertical; }
+    .entry { display: flex; gap: 10px; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; text-align: left; }
+    .card .entry { padding: 6px 0; border: 0; border-top: 1px solid #ddd; background: none; }
+    .entry span { flex: 0 0 auto; color: #555; }
+    .disease { padding: 0 14px; font-weight: 650; }
+    .measure { display: flex; gap: 8px; align-items: center; }
+    .measure small { flex: 0 0 auto; font-size: 14px; color: #555; }
+    .actions { display: grid; grid-template-columns: 1fr 1.5fr; gap: 10px; padding: 10px 12px; border-top: 1px solid #ccc; background: #fff; }
+    #operation { min-height: 1.5em; }
+    @media (max-width: 700px) {
+      main { display: block; max-width: 408px; margin-block: 16px; }
+      .phone { height: min(700px, 78dvh); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="review" aria-labelledby="review-title">
+    <h1 id="review-title">病种基线档案</h1>
+    <p>患者端黑白线稿</p>
+    <div class="modes" role="group" aria-label="切换档案状态">
+      <button type="button" data-mode="edit" aria-pressed="true">填写</button>
+      <button type="button" data-mode="read" aria-pressed="false">已入组查阅</button>
+    </div>
+    <p>点病种卡片查看对应指标，返回总览后保留当前输入。</p>
+    <p id="operation" role="status"></p>
+  </section>
+  <section class="phone" aria-label="病种基线档案页面">
+    <header class="top">
+      <button type="button" id="back">‹ 返回</button>
+      <h2 id="screen-title" tabindex="-1">病种基线档案</h2>
+    </header>
+    <div class="body">
+      <div class="overview">
+        <section class="card" aria-labelledby="history-heading">
+          <h3 id="history-heading">健康诉求与病史</h3>
+          <dl id="history"></dl>
+          <button class="entry" type="button" data-section="profile">补充健康情况<span aria-hidden="true">›</span></button>
+        </section>
+        <section class="diseases" aria-label="本人病种指标">
+          <button class="entry disease" type="button" data-section="bp">高血压<span aria-hidden="true">›</span></button>
+          <button class="entry disease" type="button" data-section="lipids">血脂异常<span aria-hidden="true">›</span></button>
+        </section>
+      </div>
+      <section class="card" id="detail" aria-label="指标详情" hidden><dl id="detail-fields"></dl></section>
+    </div>
+    <footer class="actions" aria-label="档案操作">
+      <button type="button" data-action="暂存">暂存</button>
+      <button type="button" class="primary" data-action="提交">提交</button>
+    </footer>
+  </section>
+</main>
+<script>
+  const historyFields = [
+    ['本次最想解决的问题', '想了解最近的血压变化。'],
+    ['既往史 / 已明确诊断', '曾在医院确诊高血压。'],
+    ['家族史', '母亲有高血压。'],
+    ['过敏史', ''],
+    ['手术 / 住院史', ''],
+    ['长期用药 / 保健品', ''],
+  ];
+  const sections = {
+    profile: {title: '补充健康情况', fields: [['身高', '160', 'cm'], ['体重', '72.5', 'kg']]},
+    bp: {title: '高血压', fields: [['收缩压（高压）', '132', 'mmHg'], ['舒张压（低压）', '82', 'mmHg']]},
+    lipids: {title: '血脂异常', fields: [['总胆固醇', ''], ['甘油三酯', '']]},
+  };
+  const archive = {history: historyFields, sections};
+  const draft = structuredClone(archive);
+  const overview = document.querySelector('.overview');
+  const body = document.querySelector('.body');
+  const detail = document.querySelector('#detail');
+  const title = document.querySelector('#screen-title');
+  const actions = document.querySelector('.actions');
+  const operation = document.querySelector('#operation');
+  const back = document.querySelector('#back');
+  const nodes = selector => [...document.querySelectorAll(selector)];
+  let mode = 'edit', activeSection = '', overviewScroll = 0;
+  function renderFields(container, fields, numeric) {
+    container.replaceChildren(...fields.map((field, index) => {
+      const [label, value, unit] = field;
+      const row = document.createElement('div');
+      row.className = 'row';
+      const term = document.createElement('dt');
+      const data = document.createElement('dd');
+      term.textContent = label;
+      if (mode === 'edit') {
+        const input = document.createElement(!numeric && index === 0 ? 'textarea' : 'input');
+        if (numeric) { input.type = 'number'; input.step = 'any'; }
+        input.value = value;
+        input.setAttribute('aria-label', unit ? label + '（' + unit + '）' : label);
+        input.addEventListener('input', () => { field[1] = input.value; });
+        data.append(input);
+        if (unit) {
+          data.className = 'measure';
+          const suffix = document.createElement('small');
+          suffix.textContent = unit;
+          data.append(suffix);
+        }
+      } else {
+        data.textContent = value ? [value, unit].filter(Boolean).join(' ') : '未填写';
+      }
+      row.append(term, data);
+      return row;
+    }));
+  }
+  function render() {
+    const data = mode === 'edit' ? draft : archive;
+    const section = data.sections[activeSection];
+    title.textContent = section ? section.title : '病种基线档案';
+    back.setAttribute('aria-label', section ? '返回基线档案' : '返回来源页面');
+    overview.hidden = Boolean(section);
+    detail.hidden = !section;
+    actions.hidden = mode === 'read' || Boolean(section);
+    if (section) renderFields(document.querySelector('#detail-fields'), section.fields, true);
+    else renderFields(document.querySelector('#history'), data.history, false);
+  }
+  nodes('[data-section]').forEach(button => button.addEventListener('click', () => {
+    overviewScroll = body.scrollTop;
+    activeSection = button.dataset.section;
+    render();
+    body.scrollTop = 0;
+    title.focus();
+  }));
+  back.addEventListener('click', () => {
+    if (!activeSection) {
+      operation.textContent = '养护打开时返回养护，对话打开时返回原对话。';
+      return;
+    }
+    const previous = activeSection;
+    activeSection = '';
+    render();
+    body.scrollTop = overviewScroll;
+    document.querySelector(`[data-section="${previous}"]`)?.focus({preventScroll: true});
+  });
+  nodes('[data-mode]').forEach(button => button.addEventListener('click', () => {
+    mode = button.dataset.mode;
+    nodes('[data-mode]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    operation.textContent = '';
+    render();
+  }));
+  nodes('[data-action]').forEach(button => button.addEventListener('click', () => {
+    operation.textContent = '已预览【' + button.dataset.action + '】按钮。线稿不写入档案。';
+  }));
+  render();
+</script>
+</body>
+</html>

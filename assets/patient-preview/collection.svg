@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" role="img" aria-labelledby="title desc">
+ <title id="title">健康资料归到一起</title><desc id="desc">手环、线上报告与线下门店设备资料进入同一个健康资料入口的静态示意，不代表接口已经接通。</desc>
+ <rect width="640" height="260" rx="26" fill="#edf5ef"/>
+ <circle cx="569" cy="21" r="100" fill="#dfeee2"/>
+ <text x="28" y="49" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="34" font-weight="600" fill="#233c35">健康资料，归到一起</text>
+ <g stroke="#b7d0bf" stroke-width="3" fill="none" stroke-linecap="round"><path d="M175 145H240M399 145h64"/><path d="m229 137 11 8-11 8m223-16 11 8-11 8"/></g>
+ <g>
+  <rect x="45" y="88" width="130" height="112" rx="22" fill="#fff"/>
+  <rect x="89" y="98" width="44" height="92" rx="18" fill="#bed5c4"/>
+  <rect x="80" y="118" width="62" height="51" rx="16" fill="#277862"/>
+  <path d="m91 145 9 1 6-11 9 18 6-11h9" fill="none" stroke="#e5f4e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <g>
+  <rect x="245" y="86" width="150" height="116" rx="22" fill="#fff"/>
+  <path d="M285 107h47l23 23v49h-70z" fill="#e5eee3" stroke="#92b39c" stroke-width="2"/>
+  <path d="M332 107v23h23" fill="none" stroke="#92b39c" stroke-width="2"/>
+  <path d="M299 144h40m-40 12h40m-40 12h25" stroke="#6e977a" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <g>
+  <rect x="465" y="88" width="130" height="112" rx="22" fill="#fff"/>
+  <path d="M514 108h36v57h-36z" fill="#bad8ca"/>
+  <rect x="503" y="111" width="58" height="39" rx="10" fill="#277862"/>
+  <circle cx="520" cy="129" r="4" fill="#fff"/><circle cx="544" cy="129" r="4" fill="#fff"/>
+  <path d="M529 109V99m-17 68h41" stroke="#6e977a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="529" cy="96" r="5" fill="#dcac76"/>
+  <rect x="500" y="167" width="64" height="15" rx="7" fill="#9fbfae"/>
+ </g>
+ <g font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#536f60" text-anchor="middle"><text x="110" y="234">健康设备</text><text x="320" y="234">线上报告</text><text x="530" y="234">线下到店</text></g>
+</svg>

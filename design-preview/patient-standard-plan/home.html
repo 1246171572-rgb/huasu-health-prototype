@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>养护</title>
+  <link rel="stylesheet" href="../../patient-20261027/vendor/vant.css">
+  <link rel="stylesheet" href="../patient-mine-member/styles.css?v=20261126-mine">
+  <style>
+    [v-cloak] { display: none; }
+    .care-start .preview-content { display: grid; align-content: start; gap: 18px; }
+    .generate-card { display: grid; gap: 10px; }
+    .generate-card p { font-size: 15px; }
+    .generate-card .van-button { min-height: 44px; height: auto; padding-block: 8px; }
+    .standard-cases { display: grid; gap: 8px; }
+    .standard-cases h2 { font-size: 18px; }
+    .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .standard-case { min-height: 56px; border: 1px solid var(--line); border-radius: 10px; }
+    .standard-case.van-cell { align-items: center; padding: 8px 12px; font-size: 17px; }
+    .standard-case .van-cell__title { min-width: 0; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div id="app" class="preview-shell care-start" v-cloak>
+    <header class="preview-header"><van-nav-bar title="养护"></van-nav-bar></header>
+
+    <main class="preview-content">
+      <section class="card generate-card">
+        <p class="muted">完成体质检测，获取适合您的标准方案。</p>
+        <van-button tag="a" href="../../patient.html#constitution" type="primary" block>生成方案</van-button>
+      </section>
+
+      <section class="standard-cases" aria-labelledby="cases-title">
+        <h2 id="cases-title">标准方案案例</h2>
+        <div class="case-grid">
+          <van-cell v-for="item in cases" :key="item.id" class="standard-case" :title="item.name" is-link :url="'./care.html?case=' + item.id"></van-cell>
+        </div>
+      </section>
+    </main>
+
+    <nav class="preview-tabs" aria-label="底部导航">
+      <van-tabbar :fixed="false" model-value="care">
+        <van-tabbar-item name="home" icon="chat-o">问康</van-tabbar-item>
+        <van-tabbar-item name="care" icon="like-o">养护</van-tabbar-item>
+        <van-tabbar-item name="education" icon="todo-list-o">打卡</van-tabbar-item>
+        <van-tabbar-item name="services" icon="shop-o">商城</van-tabbar-item>
+        <van-tabbar-item name="mine" icon="contact-o">我的</van-tabbar-item>
+      </van-tabbar>
+    </nav>
+  </div>
+  <script src="../../patient-20261027/vendor/vue.global.prod.mjs"></script>
+  <script src="../../patient-20261027/vendor/vant.min.mjs"></script>
+  <script type="module">
+    import { PATIENT_MANAGEMENT_INTROS } from '../../patient-management-intro.mjs';
+
+    const caseIds = ['bp', 't2dm', 'dyslipidemia', 'hyperuricemia', 'hcy', 'pain', 'weight', 'sleep', 'constitution'];
+    const cases = caseIds.map(id => PATIENT_MANAGEMENT_INTROS.find(item => item.id === id));
+    Vue.createApp({ setup: () => ({ cases }) }).use(vant).mount('#app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>养护对话</title>
+  <link rel="stylesheet" href="../../vendor/vant.css">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #171717;
+      background: #ededed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [v-cloak] { display: none; }
+    .phone {
+      --van-primary-color: #222;
+      --van-text-color: #171717;
+      --van-border-color: #d1d1d1;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
+      width: min(100%, 410px);
+      height: min(870px, 100dvh);
+      margin: 0 auto;
+      background: #fafafa;
+      border-inline: 1px solid #d1d1d1;
+      overflow: hidden;
+    }
+    .top {
+      z-index: 2;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+    .top h1 { flex: 1; margin: 0 8px; font-size: 20px; letter-spacing: .01em; white-space: nowrap; }
+    .top-tools, .history-trigger {
+      display: flex;
+      align-items: center;
+      border: 1px solid #bababa;
+      background: #fff;
+      border-radius: 100px;
+    }
+    .icon-button.van-button {
+      min-width: 38px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #242424;
+      font-size: 21px;
+    }
+    .top-tools > .icon-button { border-right: 1px solid #d8d8d8; }
+    .muted::after {
+      content: "";
+      position: absolute;
+      inset: 20px 8px auto;
+      height: 1px;
+      background: #222;
+      transform: rotate(-45deg);
+    }
+    .history-trigger.van-button { min-width: 52px; height: 44px; padding: 0 6px; }
+    .history-trigger .van-button__text { display: flex; align-items: center; gap: 3px; }
+    .avatar-small {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border: 1px solid #999;
+      border-radius: 50%;
+      background: #f1f1f1;
+      font-size: 14px;
+    }
+    .scroll { min-height: 0; overflow: auto; padding: 14px 15px 18px; }
+    .reminder {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 13px;
+      border: 1px solid #c5c5c5;
+      border-radius: 17px;
+      background: #fff;
+    }
+    .reminder-icon {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      aspect-ratio: 1;
+      border: 1px solid #b7b7b7;
+      border-radius: 10px;
+      font-size: 20px;
+    }
+    .reminder time { color: #525252; font-size: 13px; }
+    .reminder h2 { margin: 3px 0; font-size: 17px; }
+    .reminder p { margin: 0; color: #444; font-size: 15px; line-height: 1.5; }
+    .identity { margin: 14px 0 10px; text-align: center; }
+    .portrait {
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 7px;
+      border: 1px solid #999;
+      border-radius: 20px;
+      background: #f2f2f2;
+      font-size: 37px;
+    }
+    .identity h2 { margin: 0; font-size: 21px; }
+    .identity p { margin: 4px 0 0; color: #555; font-size: 14px; }
+    .opening { margin: 10px 1px 10px; font-size: 17px; font-weight: 600; line-height: 1.55; }
+    .question-tools { display: flex; justify-content: flex-end; }
+    .quiet.van-button { min-height: 36px; padding: 0 4px; border: 0; background: transparent; color: #525252; }
+    .questions { display: grid; justify-items: start; gap: 7px; }
+    .questions .van-button {
+      min-height: 44px;
+      height: auto;
+      padding: 9px 12px;
+      border: 1px solid #ccc;
+      border-radius: 13px 13px 13px 4px;
+      background: #fff;
+      color: #222;
+      font-size: 16px;
+      text-align: left;
+    }
+    .reply { max-width: 100%; margin: 0 0 12px; }
+    .reply strong { display: block; margin: 0 0 7px; font-size: 14px; }
+    .reply-card { padding: 13px; background: #fff; border: 1px solid #c5c5c5; border-radius: 14px; }
+    .reply-card p { margin: 0 0 10px; font-size: 16px; line-height: 1.55; }
+    .intro-tabs {
+      --van-tabs-bottom-bar-color: #222;
+      --van-tab-active-text-color: #171717;
+      --van-tab-text-color: #525252;
+    }
+    .intro-tabs .van-tab { min-height: 44px; padding-inline: 9px; font-size: 14px; }
+    .intro-tabs .van-tab--active { font-weight: 700; }
+    .intro-panel { min-width: 0; padding-top: 12px; }
+    .intro-panel h2 { margin: 0 0 5px; font-size: 18px; }
+    .intro-panel p { color: #444; margin-bottom: 12px; }
+    .intro-detail {
+      display: grid;
+      align-content: center;
+      gap: 6px;
+      min-height: 76px;
+      margin-bottom: 11px;
+      padding: 12px;
+      border: 1px solid #d1d1d1;
+      border-radius: 12px;
+      background: #f3f3f3;
+    }
+    .intro-detail .van-icon { font-size: 21px; }
+    .intro-detail span { font-size: 14px; color: #525252; }
+    .intro-panel .van-button {
+      --van-button-primary-background: #222;
+      --van-button-primary-border-color: #222;
+      min-height: 44px;
+    }
+    .intro-count { margin-top: 7px; text-align: center; color: #525252; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .dock { padding: 0 14px 9px; background: #fafafa; }
+    .shortcut { display: flex; align-items: center; gap: 4px; margin-bottom: 6px; }
+    .shortcut-rail {
+      display: flex;
+      gap: 6px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .shortcut-rail::-webkit-scrollbar { display: none; }
+    .shortcut-rail .van-button { flex: none; height: 43px; padding: 0 11px; border-color: #a9a9a9; color: #222; font-size: 15px; }
+    .composer {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      min-height: 50px;
+      padding: 0 4px;
+      border: 1px solid #aaa;
+      border-radius: 100px;
+      background: #fff;
+    }
+    .composer input {
+      flex: 1;
+      min-width: 0;
+      color: #222;
+      font: inherit;
+      font-size: 15px;
+      border: 0;
+      border-left: 1px solid #ddd;
+      background: transparent;
+      padding: 5px 7px;
+    }
+    .composer input::placeholder { color: #595959; }
+    .bottom { grid-row: 4; display: grid; grid-template-columns: repeat(5,1fr); border-top: 1px solid #d1d1d1; background: #fff; }
+    .bottom span { display: grid; justify-items: center; gap: 4px; padding: 6px 0; font-size: 12px; color: #4b4b4b; }
+    .bottom .van-icon { font-size: 20px; }
+    .bottom [aria-current="page"] { color: #161616; font-weight: 700; }
+    .drawer { width: 79%; height: 100%; }
+    .phone > .van-overlay, .phone > .van-popup { position: absolute; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border-bottom: 1px solid #ddd; }
+    .panel-body { padding: 14px; }
+    .panel-body h2 { margin: 0 0 8px; font-size: 18px; }
+    .panel-body .history-heading { margin-top: 16px; }
+    .drawer .van-cell, .sheet .van-cell { min-height: 44px; font-size: 15px; }
+    .sheet { padding: 14px; }
+    .sheet h2 { margin: 0 0 10px; font-size: 19px; }
+    .scan-frame { height: 200px; margin-bottom: 12px; border: 1px dashed #686868; border-radius: 12px; background: #f5f5f5; }
+    .care-home { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #fff; border-bottom: 1px solid #ddd; }
+    .care-home h1 { margin: 0; font-size: 20px; }
+    .care-home .van-button { min-height: 44px; }
+    @media (min-width: 680px) {
+      .phone { margin: 16px auto; height: min(870px, calc(100dvh - 32px)); border: 1px solid #c5c5c5; border-radius: 22px; }
+    }
+    @media (max-width: 355px) {
+      .top { padding-inline: 7px; }
+      .top h1 { margin-inline: 3px; font-size: 17px; }
+      .dock { padding-inline: 10px; }
+    }
+  </style>
+</head>
+<body>
+<main id="app" class="phone" v-cloak>
+  <template v-if="inChat">
+    <header class="top">
+      <van-button class="icon-button" icon="arrow-left" aria-label="返回养护首页" @click="inChat = false"></van-button>
+      <van-button class="history-trigger" aria-label="历史对话" @click="history = true">
+        <span class="avatar-small"><van-icon name="manager-o"></van-icon></span><van-icon name="arrow-down"></van-icon>
+      </van-button>
+      <h1>AI健康管家</h1>
+      <div class="top-tools">
+        <van-button class="icon-button" :class="{muted: !sound}" icon="volume-o" :aria-label="sound ? '关闭声音' : '开启声音'" :aria-pressed="sound" @click="sound = !sound"></van-button>
+        <van-popover v-model:show="menu" placement="bottom-end" :actions="menuItems" @select="selectMenu">
+          <template #reference>
+            <van-button class="icon-button" icon="add-o" aria-label="打开加号菜单" :aria-expanded="menu"></van-button>
+          </template>
+        </van-popover>
+      </div>
+    </header>
+
+    <section ref="content" class="scroll" aria-label="养护对话">
+      <template v-if="!intro">
+        <article class="reminder">
+          <span class="reminder-icon" aria-hidden="true"><van-icon name="bell"></van-icon></span>
+          <div><time datetime="2026-12-01">12月1日　健康提醒</time><h2>今天的小提醒</h2><p>天气转凉，起身和外出时慢一点，日常记得少量多次喝温水。</p></div>
+          <van-icon name="arrow" aria-hidden="true"></van-icon>
+        </article>
+        <div class="identity">
+          <div class="portrait" aria-hidden="true"><van-icon name="manager-o"></van-icon></div>
+          <h2>AI健康管家</h2>
+          <p>随时陪你聊聊健康</p>
+        </div>
+        <p class="opening">李淑芬您好，我是您的健康管家。今天想先陪您看看最近的记录和安排，您想从哪件事聊起都可以。</p>
+        <div class="question-tools"><van-button class="quiet" icon="replay" @click="questionSet = 1 - questionSet">换一换</van-button></div>
+        <div class="questions" aria-label="引导问题">
+          <van-button v-for="question in questions[questionSet]" :key="question" plain @click="draft = question">{{question}}</van-button>
+        </div>
+      </template>
+      <article v-else class="reply" aria-label="养护产品介绍">
+        <strong>AI健康管家</strong>
+        <div class="reply-card">
+          <p>我把养护里能查看的内容放在下面了，您可以左右切换。</p>
+          <van-tabs v-model:active="activeIntro" class="intro-tabs" swipeable animated shrink :ellipsis="false">
+            <van-tab v-for="item in shortcuts" :key="item" :name="item" :title="item">
+              <section class="intro-panel">
+                <h2>{{introCards[item].title}}</h2>
+                <p>{{introCards[item].description}}</p>
+                <div class="intro-detail">
+                  <van-icon :name="introCards[item].icon" aria-hidden="true"></van-icon>
+                  <span>{{introCards[item].detail}}</span>
+                </div>
+                <van-button block round type="primary" @click="openShortcut(item)">
+                  {{item}} <van-icon name="arrow" aria-hidden="true"></van-icon>
+                </van-button>
+              </section>
+            </van-tab>
+          </van-tabs>
+          <div class="intro-count" aria-live="polite">{{introPage}} / {{shortcuts.length}}</div>
+        </div>
+      </article>
+    </section>
+
+    <div class="dock">
+      <div class="shortcut" aria-label="养护快捷操作">
+        <div ref="rail" class="shortcut-rail">
+          <van-button v-for="item in shortcuts" :key="item" plain round @click="openShortcut(item)">{{item}}</van-button>
+        </div>
+        <van-button class="icon-button" icon="arrow" aria-label="向右查看更多功能" @click="rail.scrollBy({ left: 208, behavior: 'smooth' })"></van-button>
+      </div>
+      <div class="composer" aria-label="消息输入">
+        <van-button class="icon-button" icon="audio" aria-label="语音输入"></van-button>
+        <input v-model="draft" placeholder="和我说说你的健康问题…" aria-label="消息内容">
+        <van-button class="icon-button" icon="photograph" aria-label="添加图片" @click="sheet = '添加资料'"></van-button>
+        <van-button class="icon-button" icon="add-o" aria-label="添加资料" @click="sheet = '添加资料'"></van-button>
+      </div>
+    </div>
+  </template>
+  <header v-else class="care-home">
+    <h1>养护</h1><van-button icon="chat-o" plain round @click="inChat = true">联系管家</van-button>
+  </header>
+
+  <div class="bottom" aria-label="底部导航">
+    <span v-for="item in tabs" :key="item.label" :aria-current="item.label === '养护' ? 'page' : undefined"><van-icon :name="item.icon"></van-icon>{{item.label}}</span>
+  </div>
+
+  <van-popup v-model:show="history" position="left" :teleport="null" class="drawer" aria-label="历史对话">
+    <div class="drawer-head"><strong>AI健康管家</strong><van-button class="icon-button" icon="cross" aria-label="关闭历史对话" @click="history = false"></van-button></div>
+    <div class="panel-body">
+      <van-button block round plain @click="history = false; intro = false; draft = ''">发起新对话</van-button>
+      <h2 class="history-heading">历史对话</h2>
+      <van-cell v-for="title in historyTitles" :key="title" :title="title" is-link @click="history = false; draft = title"></van-cell>
+    </div>
+  </van-popup>
+
+  <van-popup :show="Boolean(sheet)" position="bottom" round class="sheet" :closeable="true" @update:show="value => { if (!value) sheet = '' }">
+    <h2>{{sheet}}</h2>
+    <template v-if="sheet === '分享问康'">
+      <van-cell v-for="item in ['复制链接','保存图片','更多方式']" :key="item" :title="item" is-link></van-cell>
+    </template>
+    <template v-else-if="sheet === '扫一扫'">
+      <div class="scan-frame" aria-hidden="true"></div><van-cell title="相册" is-link></van-cell>
+    </template>
+    <template v-else-if="sheet === '添加资料'">
+      <van-cell v-for="item in ['拍照','相册','文件']" :key="item" :title="item" is-link></van-cell>
+    </template>
+  </van-popup>
+</main>
+<script src="../../vendor/vue.global.prod.mjs"></script>
+<script src="../../vendor/vant.min.mjs"></script>
+<script>
+  const { createApp, ref, computed } = window.Vue;
+
+  createApp({
+    setup() {
+      const view = new URLSearchParams(location.search).get('view');
+      const inChat = ref(true), history = ref(view === 'history'), menu = ref(view === 'menu');
+      const intro = ref(view === 'intro'), expanded = ref(false), sound = ref(false);
+      const activeIntro = ref('查看方案');
+      const questionSet = ref(0), draft = ref(''), sheet = ref(''), rail = ref(null), content = ref(null);
+      const menuItems = [
+        { text: '扫一扫', icon: 'scan' },
+        { text: '产品介绍', icon: 'info-o' },
+        { text: '立即分享', icon: 'share-o' }
+      ];
+      const shortcuts = computed(() => [
+        '查看方案', '查看报告', '健康病史', '生活', '运动', '用药',
+        ...(expanded.value ? ['心理', '教育', '调理', '收起'] : ['更多'])
+      ]);
+      const introPage = computed(() => shortcuts.value.indexOf(activeIntro.value) + 1);
+      const introCards = {
+        查看方案: {title: '我的个人方案', description: '查看本期的养护重点和执行安排。', detail: '11月1日 — 11月30日', icon: 'description-o'},
+        查看报告: {title: '我的健康报告', description: '查看最新健康评估和已有历史报告。', detail: '健康评估报告', icon: 'notes-o'},
+        健康病史: {title: '我的健康病史', description: '查看本人已有的健康病史记录。', detail: '健康病史', icon: 'records-o'},
+        生活: {title: '生活', description: '查看个人方案里的生活安排。', detail: '生活安排', icon: 'wap-home-o'},
+        运动: {title: '运动', description: '查看个人方案里的运动安排。', detail: '运动安排', icon: 'todo-list-o'},
+        用药: {title: '用药', description: '查看已有的用药记录和提醒。', detail: '用药提醒', icon: 'bell'},
+        更多: {title: '更多养护内容', description: '展开方案里的心理、教育和调理安排。', detail: '心理 · 教育 · 调理', icon: 'ellipsis'},
+        心理: {title: '心理', description: '查看个人方案中已有的心理支持安排。', detail: '心理支持', icon: 'smile-o'},
+        教育: {title: '教育', description: '查看个人方案中的健康教育安排。', detail: '健康教育', icon: 'description-o'},
+        调理: {title: '调理', description: '查看个人方案中已有的调理安排。', detail: '调理安排', icon: 'records-o'},
+        收起: {title: '收起更多内容', description: '回到默认的养护快捷入口。', detail: '默认养护入口', icon: 'arrow-up'}
+      };
+      const destinations = {
+        查看方案: 'plan/contents', 查看报告: 'assessment-reports', 健康病史: 'member/archive/history',
+        生活: 'plan/section/04', 运动: 'plan/section/05', 用药: 'plan/section/08',
+        心理: 'plan/section/06', 教育: 'plan/section/09', 调理: 'plan/section/07'
+      };
+      const openShortcut = item => {
+        if (item === '更多' || item === '收起') {
+          expanded.value = !expanded.value;
+          if (intro.value && !shortcuts.value.includes(activeIntro.value)) {
+            activeIntro.value = expanded.value ? '心理' : '更多';
+          }
+          return;
+        }
+        const route = destinations[item];
+        if (route) window.open('../../patient.html#' + route, '_blank', 'noopener');
+      };
+      const selectMenu = item => {
+        if (item.text === '产品介绍') {
+          intro.value = true;
+          content.value?.scrollTo(0, 0);
+          return;
+        }
+        sheet.value = item.text === '立即分享' ? '分享问康' : item.text;
+      };
+      const questions = [
+        ['看看今天还有哪些健康小事要做', '回顾一下最近的随访和评估', '聊聊饮食、活动和睡眠怎么记'],
+        ['我的方案有哪些安排？', '今天按方案要做什么？', '下次随访是什么时候？']
+      ];
+      const historyTitles = [questions[0][0], questions[0][1]];
+      const tabs = [
+        { label: '问康', icon: 'chat-o' }, { label: '养护', icon: 'like-o' },
+        { label: '打卡', icon: 'todo-list-o' }, { label: '商城', icon: 'shop-o' }, { label: '我的', icon: 'user-o' }
+      ];
+      return { inChat, history, menu, intro, sound, questionSet, draft, sheet, rail, content,
+        activeIntro, introPage, introCards, menuItems, shortcuts, selectMenu, openShortcut, questions, historyTitles, tabs };
+    }
+  }).use(window.vant).mount('#app');
+</script>
+</body>
+</html>

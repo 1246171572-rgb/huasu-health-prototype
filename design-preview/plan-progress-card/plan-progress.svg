@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="220" viewBox="0 0 390 220" role="img" aria-labelledby="title desc">
+  <title id="title">方案进展</title>
+  <desc id="desc">当前第12天，共30天，还剩18天。第1天78分，第7天82分，第12天86分。灰色线段表示未来阶段，不表示未来评分。</desc>
+  <rect x="1" y="1" width="388" height="218" rx="16" fill="white"/>
+  <g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#222">
+    <text x="20" y="30" font-size="20" font-weight="600">方案进展</text>
+    <text x="20" y="76" font-size="34" font-weight="600">86<tspan dx="5" font-size="18" font-weight="400">分</tspan></text>
+    <text x="99" y="73" font-size="16" fill="#666">状态良好</text>
+    <text x="210" y="58" font-size="18" font-weight="500">当前第12天</text>
+    <text x="210" y="81" font-size="16" fill="#666">共30天 · 还剩18天</text>
+    <!-- x = 24 + day / 30 * 342. Only the three confirmed assessments have scores. -->
+    <path d="M160.8 113H366" fill="none" stroke="#ccc" stroke-width="3" stroke-linecap="round"/>
+    <path d="M35.4 151C58 151 80 132 103.8 132S140 113 160.8 113" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+    <path d="M160.8 120V187" stroke="#ccc" stroke-dasharray="4 5"/>
+    <g fill="white" stroke="#333" stroke-width="2">
+      <circle cx="35.4" cy="151" r="5"/>
+      <circle cx="103.8" cy="132" r="5"/>
+      <circle cx="160.8" cy="113" r="6"/>
+    </g>
+    <g text-anchor="middle" font-size="16">
+      <text x="35.4" y="135">78分</text>
+      <text x="103.8" y="116">82分</text>
+      <text x="160.8" y="97" font-weight="600">86分</text>
+      <text x="35.4" y="175">第1天</text>
+      <text x="103.8" y="175">第7天</text>
+      <text x="160.8" y="175" font-weight="600">第12天</text>
+    </g>
+    <path d="M24 187H366" stroke="#ddd"/>
+    <path d="M24 187V192M366 187V192" stroke="#aaa"/>
+    <text x="24" y="209" font-size="16" fill="#666">0天</text>
+    <text x="366" y="209" text-anchor="end" font-size="16" fill="#666">30天</text>
+  </g>
+</svg>

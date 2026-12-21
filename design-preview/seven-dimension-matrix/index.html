@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>标准方案 · 干预与任务拆分</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f4f4; color: #202020; font: 14px/22px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif; }
+    main { max-width: 1536px; margin: 0 auto; padding: 28px 24px; }
+    h1 { margin: 0 0 10px; font-size: 22px; line-height: 32px; font-weight: 600; }
+    h2, h3 { margin: 0; font-size: 16px; font-weight: 600; }
+    p { margin: 0; }
+    .plan-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; }
+    .plan-picker select { max-width: 100%; min-height: 36px; padding: 5px 8px; border: 1px solid #bfbfbf; border-radius: 4px; color: inherit; background: #fff; font: inherit; }
+    .module-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .module-nav button { min-height: 36px; padding: 5px 11px; border: 1px solid #bfbfbf; border-radius: 4px; color: inherit; background: #fff; font: inherit; cursor: pointer; }
+    .module-nav button[aria-pressed=true] { color: white; background: #303030; border-color: #303030; }
+    .module-nav button:focus-visible { outline: 2px solid #202020; outline-offset: 2px; }
+    .plan-section { margin-top: 24px; }
+    .plan-section > h2 { margin-bottom: 10px; }
+    .intervention-content { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .content-card { border: 1px solid #cfcfcf; border-radius: 8px; background: #fff; padding: 14px 16px; }
+    .content-card h3 { padding-bottom: 10px; border-bottom: 1px solid #dedede; }
+    .content-card dl { margin: 0; }
+    .content-card dl > div { display: grid; grid-template-columns: max-content 1fr; gap: 12px; padding: 8px 0; }
+    .content-card dl > div + div { border-top: 1px solid #ededed; }
+    .content-card dt { font-weight: 600; }
+    .content-card dd { margin: 0; }
+    .source-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid #bfbfbf; border-radius: 3px; color: #444; background: #fff; font-size: 12px; line-height: 19px; font-weight: 500; vertical-align: 1px; }
+    .source-image { color: #fff; background: #303030; border-color: #303030; }
+    .source-pc { background: #efefef; }
+    .service-dimension, .column-source { display: block; color: #555; font-size: 12px; font-weight: 400; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; color: #4f4f4f; }
+    .legend strong { color: #202020; font-weight: 600; }
+    .matrix { overflow-x: auto; background: white; border: 1px solid #cfcfcf; border-radius: 8px; }
+    .matrix:focus-visible { outline: 2px solid #202020; outline-offset: 3px; }
+    table { width: 100%; min-width: 1150px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+    .assignment-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; margin: 20px 0 10px; }
+    .assignment-table { min-width: 1080px; }
+    .assignment-dimension { width: 90px; }
+    .assignment-client { width: 19%; }
+    .assignment-frequency { width: 13%; }
+    .role-work p + p { margin-top: 6px; }
+    .role-work strong { font-size: 12px; font-weight: 600; }
+    .task-note { margin-top: 4px; color: #555; font-size: 12px; }
+    .assignment-table input, .service-setting input { width: 100%; min-height: 36px; padding: 6px 8px; border: 1px solid #bfbfbf; border-radius: 4px; background: #fff; color: inherit; font: inherit; }
+    input::placeholder { color: #666; }
+    input:focus-visible { outline: 2px solid #202020; outline-offset: 1px; }
+    .content-card dl > .service-setting { grid-template-columns: minmax(70px, max-content) 1fr minmax(130px, 27%); align-items: center; }
+    .service-setting label { display: block; font-size: 12px; color: #464646; }
+    .indicator-name { width: 135px; }
+    .indicator-period { width: 140px; }
+    .family { width: 86px; }
+    .direction { width: 145px; }
+    .education { width: 146px; }
+    .monitoring { width: 156px; }
+    th, td { padding: 10px 12px; border-right: 1px solid #e4e4e4; border-bottom: 1px solid #e4e4e4; text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
+    tr > :last-child { border-right: 0; }
+    thead th { height: 44px; background: #efefef; font-weight: 600; }
+    thead .band { height: 34px; padding: 6px 12px; background: #303030; color: white; text-align: center; }
+    thead .new-band { background: #555; }
+    .added { background: #f7f7f7; }
+    tbody tr { height: 52px; }
+    tbody th[scope=rowgroup] { background: #efefef; font-weight: 600; }
+    tbody th[scope=row] { background: #fafafa; font-weight: 600; }
+    tbody + tbody tr:first-child > * { border-top: 1px solid #a8a8a8; }
+    tbody:last-child tr:last-child > *, tbody:last-child th[scope=rowgroup] { border-bottom: 0; }
+    .scheduled { display: block; }
+    .scheduled::before, .legend strong::before { content: '●'; margin-right: 5px; font-size: 9px; vertical-align: 1px; color: #333; }
+    .source { margin-top: 12px; color: #545454; font-size: 12px; }
+    @media (max-width: 720px) {
+      main { padding: 18px 16px; }
+      .intervention-content { grid-template-columns: 1fr; }
+      .content-card dl > .service-setting { grid-template-columns: max-content 1fr; }
+      .service-setting dd:last-child { grid-column: 2; }
+    }
+    @media print {
+      @page { size: A3 landscape; margin: 12mm; }
+      body { background: #fff; print-color-adjust: exact; }
+      main { max-width: none; padding: 0; }
+      .matrix { overflow: visible; }
+      table { min-width: 0; }
+      tbody { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>标准方案 · 干预与任务拆分</h1>
+  <div class="plan-picker"><label for="template-picker">标准方案</label><select id="template-picker"></select></div>
+  <nav class="module-nav" id="intervention-modules" aria-label="方案干预模块"></nav>
+  <section class="plan-section" id="module-content"></section>
+  <datalist id="frequencies"><option value="每周一次"><option value="每两周一次"><option value="每月一次"><option value="按节点触发"></datalist>
+
+  <section class="plan-section" aria-labelledby="matrix-title">
+  <header>
+    <h2 id="matrix-title">七维健康干预指标</h2>
+    <p class="legend"><span>NV1 五大族群 · 12 个管理方向</span><strong>对应 PC 方案已排期</strong><span>其余为建议记录项</span></p>
+  </header>
+  <div class="matrix" tabindex="0" role="region" aria-labelledby="matrix-title">
+    <table aria-labelledby="matrix-title">
+      <colgroup><col class="family"><col class="direction"></colgroup>
+      <colgroup span="5"></colgroup>
+      <colgroup><col class="education"><col class="monitoring"></colgroup>
+      <thead>
+        <tr>
+          <th rowspan="2" scope="col">族群</th><th rowspan="2" scope="col">管理方向</th>
+          <th colspan="5" scope="colgroup" class="band">原五维</th><th colspan="2" scope="colgroup" class="band new-band">新增两维</th>
+        </tr>
+        <tr>
+          <th scope="col">饮食管理</th><th scope="col">运动干预</th><th scope="col">睡眠管理</th><th scope="col">情绪状态</th><th scope="col">情感支持</th>
+          <th scope="col" class="added">健康教育</th><th scope="col" class="added">指标监测</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th rowspan="2" scope="rowgroup">心脑血管族</th><th scope="row">高血压</th>
+          <td><span class="scheduled">食盐摄入量</span></td><td><span class="scheduled">一般活动周总时长</span></td><td>就寝时间</td><td>紧张担忧自评</td><td>家属陪伴情况</td>
+          <td class="added">控盐知识掌握情况</td><td class="added"><span class="scheduled">收缩压</span><span class="scheduled">舒张压</span></td>
+        </tr>
+        <tr>
+          <th scope="row">高血脂／动脉硬化</th>
+          <td><span class="scheduled">油炸食品食用频次</span></td><td><span class="scheduled">一般活动周总时长</span></td><td>晚睡天数</td><td><span class="scheduled">本人心理感受</span></td><td>聚餐时获得的支持</td>
+          <td class="added">饮食记录方法掌握情况</td><td class="added"><span class="scheduled">甘油三酯</span><span class="scheduled">低密度脂蛋白胆固醇</span></td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th rowspan="4" scope="rowgroup">代谢内分泌族</th><th scope="row">高血糖／糖尿病</th>
+          <td><span class="scheduled">漏餐频次</span><span class="scheduled">含糖饮料饮用量</span></td><td><span class="scheduled">一般活动周总时长</span></td><td>夜间睡眠时长</td><td><span class="scheduled">本人心理感受</span></td><td>家人支持情况</td>
+          <td class="added">饮食与血糖记录掌握情况</td><td class="added"><span class="scheduled">空腹血糖</span><span class="scheduled">餐后血糖</span></td>
+        </tr>
+        <tr>
+          <th scope="row">高尿酸／痛风</th>
+          <td><span class="scheduled">饮水量</span></td><td><span class="scheduled">一般活动周总时长</span></td><td>关节不适影响睡眠的天数</td><td><span class="scheduled">本人心理感受</span></td><td>聚餐时的支持需求</td>
+          <td class="added">饮水记录方法掌握情况</td><td class="added"><span class="scheduled">血尿酸</span></td>
+        </tr>
+        <tr>
+          <th scope="row">肥胖／脂肪肝</th>
+          <td><span class="scheduled">含糖饮料饮用量</span></td><td><span class="scheduled">一般活动周总时长</span></td><td>作息规律</td><td><span class="scheduled">本人心理感受</span></td><td>家人鼓励情况</td>
+          <td class="added">餐食份量记录掌握情况</td><td class="added"><span class="scheduled">体重</span><span class="scheduled">腰围（阶段）</span></td>
+        </tr>
+        <tr>
+          <th scope="row">更年期综合征</th>
+          <td>日常饮食记录</td><td>户外活动时长</td><td>夜间醒来次数</td><td>烦躁感自评</td><td>家庭沟通支持</td>
+          <td class="added">睡眠环境知识掌握情况</td><td class="added">本人记录的潮热次数</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th rowspan="2" scope="rowgroup">神经睡眠族</th><th scope="row">失眠</th>
+          <td>晚间浓茶饮用频次</td><td><span class="scheduled">一般活动周总时长</span></td><td><span class="scheduled">夜间睡眠时长</span><span class="scheduled">入睡耗时</span></td><td>睡前焦虑自评</td><td>睡前陪伴需求</td>
+          <td class="added">睡前作息知识掌握情况</td><td class="added">复用睡眠管理记录</td>
+        </tr>
+        <tr>
+          <th scope="row">偏头痛／植物神经紊乱</th>
+          <td>本人留意的食物摄入记录</td><td>日常拉伸次数</td><td>睡眠环境记录</td><td>头痛时情绪自评</td><td>安静陪伴需求</td>
+          <td class="added">头痛日记记录方法掌握情况</td><td class="added">本人记录的头痛天数</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th rowspan="2" scope="rowgroup">骨骼疼痛族</th><th scope="row">肩颈腰腿痛</th>
+          <td>奶摄入量</td><td><span class="scheduled">一般活动周总时长</span></td><td>睡姿记录</td><td><span class="scheduled">情绪低落</span></td><td>倾听支持需求</td>
+          <td class="added">久坐间歇活动知识掌握情况</td><td class="added"><span class="scheduled">疼痛程度</span></td>
+        </tr>
+        <tr>
+          <th scope="row">骨质疏松</th>
+          <td>富钙食物摄入频次</td><td>既有平衡活动次数</td><td>夜间起身照明情况</td><td>跌倒担忧自评</td><td>居家协助需求</td>
+          <td class="added">居家防跌知识掌握情况</td><td class="added">本人记录的跌倒次数</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th rowspan="2" scope="rowgroup">消化免疫族</th><th scope="row">慢性胃肠病</th>
+          <td>三餐定时天数</td><td>日常轻活动时长</td><td>晚餐至入睡间隔</td><td>本人压力自评</td><td>倾诉支持需求</td>
+          <td class="added">饮食日记记录方法掌握情况</td><td class="added">本人记录的排便频次</td>
+        </tr>
+        <tr>
+          <th scope="row">过敏／免疫力低下</th>
+          <td>食用后不适的食物记录</td><td>日常活动时长</td><td>入睡时间</td><td>心情低落自评</td><td>换季生活协助需求</td>
+          <td class="added">居家清洁知识掌握情况</td><td class="added">本人记录的皮肤不适天数</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="source">依据《健康续航 NV1 系统字典及执行 SOP》与 PC 现行标准方案。健康教育统一记录知识或技能掌握情况。</p>
+  </section>
+</main>
+<script type="module" src="./intervention-plan.mjs?v=hypertension-sources"></script>
+</body>
+</html>

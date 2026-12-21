@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+ <title id="title">院方真人医生</title><desc id="desc">手机与医院连接的静态示意。医疗沟通在外部院方自己的系统进行。</desc>
+ <rect width="640" height="300" rx="26" fill="#eef3f8"/>
+ <circle cx="530" cy="190" r="135" fill="#dce8f0"/>
+ <text x="32" y="69" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="38" font-weight="600" fill="#233c35">院方真人医生</text>
+ <path d="M356 172q39-23 69 0" fill="none" stroke="#88a8b4" stroke-width="3" stroke-dasharray="7 9"/>
+ <circle cx="359" cy="171" r="7" fill="#7b9fab"/><circle cx="425" cy="172" r="7" fill="#7b9fab"/>
+ <rect x="226" y="91" width="129" height="193" rx="24" fill="#fff" stroke="#6f928b" stroke-width="4"/>
+ <rect x="239" y="105" width="103" height="152" rx="15" fill="#e6f0e9"/>
+ <path d="M267 104h46" stroke="#6f928b" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="291" cy="270" r="5" fill="#a5bbb0"/>
+ <circle cx="291" cy="156" r="27" fill="#f2d2b7"/>
+ <path d="M267 154q-4-30 25-29 27 0 23 29l-11-12-23 1z" fill="#405c52"/>
+ <path d="M255 233v-23q0-28 36-28t36 28v23" fill="#fff"/>
+ <path d="m277 186 14 22 14-22" fill="#c6dfd1"/>
+ <path d="M278 186v29q0 16 13 16t13-16v-29" fill="none" stroke="#6e9982" stroke-width="3"/>
+ <circle cx="291" cy="228" r="6" fill="#277862"/>
+ <path d="m286 167 9 1" stroke="#ad7d69" stroke-width="2.5" stroke-linecap="round"/>
+ <g>
+  <path d="M434 101h128v177H434z" fill="#fff" stroke="#a9c1ca" stroke-width="2"/>
+  <path d="M413 143h22v135h-22zM562 143h44v135h-44z" fill="#d2e2e7"/>
+  <rect x="482" y="121" width="32" height="32" rx="7" fill="#477e81"/>
+  <path d="M498 128v18m-9-9h18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#b8d1d9"><rect x="454" y="174" width="24" height="22" rx="3"/><rect x="516" y="174" width="24" height="22" rx="3"/><rect x="454" y="213" width="24" height="22" rx="3"/><rect x="516" y="213" width="24" height="22" rx="3"/></g>
+  <path d="M487 278v-38q11-11 22 0v38" fill="#6e9e9c"/>
+ </g>
+ <path d="M0 283h640v17H0z" fill="#d5e3e7"/>
+ <g fill="#88a8a0"><path d="M58 281v-58q25 11 10 31-4 5-10 6"/><path d="M58 257q-27 0-23-23 21 0 23 23"/><path d="M598 281v-45q-23 6-14 22 5 8 14 9"/></g>
+ <circle cx="121" cy="161" r="20" fill="#d3e5df"/><path d="m112 161 6 6 12-14" fill="none" stroke="#648e7b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

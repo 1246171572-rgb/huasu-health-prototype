@@ -1,0 +1,45 @@
+/* Schedule directories and expanded sections share the full-case styles. */
+.pps-schedules .fc-directory > .pps-unnumbered {
+  grid-template-columns: 20px minmax(0, 1fr) 16px;
+}
+
+.pps-schedules .fc-groups .van-cell__title,
+.pps-schedules .pps-topic-content,
+.pps-schedules .pps-public-record {
+  overflow-wrap: anywhere;
+}
+
+.pps-schedules .pps-topic-content,
+.pps-schedules .pps-public-record {
+  white-space: pre-line;
+}
+
+.fc-report .pps-schedules .pps-topic-content {
+  margin-bottom: 8px;
+}
+
+.fc-report .pps-schedules .pps-public-record {
+  font-size: var(--van-font-size-sm);
+  line-height: var(--van-line-height-sm);
+  margin-top: 4px;
+}
+
+.pps-schedules .pps-entry dd {
+  flex: 0 1 auto;
+  max-width: 46%;
+}
+
+.pps-schedules .pps-entry time {
+  font-variant-numeric: tabular-nums;
+}
+
+.pps-status.van-tag { white-space: nowrap; }
+.pps-status.is-done { color: #26715a; }
+.pps-status.is-overdue { color: #a35608; }
+.pps-status.is-future { color: #4b6682; }
+
+@media (max-width: 359px) {
+  .pps-schedules .fc-directory > .pps-unnumbered {
+    grid-template-columns: 18px minmax(0, 1fr) 14px;
+  }
+}

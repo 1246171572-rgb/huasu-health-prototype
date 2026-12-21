@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>随访建议</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f4f4; color: #202020; font: 15px/1.6 system-ui, sans-serif; }
+    main { width: min(850px, calc(100% - 32px)); margin: 40px auto; }
+    header, form { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    form[hidden] { display: none; }
+    header { justify-content: space-between; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 26px; }
+    a { color: inherit; }
+    form, section { padding: 20px; background: white; border: 1px solid #ccc; border-radius: 8px; }
+    label { display: grid; gap: 4px; }
+    select, input, button { height: 36px; padding: 0 12px; border: 1px solid #777; border-radius: 4px; font: inherit; background: white; }
+    button { align-self: end; background: #262626; color: white; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: default; }
+    section { margin-top: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body data-app="pc">
+  <main>
+    <header><h1>随访建议</h1><a id="back" href="/workbench.html#clients">返回工作台</a></header>
+    <form hidden id="summary-form">
+      <label>客户<select name="customer" required></select></label>
+      <label>摘要类型<select name="mode">
+        <option value="precall">拨号前摘要</option>
+        <option value="weekly">周总结</option>
+        <option value="monthly">月总结</option>
+      </select></label>
+      <label>统计日期<input name="asOf" type="date" required></label>
+      <button type="submit">生成</button>
+    </form>
+    <section id="result" aria-live="polite" hidden></section>
+  </main>
+  <script type="module" src="./index.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* Patient details share the approved palette. PC and professional H5 are outside this scope. */
+:root:has(body[data-app="patient"]){background:#eaf3fc;--van-primary-color:#0083e6;--van-success-color:#0083e6;--van-text-color:#20417d;--van-text-color-2:#657996;--van-text-color-3:#8da1bc;--van-border-color:#e0ebf8;--van-background:#f2f7fd;--van-background-2:#fff;--van-dialog-confirm-button-text-color:#0083e6;--van-popup-close-icon-color:#657996}
+body[data-app="patient"]{background:#eaf3fc}
+.patient-detail-theme{--van-button-primary-background:#0083e6;--van-button-primary-border-color:#0083e6;--van-button-default-color:#20417d;--van-cell-text-color:#20417d;--van-cell-value-color:#657996;--van-tag-primary-color:#0083e6;--van-tabs-bottom-bar-color:#0083e6;--van-tabbar-item-active-color:#0083e6;--van-progress-color:#0083e6;--cn-green:#0083e6;--cn-line:#e0ebf8;--cn-text:#20417d;--cn-muted:#657996;--cn-card:#fff;--ppp-green:#0083e6;--ppp-muted:#657996;--ppp-border:#e0ebf8;--approved-l1-tabbar-height:var(--patient-tabbar-height);--approved-l1-dock-height:61px;max-width:520px;color:#20417d;background:linear-gradient(145deg,#f2f7fd,#fff 43%,#f2f7fd)}
+.patient-detail-theme :is(button,a,input,textarea):focus-visible{outline:3px solid #87d5f6;outline-offset:3px}
+.patient-detail-theme .pp-header{height:54px;min-height:54px;padding:8px 14px;gap:9px;border:0;background:linear-gradient(110deg,#f2f7fd,#fff);z-index:22}
+.patient-detail-theme .pp-header>strong{min-width:0;font-size:20px;line-height:29px;font-weight:650;color:#20417d;overflow:hidden;text-overflow:ellipsis}
+.patient-detail-theme .pp-back{width:32px;height:44px;color:#0083e6;font-size:24px}
+.patient-detail-theme .pp-header .pp-contact{display:inline-flex;flex-shrink:0;width:auto!important;height:38px!important;min-height:38px!important;padding:0!important;font-size:15px!important;background:transparent!important;border:0!important;color:#20417d!important;white-space:nowrap}
+.patient-detail-theme .pp-header .pp-contact .van-button__text{display:flex;align-items:center;gap:5px}
+.patient-detail-theme .pp-header .pp-contact .van-icon{display:inline-block!important;font-size:20px}
+.patient-detail-theme.is-care-detail .pp-header>strong{text-align:left;font-size:20px}
+.patient-detail-theme .pp-main{padding:12px 14px calc(18px + var(--approved-l1-tabbar-height) + var(--approved-l1-dock-height) + env(safe-area-inset-bottom))!important;min-height:calc(100dvh - 54px)}
+.patient-detail-theme :is(.pp-card,.cn-card){border-color:#e0ebf8;border-radius:15px;background:#fff;box-shadow:0 3px 14px #20417d06;color:#20417d}
+.patient-detail-theme :is(h1,h2,h3){color:#20417d}
+.patient-detail-theme :is(.pp-muted,.pp-footnote,.cn-booking-note){color:#657996}
+.patient-detail-theme .van-button--primary{background:#0083e6;border-color:#0083e6;color:#fff}
+.patient-detail-theme .van-button--plain.van-button--primary{background:#fff;color:#0083e6;border-color:#bbddfa}
+.patient-detail-theme .van-button--disabled{opacity:.5}
+.patient-detail-theme .van-progress{background:#dceafa}
+.patient-detail-theme .van-progress__portion{background:#0083e6}
+.patient-detail-theme .van-tag--primary{color:#0083e6}
+.patient-detail-theme :is(.pp-logo,.pp-person,.pp-service-icon,.pp-care-icon,.pp-care-case-icon,.wk-symbol,.wk-menu-icon,.pp-task-icon-green){background:#eaf5ff;color:#0083e6}
+.patient-detail-theme .pp-hero{background:linear-gradient(120deg,#e5f2ff,#f2f7fd);border-color:#d7eaff}
+.patient-detail-theme .pp-hero h1{color:#20417d}
+.patient-detail-theme :is(.pp-hero p,.pp-three-steps span){color:#657996}
+.patient-detail-theme :is(.pp-badge,.wk-pill,.wk-next,.pp-game-feedback,.pp-execution-summary,.pp-care-task-tag.is-key,.ppp-overline span,.ppp-number,.ppp-arrangement){background:#eaf5ff;color:#0083e6}
+.patient-detail-theme :is(.pp-care-plan,.pp-plan-execution-score){background:linear-gradient(135deg,#eaf5ff,#fff 80%)}
+.patient-detail-theme .personal-plan-prototype{--ppp-green:#0083e6;--ppp-muted:#657996;--ppp-border:#e0ebf8;color:#20417d}
+.patient-detail-theme .pp-task-done{background:#f7fbff;border-color:#dceafa}
+.patient-detail-theme .pp-task-done .pp-task-icon{background:#eaf5ff;color:#0083e6}
+.patient-detail-theme :is(.pp-reading h2,.pp-care-task-state,.pp-service>.van-icon){color:#0083e6}
+.patient-detail-theme :is(.wk-form .van-field__body,.pp-care .van-field__body){background:#f7fbff;border-color:#e0ebf8}
+.patient-detail-theme :is(.pp-upload,.wk-file){background:#f7fbff;border-color:#bbddfa}
+.patient-detail-theme :is(.wk-document,.wk-constitutions>span,.pp-learning-share-preview){background:#f2f7fd}
+.patient-detail-theme .pp-document-art{background:repeating-linear-gradient(0deg,#f7fbff 0,#f7fbff 27px,#e0ebf8 28px)}
+.patient-detail-theme .pp-document-art>.van-icon{color:#0083e6}
+.patient-detail-theme .pp-care-report-copy>p{border-color:#d7eaff}
+.patient-detail-theme .pp-care-timeline>article:before{background:#dceafa}
+.patient-detail-theme .pp-learning-player{background:#eaf5ff}
+.patient-detail-theme .pp-learning-player-state{background:#20417d40}
+.patient-detail-theme .pp-activity-photo-shade{background:linear-gradient(180deg,transparent 20%,#20417d20 38%,#20417dd9 75%,#20417df2 100%)}
+.patient-detail-theme :is(.pp-learning-reward,.cn-grade.van-tag){color:#92622f!important;background:#fff1df}
+.patient-detail-theme :is(.cn-state.van-tag,.cn-package-days,.cn-usage-remaining){color:#0083e6!important;background:#eaf5ff}
+.patient-detail-theme .cn-state:after{border-color:#bbddfa}
+.patient-detail-theme :is(.cn-package-days strong,.cn-usage-remaining dt,.cn-usage-remaining dd,.cn-record-summary>div){color:#0083e6}
+.patient-detail-theme .cn-package{background:linear-gradient(120deg,#eaf5ff,#fff)!important;padding:16px!important}
+.patient-detail-theme .cn-package-top{gap:12px}
+.patient-detail-theme .cn-package h1{font-size:20px;line-height:30px;letter-spacing:0;white-space:normal}
+.patient-detail-theme .cn-package-top p{font-size:16px;line-height:25px;white-space:normal;color:#657996}
+.patient-detail-theme .cn-usage{padding:16px!important}
+.patient-detail-theme .cn-usage-item{border-color:#e0ebf8;box-shadow:none;padding:12px}
+.patient-detail-theme .cn-usage-top{flex-wrap:wrap}
+.patient-detail-theme .cn-usage-top h3{font-size:18px;white-space:normal}
+.patient-detail-theme .cn-usage-top>button{font-size:16px;min-height:44px;color:#0083e6}
+.patient-detail-theme .cn-usage-counts{margin-left:0}
+.patient-detail-theme .cn-usage-counts dt{font-size:16px;line-height:24px;color:#657996}
+.patient-detail-theme .cn-usage-counts dd{color:#20417d;line-height:30px}
+.patient-detail-theme .cn-booking.van-button{background:#0083e6;border-color:#0083e6;min-height:48px;height:auto;font-size:18px;margin-left:0;width:100%}
+.patient-detail-theme .review-care-icon{display:inline-grid;place-items:center;flex:none;line-height:1;color:#0083e6;vertical-align:middle;pointer-events:none}
+.patient-detail-theme .review-care-icon>.van-icon{font-size:inherit;line-height:1}
+.patient-detail-theme .cn-package-top>.review-care-icon{width:72px!important;height:72px!important;font-size:40px!important;background:#fff;border-radius:18px}
+.patient-detail-theme :is(.cn-sheet,.wk-popup,.pp-ai-popup){max-width:520px;background:#f2f7fd;color:#20417d}
+.patient-detail-theme .cn-sheet h2{color:#20417d}
+.patient-detail-theme .pp-chat-user{background:#eaf5ff}
+.patient-detail-theme .pp-ai-voice-orb{background:radial-gradient(circle at 30% 28%,#f7fbff,#87d5f6 36%,#0083e6 72%,#20417d);box-shadow:0 0 44px #87d5f64a,inset 0 0 28px #ffffff6b;animation:none}
+.patient-detail-theme .pp-ai-voice-orb span{background:#87d5f67a}
+.patient-detail-theme .pp-ai-voice-orb span:nth-child(2){background:#20417d5e}
+.patient-detail-theme .pp-ai-voice-orb span:nth-child(3){background:#fff1dfb8}
+
+/* Same keyboard, microphone, call button and navigation geometry at every depth. */
+.patient-detail-theme:has(.pp-ai-dock--quick){--approved-l1-dock-height:102px}
+.patient-detail-theme .pp-ai-dock{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(var(--approved-l1-tabbar-height) + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;display:grid!important;grid-template-columns:minmax(0,1fr) 74px;gap:6px;width:100%;max-width:520px;min-height:61px;height:auto!important;padding:8px 12px!important;border-top:1px solid #e2ecf8;background:#f5f9ff;box-shadow:none;z-index:21}
+.patient-detail-theme .pp-senior-quick-phrases{grid-column:1/-1;min-height:39px;gap:4px}
+.patient-detail-theme .pp-senior-quick-phrases button{font-size:14px;min-height:36px;color:#0083e6;padding:3px 0}
+.patient-detail-theme .review-input-pair{display:flex;align-items:center;min-width:0;height:40px;background:#fff;border:1px solid #d4e6fa;border-radius:22px;overflow:hidden}
+.patient-detail-theme .review-input-pair>.van-field{flex:1;min-width:0;width:auto!important;margin:0;padding:0 2px 0 9px!important;border:0!important;background:transparent!important;border-radius:0!important;min-height:35px}
+.patient-detail-theme .review-input-pair .van-field__control{min-height:32px;color:#20417d}
+.patient-detail-theme .review-input-pair .van-field__control::placeholder{color:#7d91ac}
+.patient-detail-theme .review-input-pair .van-field__left-icon{display:flex!important;align-items:center;margin-right:7px}
+.patient-detail-theme .review-input-pair .pp-ai-inline-wave{flex:1;min-width:0;min-height:35px;height:35px;padding:0 9px;border:0;border-radius:0;background:transparent;font-size:14px}
+.patient-detail-theme .review-keyboard{display:flex;align-items:center;flex:none}
+.patient-detail-theme .pp-ai-dock-icon{position:static!important;right:auto!important;bottom:auto!important;width:28px;height:36px;min-width:28px;padding:0;background:transparent!important;border:0;border-radius:0;color:#0083e6}
+.patient-detail-theme .review-call-button{display:flex;align-items:center;justify-content:center;gap:5px;width:74px;height:40px;border:1px solid #cde5fb!important;border-radius:22px!important;background:#fff!important;color:#0083e6!important;font-size:15px;font-weight:600;overflow:hidden}
+.patient-detail-theme .review-call-button>.van-icon{display:inline-block!important;flex:none}
+.patient-detail-theme .pp-tabbar{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:100%;max-width:520px;box-sizing:border-box;height:calc(var(--approved-l1-tabbar-height) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);box-shadow:none;border-top:1px solid #e2ecf8;background:#fff;z-index:22}
+.patient-detail-theme .van-tabbar-item__icon{height:28px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.patient-detail-theme .van-tabbar-item__text{font-size:16px;line-height:22px;color:#20417d}
+.patient-detail-theme .van-tabbar-item--active{color:#0083e6;background:#f3f9ff}
+.patient-detail-theme .van-tabbar-item--active .van-tabbar-item__text{color:#0083e6}
+.patient-detail-theme .van-tabbar-item--active:after{background:#0083e6}
+body[data-app="patient"] .van-dialog{color:#20417d}
+body[data-app="patient"] .van-dialog__confirm{color:#0083e6}
+@media(max-width:359px){.patient-detail-theme .pp-header>strong{font-size:18px}.patient-detail-theme .pp-header .pp-contact{font-size:14px!important}.patient-detail-theme .cn-package h1{font-size:18px}.patient-detail-theme .cn-package-top>.review-care-icon{width:52px!important;height:52px!important;font-size:32px!important}}

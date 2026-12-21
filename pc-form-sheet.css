@@ -1,0 +1,59 @@
+/* Shared PC form sheet. Reference: approved customer basic information layout, 2026-11-09. */
+body[data-app=pc] :is(#app,#modal-root) .pc-form-sheet{--form-label-width:112px;--form-line:var(--ui-line,#ebeef5);--form-label-bg:var(--ui-bg,#f5f7fa);width:100%;max-width:1120px;min-width:0;container:pc-form / inline-size;color:var(--ui-text,#303133);font-size:14px;line-height:22px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-section{padding:0;margin:0 0 16px;border:0}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-section:last-child{margin-bottom:0}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-section-heading{display:flex;align-items:center;min-height:36px;gap:8px;margin:0;padding:6px 12px;background:var(--form-label-bg);border:1px solid var(--form-line);border-bottom:0;border-radius:4px 4px 0 0}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-section-heading>span{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0;background:transparent;color:var(--ui-primary);font-size:12px;border-radius:4px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-section-heading>:is(h2,h3){font-size:14px;font-weight:600;line-height:22px;margin:0}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;align-items:stretch;border-top:1px solid var(--form-line,var(--ui-line));border-left:1px solid var(--form-line,var(--ui-line));min-width:0}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-field{display:grid;grid-template-columns:var(--form-label-width,112px) minmax(0,1fr);gap:0;min-width:0;margin:0;border-right:1px solid var(--form-line,var(--ui-line));border-bottom:1px solid var(--form-line,var(--ui-line));font-size:14px;line-height:22px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-wide{grid-column:1/-1}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-label{display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:2px 6px;min-width:0;min-height:36px;margin:0;padding:6px 10px;background:var(--form-label-bg,var(--ui-bg));border-right:1px solid var(--form-line,var(--ui-line));text-align:left;color:var(--ui-secondary);font-size:14px;line-height:22px;font-weight:400;overflow-wrap:anywhere}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-label :is(.pca-field-label,.rs-field-label){margin:0;font-size:14px;line-height:22px;font-weight:400;color:var(--ui-secondary)}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content{min-width:0;align-content:center;padding:6px 10px;background:#fff;overflow-wrap:anywhere}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content :is(.pca-value,.rs-read-value){min-height:22px;margin:0;padding:0;background:transparent;border:0;border-radius:0;line-height:22px;white-space:pre-wrap;overflow-wrap:anywhere}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .pca-role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 16px;min-width:0}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .pca-role-entry{gap:6px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content :is(.pca-supplements,.rs-supplements){display:grid;grid-template-columns:minmax(0,1fr);padding:0;gap:8px 12px;background:transparent;border:0;border-radius:0;min-width:0}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-supplements:has(.rs-supplement:not([hidden])){margin-top:8px;padding-top:8px;border-top:1px solid var(--form-line)}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content :is(.pca-supplement,.rs-supplement){display:grid;grid-template-columns:var(--form-label-width,112px) minmax(0,1fr);gap:8px 12px;align-items:center;align-content:start;margin:0;min-width:0;line-height:22px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content :is(.pca-supplement>span,.rs-supplement>.rs-field-label){color:var(--ui-secondary);font-size:14px;font-weight:400;line-height:22px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-wide .pca-role-entry:has(>.pca-supplements){grid-template-columns:minmax(0,1fr);align-items:start}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-wide .pca-role-label{grid-column:1/-1}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select){max-width:100%;min-width:0;min-height:36px;height:36px;font:inherit;border-radius:4px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content textarea{max-width:100%;width:100%;min-height:70px;font:inherit;line-height:22px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-options{gap:6px 10px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-option{padding:4px 8px;min-height:30px;font-size:14px;line-height:22px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-options-many{display:flex;flex-wrap:wrap}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-preview-options>.rs-option{min-height:22px;padding:0;border:0;background:transparent;cursor:default}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-preview-blank{min-height:22px;border:0;border-radius:0;align-items:baseline;overflow:visible}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-preview-blank>.rs-read-value{padding:0;min-height:22px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-preview-blank>.rs-unit{padding:0;border:0;background:transparent;font-size:12px;line-height:22px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-value-slots{gap:8px 16px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-occurrences{gap:8px;margin-top:8px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-content .rs-occurrence{padding:8px;border-radius:4px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-sheet .rs-sheet-body{padding:0 16px 16px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-sheet.rs-embedded{border:0;border-radius:0}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-sheet.rs-embedded .rs-sheet-body{padding:0}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-grid>.arc-full-meta-count{grid-column:1/-1;padding:8px 10px;border-right:1px solid var(--ui-line);border-bottom:1px solid var(--ui-line)}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-standalone{max-width:1120px;margin-bottom:12px;border:1px solid var(--ui-line);border-radius:4px}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-detail{font-size:14px;line-height:22px;border:1px solid var(--ui-line);border-collapse:collapse}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-detail :is(th,td){padding:6px 10px;border:1px solid var(--ui-line);font-size:14px;line-height:22px;white-space:normal;overflow-wrap:anywhere}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-detail th{background:var(--ui-bg);color:var(--ui-secondary);font-weight:400}
+body[data-app=pc] :is(#app,#modal-root) .pc-form-detail:not(:has(thead)) th{width:112px}
+body[data-app=pc] :is(#app,#modal-root) .arc-plan-preview .pc-form-sheet{border:0;box-shadow:none}
+@container pc-form (min-width:900px){
+ body[data-app=pc] :is(#app,#modal-root) .pc-form-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container pc-form (min-width:621px){
+ body[data-app=pc] :is(#app,#modal-root) .pc-form-grid:has(>.pc-form-field[data-field-type=number] :is(.pca-supplement,.rs-supplement):only-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-app=pc] :is(#app,#modal-root) .pc-form-field[data-field-type=number]:has(.pca-supplement:only-child):not(:has(.pca-role-grid>.pca-role-entry:nth-child(2))){grid-column:auto}
+ body[data-app=pc] :is(#app,#modal-root) .pc-form-field[data-field-type=number]:has(.pca-supplement:only-child) .pca-supplements{grid-template-columns:minmax(0,1fr)}
+ body[data-app=pc] :is(#app,#modal-root) .pc-form-field[data-field-type=number]:has(.rs-supplement:only-child):not(:has(.rs-value-slots>div:nth-child(2),.rs-occurrences)){grid-column:auto}
+ body[data-app=pc] :is(#app,#modal-root) .pc-form-field[data-field-type=number]:has(.rs-supplement:only-child) .rs-supplements{grid-template-columns:minmax(0,1fr)}
+}
+@container pc-form (max-width:620px){
+ body[data-app=pc] :is(#app,#modal-root) .pc-form-grid{grid-template-columns:minmax(0,1fr)}
+ body[data-app=pc] :is(#app,#modal-root) .pc-form-wide .pca-role-entry:has(>.pca-supplements),body[data-app=pc] :is(#app,#modal-root) .pc-form-wide :is(.pca-supplements,.rs-supplements){grid-template-columns:minmax(0,1fr)}
+}
+@media print{body[data-app=pc] :is(#app,#modal-root) .pc-form-field{break-inside:avoid}body[data-app=pc] :is(#app,#modal-root) .pc-form-sheet{container:none;width:100%;max-width:none}}

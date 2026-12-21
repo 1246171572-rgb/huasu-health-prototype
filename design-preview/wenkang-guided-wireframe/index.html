@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>问康 · AI健康管家</title><link rel="stylesheet" href="../../vendor/vant.css"><link rel="stylesheet" href="styles.css?v=7.2"></head>
+<body><div id="app" v-cloak></div>
+<script type="text/x-template" id="template">
+ <div class="phone">
+  <header class="topbar">
+   <button class="avatar-button" aria-label="打开健康管家菜单" @click="drawer=true"><span class="avatar"><img :src="portrait" alt="AI健康管家"></span><van-icon name="arrow-down"/></button>
+   <h1>问康</h1><div class="top-tools"><van-button :icon="sound?'volume-o':'volume'" :aria-label="sound?'关闭声音':'开启声音'" @click="sound=!sound"/>
+    <van-popover v-model:show="more" placement="bottom-end"><div class="plus-menu"><button @click="openScan"><van-icon name="scan"/>扫一扫</button><button @click="introduce"><van-icon name="info-o"/>产品介绍</button><button @click="more=false;sharing=true"><van-icon name="share-o"/>立即分享</button></div><template #reference><van-button icon="add-o" aria-label="打开加号菜单"/></template></van-popover>
+   </div>
+  </header>
+  <button v-if="!messages.length" class="outreach-card" aria-label="查看今日健康提醒" @click="openOutreach"><span class="outreach-icon"><van-icon name="bulb-o"/></span><span class="outreach-copy"><span class="outreach-meta"><time :datetime="daily.iso">{{daily.date}}</time><span>健康提醒</span></span><strong>{{daily.title}}</strong><small>{{daily.summary}}</small></span><span class="outreach-arrow"><van-icon name="arrow"/></span></button>
+  <main class="conversation" :class="{empty:!messages.length}" ref="scroll" aria-label="问康对话">
+   <section v-if="!messages.length" class="welcome"><img :src="portrait" alt="AI健康管家"><h2>AI健康管家</h2><p>随时陪你聊聊健康</p></section>
+   <section class="opening-block" aria-label="管家开场白"><p>{{opening}}</p></section>
+   <guided-questions v-if="messages.length" :questions="questions" @refresh="nextGroup" @choose="chooseQuestion"/>
+   <article v-for="message in messages" :key="message.id" class="message" :class="message.role">
+    <div v-if="message.role==='assistant'" class="assistant-name"><span class="avatar"><img :src="portrait" alt=""></span><span>AI健康管家</span></div>
+    <div class="bubble"><p>{{message.text}}</p>
+     <section v-if="message.entry" class="entry-card"><div class="entry-heading"><span><van-icon :name="message.entry.icon"/></span><h2>{{message.entry.label}}</h2></div><p>{{entrySummary(message.entry)}}</p><van-button block round type="primary" @click="openEntry(message.entry)">{{entryAction(message.entry)}}<van-icon name="arrow"/></van-button></section>
+     <section v-if="message.intro" class="intro-card"><van-tabs v-model:active="introTab" :ellipsis="false"><van-tab v-for="item in introEntries" :name="item.route" :title="item.label"><div class="intro-symbol"><van-icon :name="item.icon"/></div><h2>{{item.label}}</h2><p>{{entrySummary(item)}}</p><van-button block round type="primary" @click="openEntry(item)">{{entryAction(item)}}<van-icon name="arrow"/></van-button></van-tab></van-tabs></section>
+    </div>
+   </article>
+  </main>
+  <footer class="input-dock">
+   <guided-questions v-if="!messages.length" :questions="questions" @refresh="nextGroup" @choose="chooseQuestion"/>
+   <nav class="shortcut-bar" aria-label="健康功能快捷入口">
+    <div id="wenkang-shortcuts" ref="shortcutRail" class="shortcut-rail" @scroll.passive="updateShortcutOverflow">
+     <van-button v-for="item in shortcuts" :key="item.route" round plain @click="openEntry(item)">{{item.label}}</van-button>
+    </div>
+    <van-button class="shortcut-next" icon="arrow" round plain aria-label="向右查看更多功能" aria-controls="wenkang-shortcuts" :disabled="!hasMoreShortcuts" @click="nextShortcuts"/>
+   </nav>
+   <form class="composer" @submit.prevent="send(draft)"><van-button :icon="voice?'edit':'volume-o'" :aria-label="voice?'切换文字输入':'切换语音输入'" @click="voice=!voice"/>
+    <button v-if="voice" type="button" class="voice-button" @pointerdown="holding=true" @pointerup="holding=false" @pointercancel="holding=false">{{holding?'松开结束':'按住说话'}}</button>
+    <van-field v-else v-model="draft" placeholder="和我说说你的健康问题……" aria-label="消息内容"/>
+    <van-button v-if="draft.trim()" icon="arrow-up" native-type="submit" class="send-button" aria-label="发送消息"/>
+    <template v-else><van-button icon="photograph" aria-label="添加图片" @click="imageInput.click()"/><van-button icon="add-o" aria-label="添加资料与功能" @click="catalog=true"/></template>
+   </form><input ref="imageInput" type="file" accept="image/*" hidden @change="imageChosen">
+  </footer>
+  <nav class="bottom-nav" aria-label="主导航"><a v-for="item in nav" :class="{active:item.route==='home'}" :href="'../../patient.html#'+item.route" :target="item.route==='home'?null:'_blank'" rel="noopener" @click="item.route==='home'&&$event.preventDefault()"><van-icon :name="item.icon"/><span>{{item.label}}</span></a></nav>
+  <van-popup v-model:show="drawer" position="left" closeable class="drawer" aria-label="健康管家对话菜单"><div class="drawer-identity"><img :src="portrait" alt="AI健康管家"><h2>AI健康管家</h2><p>随时陪你聊聊健康</p></div><van-button block round type="primary" icon="chat-o" @click="newChat">发起新对话</van-button><h3>历史对话</h3><button v-if="messages.length" class="thread" @click="drawer=false">{{conversationTitle}}<small>当前对话</small></button><button v-for="(item,index) in history" class="thread" @click="resume(index)">{{item.title}}<small>历史对话</small></button><van-empty v-if="!messages.length&&!history.length" description="暂无历史对话"/></van-popup>
+  <van-popup v-model:show="catalog" position="bottom" round closeable class="sheet" aria-label="全部功能"><h2>全部功能</h2><van-cell v-for="entry in entries" :title="entry.label" :icon="entry.icon" is-link @click="requestEntry(entry)"/><van-cell title="联系健康管家" icon="service-o" is-link @click="openUtility('help','联系健康管家')"/><van-cell title="联系医生" icon="user-o" is-link @click="contactDoctor"/></van-popup>
+  <van-popup v-model:show="sharing" position="bottom" round closeable class="sheet" aria-label="分享问康"><h2>分享问康</h2><div class="share-actions"><button @click="copyLink"><van-icon name="link-o"/>复制链接</button><button @click="saveImage"><van-icon name="photo-o"/>保存图片</button><button @click="share"><van-icon name="share-o"/>更多方式</button></div></van-popup>
+  <van-popup v-model:show="scanning" position="right" class="detail-page" aria-label="扫一扫"><van-nav-bar title="扫一扫" left-text="返回" left-arrow @click-left="closeScan"/><section class="scan-content"><video v-if="cameraReady" ref="video" autoplay playsinline muted></video><div v-else class="scan-placeholder"><van-icon name="scan"/></div><p>{{scanText}}</p><van-button plain round @click="startCamera">打开摄像头</van-button></section></van-popup>
+  <van-popup v-model:show="detail" position="right" class="detail-page" aria-label="功能页面"><van-nav-bar :title="activeEntry?.label" left-text="返回对话" left-arrow @click-left="closeDetail"/><iframe v-if="detail&&activeEntry" :src="entrySource" :title="activeEntry.label" class="existing-page" @load="entryLoaded"></iframe></van-popup>
+ </div>
+</script>
+<script src="../../vendor/vue.global.prod.mjs"></script><script src="../../vendor/vant.min.mjs"></script><script type="module" src="app.mjs?v=7.2"></script></body></html>

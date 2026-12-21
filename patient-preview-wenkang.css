@@ -1,0 +1,71 @@
+/* WenKang second/third-level pages only; shared Vant tokens remain unchanged. */
+.pp-wenkang{font-size:18px;color:var(--van-text-color)}
+.pp-wenkang .pp-card{padding:16px;border-radius:16px;margin-bottom:16px}
+.pp-wenkang .wk-intro{text-align:center;padding:4px 8px 20px}
+.pp-wenkang .wk-intro h1{font-size:24px;line-height:34px;margin:12px 0 8px}
+.pp-wenkang .wk-intro p{font-size:16px;line-height:26px;color:var(--van-text-color-2)}
+.pp-wenkang .wk-symbol{display:inline-grid;place-items:center;width:64px;height:64px;background:#e8f2ec;color:var(--van-primary-color);border-radius:20px;font-size:36px}
+.pp-wenkang .wk-eyebrow{display:block;font-size:16px;line-height:26px;color:var(--van-primary-color);margin-bottom:10px}
+.pp-wenkang .wk-person{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:16px;line-height:26px}
+.pp-wenkang .wk-person>span:first-child{font-size:20px;font-weight:600}
+.pp-wenkang .wk-person>.van-button{margin:0 0 0 auto}
+.pp-wenkang .wk-menu{padding:0 16px;overflow:hidden}
+.pp-wenkang .wk-menu>button{display:flex;align-items:center;gap:12px;width:100%;padding:16px 0;min-height:84px;border:0;background:none;color:var(--van-text-color);text-align:left;font:inherit;border-bottom:1px solid var(--van-border-color)}
+.pp-wenkang .wk-menu>button:last-child{border:0}
+.pp-wenkang .wk-menu>button>span:nth-child(2){display:grid;gap:4px;flex:1;min-width:0}
+.pp-wenkang .wk-menu strong{font-size:18px;line-height:28px}
+.pp-wenkang .wk-menu small{font-size:16px;line-height:26px;color:var(--van-text-color-2)}
+.pp-wenkang .wk-menu-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#edf5f0;color:var(--van-primary-color);font-size:27px;flex-shrink:0}
+.pp-wenkang .wk-menu>button>.van-icon{color:var(--van-text-color-2)}
+.pp-wenkang .wk-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pp-wenkang .wk-pill{font-size:16px;line-height:26px;color:var(--van-primary-color);padding:2px 10px;border-radius:8px;background:#e9f3ed;white-space:nowrap}
+.pp-wenkang .wk-caption{margin:8px 0 16px}
+.pp-wenkang .wk-record{padding:14px 0;border-top:1px solid var(--van-border-color)}
+.pp-wenkang .wk-record:first-child{padding-top:0;border-top:0}
+.pp-wenkang .wk-record:last-child{padding-bottom:0}
+.pp-wenkang .wk-record h2{font-size:18px;line-height:28px;margin:0 0 12px}
+.pp-wenkang .wk-record h2 small{font-size:16px;color:var(--van-text-color-2);font-weight:400}
+.pp-wenkang .wk-record>strong{font-size:18px;line-height:28px}
+.pp-wenkang .wk-record>p{margin:8px 0 0;font-size:18px;line-height:28px}
+.pp-wenkang .wk-record>p>span{font-size:16px;color:var(--van-text-color-2)}
+.pp-wenkang .wk-form .van-field{padding:12px 0;flex-direction:column;align-items:stretch}
+.pp-wenkang .wk-form .van-field__label{width:auto;font-size:18px;line-height:28px;margin-bottom:10px}
+.pp-wenkang .wk-form .van-field__value{width:100%;min-width:0}
+.pp-wenkang .wk-form .van-field__body{padding:10px 12px;border:1px solid var(--van-border-color);border-radius:10px;min-height:52px;background:#f7faf8}
+.pp-wenkang .wk-form .van-field__control{font-size:18px;line-height:28px}
+.pp-wenkang .wk-unit{font-size:16px;white-space:nowrap;color:var(--van-text-color-2)}
+.pp-wenkang .van-radio{min-height:48px;margin:8px 0}
+.pp-wenkang .van-radio__label{font-size:18px;line-height:28px;overflow-wrap:anywhere}
+.pp-wenkang .wk-actions{display:grid;gap:12px;margin:20px 0}
+.pp-wenkang .wk-actions>.van-button{margin:0;min-height:52px;height:auto;padding:12px}
+.pp-wenkang .wk-next{display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:14px;background:#eaf4ed;color:var(--van-primary-color);margin:16px 0}
+.pp-wenkang .wk-next>.van-icon{font-size:28px;line-height:30px;flex-shrink:0}
+.pp-wenkang .wk-next strong{font-size:18px;line-height:28px}
+.pp-wenkang .wk-next p{font-size:16px;line-height:26px;margin-top:4px}
+.pp-wenkang .wk-file{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:180px;text-align:center;border:1px dashed #93baa6;background:#f5faf7;cursor:pointer;overflow-wrap:anywhere}
+.pp-wenkang .wk-file>.van-icon{font-size:42px;color:var(--van-primary-color)}
+.pp-wenkang .wk-file>span{font-size:16px;line-height:26px;color:var(--van-text-color-2)}
+.pp-wenkang .wk-file input{max-width:100%;font-size:16px}
+.pp-wenkang .wk-document{display:grid;justify-items:center;gap:12px;padding:28px 16px;background:#f4f8f5;border-radius:12px;text-align:center;margin-bottom:12px;overflow-wrap:anywhere}
+.pp-wenkang .wk-document>.van-icon{font-size:54px;color:var(--van-primary-color)}
+.pp-wenkang .wk-preview .van-cell{padding-left:0;padding-right:0}
+.pp-wenkang .wk-constitutions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:18px 0}
+.pp-wenkang .wk-constitutions>span{display:flex;align-items:center;flex-direction:column;gap:8px;padding:10px 0;font-size:18px;line-height:28px;border-radius:12px;background:#f5f8f5}
+.pp-wenkang .wk-constitutions .van-icon{font-size:27px;color:var(--van-primary-color)}
+.pp-wenkang .wk-photo>img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;border-radius:12px}
+.pp-wenkang .wk-text-button{display:block;min-height:44px;margin:10px auto;padding:8px 12px;background:none;border:0;color:var(--van-primary-color);font:inherit;font-size:16px}
+.pp-wenkang .wk-tabs{margin:0 0 16px;border-radius:14px;overflow:hidden}
+.pp-wenkang .wk-device-head{text-align:center}
+.pp-wenkang .wk-device-head h1{margin:12px 0}
+.pp-wenkang .wk-device-head p{margin-top:8px}
+.pp-wenkang .wk-device-records>button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 0;background:none;border:0;border-top:1px solid var(--van-border-color);text-align:left;color:var(--van-text-color);font:inherit}
+.pp-wenkang .wk-device-records>button>span{display:grid;gap:4px;min-width:0}
+.pp-wenkang .wk-device-records strong{font-size:18px;line-height:28px}
+.pp-wenkang .wk-device-records b{font-size:24px;line-height:32px;color:var(--van-primary-color);white-space:nowrap}
+.pp-wenkang .wk-device-records small{font-size:16px;line-height:26px;font-weight:400;color:var(--van-text-color-2)}
+.pp-wenkang .wk-binding-steps{display:grid;gap:14px;font-size:18px;line-height:28px}
+.pp-wenkang .wk-binding-steps h2{margin:0}
+.pp-wenkang .wk-popup{left:50%;transform:translateX(-50%);width:100%;max-width:480px;padding:24px 16px;max-height:80dvh;overflow:auto}
+.pp-wenkang .wk-popup h2{padding-right:30px;font-size:20px;margin-bottom:12px}
+.pp-wenkang .wk-popup .wk-binding-steps{margin:16px 0}
+.pp-wenkang .wk-popup>.van-button{margin-top:12px;min-height:52px}

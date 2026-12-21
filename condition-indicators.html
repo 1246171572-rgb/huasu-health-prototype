@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六病种 · 我的指标</title><meta name="description" content="六病种指标记录与变化的本地产品示例"><style>
+    #health-indicator-example { padding: 20px 12px; }
+    #health-indicator-example .hm-phone { --hm-bg: light-dark(#f3f7f5,#12211c); --hm-panel: light-dark(#ffffff,#1e3029); --hm-ink: light-dark(#152e25,#ecf4ef); --hm-sub: light-dark(#53685f,#b2c5b9); --hm-line: light-dark(#dce7df,#3d5146); --hm-accent: light-dark(#176848,#8ed2b0); --hm-on-accent: light-dark(#ffffff,#0c291a); --hm-soft: light-dark(#e4f1e9,#294c3b); --hm-font: 18px; width: 100%; max-width: 420px; margin: auto; border: 1px solid var(--hm-line); border-radius: 26px; overflow: hidden; background: var(--hm-bg); color: var(--hm-ink); font: var(--hm-font)/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+    #health-indicator-example .hm-phone * { box-sizing: border-box; }
+    #health-indicator-example .hm-top { background: var(--hm-panel); padding: 22px 20px 18px; border-bottom: 1px solid var(--hm-line); }
+    #health-indicator-example .hm-brand { font-size: 15px; color: var(--hm-sub); margin-bottom: 6px; }
+    #health-indicator-example .hm-title { font-size: 24px; font-weight: 600; margin: 0; }
+    #health-indicator-example .hm-demo { display: inline-block; background: var(--hm-soft); color: var(--hm-ink); font-size: 13px; padding: 3px 8px; border-radius: 6px; margin-top: 8px; }
+    #health-indicator-example .hm-main { padding: 20px; }
+    #health-indicator-example .hm-label { display: block; font-size: 16px; color: var(--hm-sub); margin: 0 0 7px; }
+    #health-indicator-example .hm-select, #health-indicator-example .hm-input { width: 100%; min-width: 0; min-height: 48px; background: var(--hm-panel); border: 1px solid var(--hm-line); color: var(--hm-ink); border-radius: 12px; padding: 10px 12px; font: inherit; }
+    #health-indicator-example textarea.hm-input { resize: vertical; min-height: 90px; }
+    #health-indicator-example .hm-block { margin-top: 18px; }
+    #health-indicator-example .hm-card { background: var(--hm-panel); border: 1px solid var(--hm-line); border-radius: 18px; padding: 18px; margin-top: 18px; }
+    #health-indicator-example .hm-card-title { margin: 0 0 12px; font-size: 19px; font-weight: 600; }
+    #health-indicator-example .hm-small { font-size: 14px; color: var(--hm-sub); }
+    #health-indicator-example .hm-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #health-indicator-example .hm-number { display: block; font-size: 29px; line-height: 1.25; font-weight: 600; font-variant-numeric: tabular-nums; margin: 6px 0; overflow-wrap: anywhere; }
+    #health-indicator-example .hm-delta { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--hm-line); font-size: 16px; }
+    #health-indicator-example .hm-hint { font-size: 14px; color: var(--hm-sub); margin: 10px 0 0; }
+    #health-indicator-example .hm-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    #health-indicator-example .hm-button { min-height: 48px; border: 1px solid var(--hm-line); border-radius: 12px; background: var(--hm-panel); color: var(--hm-ink); padding: 10px 12px; font: inherit; }
+    #health-indicator-example .hm-primary { background: var(--hm-accent); border-color: var(--hm-accent); color: var(--hm-on-accent); }
+    #health-indicator-example .hm-wide { grid-column: 1/-1; }
+    #health-indicator-example .hm-link { background: transparent; border: 0; color: var(--hm-accent); min-height: 44px; padding: 6px 0; font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+    #health-indicator-example .hm-row { padding: 12px 0; border-top: 1px solid var(--hm-line); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px; align-items: start; }
+    #health-indicator-example .hm-row:first-child { border-top: 0; }
+    #health-indicator-example .hm-row strong { font-weight: 600; }
+    #health-indicator-example .hm-form-item { margin-bottom: 15px; }
+    #health-indicator-example .hm-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    #health-indicator-example .hm-form-grid .hm-label { color: var(--hm-ink); }
+    #health-indicator-example .hm-empty { border-top: 1px solid var(--hm-line); padding-top: 12px; margin-top: 14px; }
+    #health-indicator-example .hm-report-line { margin: 8px 0; overflow-wrap: anywhere; }
+    #health-indicator-example .hm-status { min-height: 24px; margin-top: 12px; color: var(--hm-accent); font-size: 15px; }
+    #health-indicator-example .hm-error { color: light-dark(#a02c27,#ffb6b2); }
+    #health-indicator-example .hm-meta { margin-top: 16px; font-size: 13px; color: var(--hm-sub); }
+    #health-indicator-example .hm-file { font-size: 14px; }
+    #health-indicator-example [hidden] { display: none !important; }
+    @media (max-width: 370px) { #health-indicator-example { padding: 12px 0; } #health-indicator-example .hm-main, #health-indicator-example .hm-top { padding: 17px 14px; } #health-indicator-example .hm-card { padding: 14px; } #health-indicator-example .hm-number { font-size: 25px; } #health-indicator-example .hm-form-grid { grid-template-columns: 1fr; gap: 0; } }
+  
+:root{color-scheme:light}body{margin:0;background:#edf3ef}button,summary,select{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #81b89f;outline-offset:3px}.hm-phone{box-shadow:0 12px 40px #234e3110}.hm-meta a{color:#176848}#health-indicator-example .hm-number{font-size:26px}.trend{width:100%;height:auto;margin-top:18px}.trend text{fill:#53685f;font-size:12px}.legend{display:flex;gap:16px;font-size:13px;margin-top:6px}.hm-form-item:has([required])>.hm-label:after{content:" *";color:#a02c27}#health-indicator-example .hm-label{color:#304b3d}#health-indicator-example .hm-row{grid-template-columns:1fr}.report{border-top:1px solid #dce7df;padding-top:14px;margin-top:14px}.hm-meta{line-height:1.7}
+#health-indicator-example .hm-phone{box-sizing:border-box}
+
+.embedded{background:transparent}.embedded #health-indicator-example{padding:0}.embedded #health-indicator-example .hm-phone{max-width:none;border:0;border-radius:0;box-shadow:none;background:transparent}.embedded #health-indicator-example .hm-main,.embedded #health-indicator-example .hm-top{padding-left:0;padding-right:0}.embedded .hm-top{background:transparent!important}.embedded .return-mine{display:none}.linked-condition #hm-condition,.linked-condition label[for="hm-condition"]{display:none}body.read-only #health-indicator-example .hm-buttons{display:none}
+</style><link rel="stylesheet" href="condition-indicator-theme.css"></head><body><main id="health-indicator-example"><section class="hm-phone" aria-label="健康指标管理"><header class="hm-top"><div class="hm-brand">华溯健康</div><h1 class="hm-title">我的指标</h1><span class="hm-demo">示例数据</span></header><div class="hm-main"><label class="hm-label" for="hm-condition">管理病种</label><select id="hm-condition" class="hm-select"><option value="bp">高血压</option><option value="glucose">糖尿病</option><option value="lipid">高血脂</option><option value="urate">高尿酸</option><option value="liver">脂肪肝</option><option value="plaque">颈动脉斑块</option></select><div id="hm-filter-wrap" class="hm-block" hidden><label class="hm-label" for="hm-filter">查看指标</label><select id="hm-filter" class="hm-select"></select></div><div id="hm-view"></div><div id="hm-status" class="hm-status" role="status" aria-live="polite"></div></div></section></main><script type="module" src="condition-indicators.mjs"></script><script type="module" src="product-presentation.mjs"></script></body></html>

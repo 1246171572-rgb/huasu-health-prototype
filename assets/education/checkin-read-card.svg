@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="304" viewBox="0 0 288 304" role="img" aria-labelledby="title desc">
+ <title id="title">读一读</title><desc id="desc">生活健康小知识，分享科普得5积分，原型示例。</desc>
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e5eff8"/><stop offset="1" stop-color="#f6fafc"/></linearGradient></defs>
+ <rect width="288" height="304" rx="20" fill="url(#bg)"/><circle cx="270" cy="20" r="90" fill="#c9dfed" opacity=".5"/>
+ <path d="M29 40q37-17 73 2 39-20 77-3v76q-39-16-77 2-36-18-73-2z" fill="#c4d6df" opacity=".6"/><path d="M29 32q37-17 73 2 39-20 77-3v76q-39-16-77 2-36-18-73-2z" fill="#fff"/><path d="M102 34v75" stroke="#d5e4ec" stroke-width="3"/><path d="M43 48h39M43 61h39M43 74h31M120 47h41M120 61h41M120 75h30" stroke="#8caebd" stroke-width="5" stroke-linecap="round"/>
+ <g transform="rotate(10 225 64)"><rect x="195" y="26" width="64" height="80" rx="10" fill="#fff"/><path d="M205 39h44v22h-44z" fill="#d4e6db"/><path d="M207 75h40M207 87h30" stroke="#89ab9a" stroke-width="5" stroke-linecap="round"/></g>
+ <g font-family="PingFang SC,Microsoft YaHei,sans-serif"><text x="22" y="166" font-size="40" font-weight="650" fill="#233c35">读一读</text><text x="22" y="211" font-size="32" fill="#60716c">生活健康小知识</text><rect x="14" y="236" width="260" height="54" rx="13" fill="#fff" opacity=".8"/><text x="22" y="273" font-size="32" font-weight="600" fill="#986018">分享 +5积分</text></g>
+</svg>

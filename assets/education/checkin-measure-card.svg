@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="304" viewBox="0 0 288 304" role="img" aria-labelledby="title desc">
+ <title id="title">测一测</title><desc id="desc">记录关键指标，按个人计划打卡。</desc>
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e2f2ef"/><stop offset="1" stop-color="#f6fbf8"/></linearGradient></defs>
+ <rect width="288" height="304" rx="20" fill="url(#bg)"/><circle cx="270" cy="20" r="90" fill="#bcded5" opacity=".5"/>
+ <rect x="82" y="11" width="48" height="106" rx="13" fill="#89b8aa"/><rect x="62" y="26" width="88" height="79" rx="21" fill="#fff"/><rect x="71" y="34" width="70" height="63" rx="15" fill="#277862"/><path d="m79 70 12-1 7-17 9 29 8-17h17" fill="none" stroke="#c4eadb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="154" cy="61" r="4" fill="#96b3a7"/>
+ <g transform="rotate(9 222 66)"><rect x="196" y="22" width="51" height="87" rx="8" fill="#fff7e6"/><path d="M207 35h16M207 49h27M207 63h16M207 77h27M207 91h16" stroke="#c2a46f" stroke-width="4" stroke-linecap="round"/></g>
+ <g font-family="PingFang SC,Microsoft YaHei,sans-serif"><text x="22" y="166" font-size="40" font-weight="650" fill="#233c35">测一测</text><text x="22" y="211" font-size="32" fill="#60716c">记录关键指标</text><rect x="14" y="236" width="260" height="54" rx="13" fill="#fff" opacity=".8"/><text x="22" y="273" font-size="32" font-weight="600" fill="#986018">按计划来打卡</text></g>
+</svg>

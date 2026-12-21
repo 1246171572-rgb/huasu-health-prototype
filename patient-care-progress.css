@@ -1,0 +1,15 @@
+.care-home .care-progress-card{min-width:0;overflow:hidden;padding:0}
+.care-progress-body{padding:12px var(--patient-gutter) 4px}
+.care-progress-body h2{margin:0 0 6px;font-size:var(--patient-section-title);font-weight:650;line-height:1.5}
+.care-progress-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px}
+.care-progress-evaluation{display:grid;gap:4px;min-width:0}
+.care-progress-evaluation>span{font-size:var(--patient-text-assist);color:var(--care-secondary);line-height:1.5}
+.care-progress-evaluation>strong{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:24px;line-height:1.4;font-weight:650}
+.care-progress-evaluation .van-icon{font-size:25px;color:#49ba35}.care-progress-evaluation .van-icon.is-low{color:#e39925}
+.care-progress-period{display:grid;flex:none;line-height:1.6;margin-left:auto;text-align:right}
+.care-progress-period strong{font-size:var(--patient-text-assist);font-weight:600}
+.care-progress-period span{font-size:var(--patient-text-assist);color:var(--care-secondary);white-space:nowrap}
+.care-progress-image{display:block;width:100%;height:auto;margin:10px 0 0}
+.care-progress-card .care-recommendation-link.van-cell{align-items:center;min-height:var(--patient-target);padding:10px var(--patient-gutter);border-top:1px solid #d3e8fc;background:transparent;color:var(--care-ink);font-size:var(--patient-text-assist);font-weight:600}
+.care-recommendation-link .van-cell__left-icon{color:var(--care-primary)}
+@media(max-width:360px){.care-progress-evaluation>strong{font-size:21px}.care-progress-period span{font-size:14px}}

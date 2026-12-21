@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>养护</title>
+  <link rel="stylesheet" href="../../patient-20261027/vendor/vant.css">
+  <link rel="stylesheet" href="../patient-mine-member/styles.css?v=20261126-mine">
+  <style>
+    [v-cloak] { display: none; }
+    .care-wireframe .preview-content { display: grid; align-content: start; gap: 14px; }
+    .care-wireframe .preview-header .van-icon { color: var(--muted); font-size: 19px; }
+    .header-tools { display: flex; gap: 12px; }
+    .with-icon { display: inline-flex; align-items: center; gap: 7px; }
+    .case-back { color: var(--ink); font-size: 16px; text-decoration: none; }
+    .paired { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .plan-overview { display: grid; gap: 4px; padding: 12px 14px; }
+    .plan-overview h1 { font-size: 23px; }
+    .plan-action.van-button { height: auto; min-height: 44px; margin-top: 4px; padding: 6px 12px; font-size: 16px; }
+    .secondary { font-size: 14px; line-height: 1.5; color: var(--muted); }
+    .plan-metrics { min-width: 0; }
+    .metrics-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .metrics-heading h2 { font-size: 18px; }
+    .metrics-all { flex: 0 0 auto; min-height: 44px; padding: 0 2px; border: 0; background: transparent; }
+    .metrics-strip { display: grid; grid-auto-flow: column; grid-auto-columns: max(146px, 44%); gap: 8px; padding-bottom: 3px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+    .metric-card { display: grid; align-content: start; gap: 3px; padding: 8px 10px; border-radius: 12px; scroll-snap-align: start; }
+    .metric-card h3 { font-size: 15px; line-height: 1.3; }
+    .metric-card h3 .van-icon { flex: none; color: var(--muted); }
+    .metric-card .metric-reading { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 5px; margin-top: 0; line-height: 1.1; }
+    .metric-reading strong { font-size: 26px; font-variant-numeric: tabular-nums; }
+    .metric-reading small, .metric-target { color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .progress-card { min-width: 0; padding: 8px 12px; }
+    .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .progress-row h2 { font-size: 18px; }
+    .progress-link { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; border: 0; color: var(--ink); background: transparent; font-size: 14px; text-align: left; }
+    .progress-link.progress-row, .progress-share { width: 100%; }
+    .progress-score { padding: 0 0 0 4px; }
+    .score-gauge { position: relative; display: grid; place-items: end center; width: 104px; height: 55px; padding-bottom: 2px; }
+    .score-gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-width: 6; }
+    .score-gauge .secondary { position: relative; color: var(--ink); }
+    .score-gauge strong, .trend-reading strong { color: var(--ink); font-size: 29px; line-height: 1; font-variant-numeric: tabular-nums; }
+    .score-status.van-tag { padding: 4px 8px; border: 1px solid var(--line); color: var(--ink); background: var(--canvas); font-size: 14px; }
+    .score-status .van-icon { margin-right: 4px; }
+    .score-footer { margin-top: 4px; border-top: 1px solid var(--fine-line); flex-wrap: wrap; row-gap: 0; }
+    .score-actions { display: flex; gap: 12px; margin-left: auto; }
+    .score-actions a { text-decoration: none; }
+    .package-entry.van-cell { min-height: 48px; padding: 8px 0; align-items: center; border-top: 1px solid var(--fine-line); background: transparent; font-weight: 650; }
+    .recommendation-detail { display: grid; gap: 12px; }
+    .recommendation-detail .card { display: grid; gap: 8px; padding: 14px; }
+    .recommendation-detail :is(h3, h4) { margin: 0; font-size: 18px; line-height: 1.4; }
+    .recommendation-detail p { font-size: 16px; line-height: 1.6; }
+    .recommendation-detail .recommendation-plan { color: var(--muted); }
+    .recommendation-detail .purchase-link.van-button { min-height: 44px; margin-top: 2px; }
+    .report-package { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--fine-line); }
+    .recommendation-detail .report-package-title { font-size: 20px; }
+    .trend-tabs { --van-tabs-line-height: 44px; }
+    .trend-tabs .van-tabs__nav { padding: 0; border-radius: 8px; background: var(--canvas); }
+    .trend-tabs .van-tab { padding: 0 4px; font-size: 14px; line-height: 1.2; text-align: center; }
+    .trend-tabs .van-tab--active { border-radius: 8px; background: var(--ink); color: var(--paper); }
+    .trend-reading { display: grid; gap: 3px; }
+    .trend-reading strong { margin-right: 4px; }
+    .trend-panel { margin-top: 6px; padding: 8px 10px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--canvas); }
+    .trend-chart { width: 45%; height: 43px; fill: none; stroke: var(--ink); stroke-width: 2; }
+    .trend-note { margin-top: 4px; font-size: 15px; line-height: 1.4; }
+    .progress-share { margin-top: 6px; border-top: 1px solid var(--fine-line); }
+    .progress-share > .van-icon:last-child { margin-left: auto; }
+    .action-label { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; text-align: center; font-size: 15px; line-height: 1.4; }
+    .package-card.van-cell { align-items: center; min-height: 44px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 17px; font-weight: 650; }
+    .plan-modules, .standard-cases { display: grid; gap: 8px; }
+    .plan-modules h2 { margin-bottom: 2px; }
+    .module-card.van-cell { align-items: center; gap: 7px; min-height: 62px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; }
+    .module-card .van-cell__title { min-width: 0; font-size: 17px; font-weight: 650; }
+    .module-card .van-cell__label { margin-top: 0; font-size: 14px; line-height: 1.5; font-weight: 400; }
+    .module-card .van-cell__left-icon { color: var(--muted); }
+    .shortcut { display: grid; align-content: start; gap: 5px; padding: 12px; text-align: left; }
+    .shortcut h2 { font-size: 18px; }
+    .shortcut h2 + * { margin-top: 0; }
+    .plan-detail.van-popup--bottom { width: min(100%, 460px); max-height: 78dvh; left: 50%; translate: -50% 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); }
+    .plan-detail.van-popup--right { width: min(88vw, 400px); height: 100dvh; right: max(0px, calc((100% - 460px) / 2)); padding: calc(20px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)); }
+    .plan-detail.van-popup--right .van-popup__close-icon { top: calc(16px + env(safe-area-inset-top)); }
+    .plan-detail h2 { margin: 0 36px 10px 0; }
+    .plan-detail .van-cell { padding-inline: 0; }
+    .plan-detail-feature { display: grid; gap: 10px; margin-top: 4px; }
+    .plan-detail-feature img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 62%; border-radius: 12px; filter: grayscale(1); }
+    .plan-detail-feature p { color: var(--ink); font-size: 16px; line-height: 1.6; }
+    .plan-detail-feature .secondary { color: var(--muted); font-size: 15px; }
+    .daily-plan { padding-top: 12px; display: grid; gap: 8px; }
+    .daily-plan + .daily-plan { margin-top: 12px; border-top: 1px solid var(--line); }
+    .daily-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .daily-heading h3 { font-size: 18px; }
+    .daily-today { min-height: 44px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 14px; }
+    .daily-list { max-height: min(58dvh, 600px); margin: 0; padding: 0; overflow-y: auto; overscroll-behavior-y: contain; list-style: none; }
+    .daily-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--fine-line); padding: 9px 8px; font-size: 15px; }
+    .daily-row[aria-current="date"] { background: var(--canvas); box-shadow: inset 3px 0 var(--ink); }
+    .daily-date, .meal-dishes, .sleep-details { display: grid; align-content: start; gap: 3px; }
+    .meal-dishes p { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 6px; line-height: 1.45; }
+    .meal-dishes span { color: var(--muted); }
+    .bottom-help { background: var(--paper); }
+    .standard-cases { scroll-margin-top: 72px; }
+    .standard-cases h2 { font-size: 18px; }
+    .standard-case.van-cell { align-items: center; min-height: 56px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 17px; }
+    .standard-case .van-cell__title { min-width: 0; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div id="app" class="preview-shell care-wireframe" v-cloak>
+    <header class="preview-header">
+      <van-nav-bar :title="selectedCase ? '标准方案' : '养护'">
+        <template #left>
+          <a v-if="selectedCase" class="with-icon case-back" :href="caseBackHref"><van-icon name="arrow-left" aria-hidden="true"></van-icon>返回</a>
+          <van-icon v-else name="contact-o" aria-hidden="true"></van-icon>
+        </template>
+        <template #right><span class="header-tools" aria-hidden="true"><van-icon name="volume-o"></van-icon><van-icon name="add-o"></van-icon></span></template>
+      </van-nav-bar>
+    </header>
+
+    <main class="preview-content">
+      <section class="card plan-overview" aria-labelledby="plan-title">
+        <h1 id="plan-title">{{planTitle}}</h1>
+        <p class="secondary">{{planSummary}}</p>
+        <p v-if="personalPlan" class="secondary">{{personalPlan.period}}<template v-if="personalPlan.currentDay"> · 第{{personalPlan.currentDay}}天</template></p>
+        <van-button v-if="!personalPlan" class="plan-action" type="primary" block @click="openDetail(healthAssessment)">{{healthAssessment.title}}</van-button>
+        <van-button v-if="!personalPlan" class="plan-action" tag="a" href="../../patient.html#chat" type="primary" block>获取你的专属方案</van-button>
+      </section>
+
+      <template v-if="personalPlan">
+        <section class="card progress-card" aria-labelledby="health-overview-title">
+          <div class="progress-row">
+            <h2 id="health-overview-title">健康总览</h2>
+            <button class="progress-link" type="button" aria-label="查看评估报告" @click="openDetail(scoreReport)">
+              <van-icon name="arrow" aria-hidden="true"></van-icon>
+            </button>
+          </div>
+          <div class="progress-row progress-score">
+            <div class="score-gauge">
+              <svg viewBox="0 0 104 55" aria-hidden="true">
+                <path d="M 5 50 A 47 47 0 0 1 99 50" pathLength="100" stroke="var(--line)"></path>
+                <path d="M 5 50 A 47 47 0 0 1 99 50" pathLength="100" stroke="var(--ink)" :stroke-dasharray="healthScore.value + ' ' + healthScore.total"></path>
+              </svg>
+              <p class="secondary"><strong>{{healthScore.value}}</strong> / {{healthScore.total}}</p>
+            </div>
+            <van-tag class="score-status"><van-icon name="shield-o" aria-hidden="true"></van-icon>{{healthScore.status}}</van-tag>
+          </div>
+          <div class="progress-row score-footer">
+            <p class="secondary with-icon"><van-icon name="clock-o" aria-hidden="true"></van-icon>更新于 {{healthScore.date}}</p>
+            <div class="score-actions">
+              <button class="progress-link" type="button" @click="openDetail(scoreReport)">查看报告</button>
+              <a class="progress-link" href="../patient-mine-member/index.html?from=li-shufen-care#archive/history">健康病史</a>
+            </div>
+          </div>
+          <van-cell class="package-entry" title="推荐健康服务包" icon="bag-o" is-link @click="openDetail(recommendedPackage, 'right')"></van-cell>
+        </section>
+
+        <section class="card progress-card" aria-labelledby="trend-title">
+          <div class="progress-row">
+            <h2 id="trend-title">身体指征变化</h2>
+            <button class="progress-link" type="button" @click="openDetail(trendRecords)">查看记录<van-icon name="arrow" aria-hidden="true"></van-icon></button>
+          </div>
+          <van-tabs v-model:active="activeTrendIndex" class="trend-tabs" swipeable :line-width="0" :ellipsis="false">
+            <van-tab v-for="(indicator, index) in trends" :key="indicator.id" :title="indicator.label">
+              <div class="trend-panel" :inert="index !== activeTrendIndex ? '' : null">
+                <div class="progress-row">
+                  <div class="trend-reading">
+                    <time class="secondary" :datetime="indicator.date">{{indicator.date}}</time>
+                    <p class="secondary"><strong>{{indicator.recent}}</strong>{{indicator.unit}}</p>
+                  </div>
+                  <svg class="trend-chart" viewBox="0 0 160 44" aria-hidden="true">
+                    <path d="M 0 4 H 160 M 0 22 H 160 M 0 40 H 160" stroke="var(--line)" stroke-width="1"></path>
+                    <polyline :points="indicator.points" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+                <p class="trend-note"><van-icon name="smile-o" aria-hidden="true"></van-icon> 恭喜你！{{indicator.label}}下降了{{indicator.decrease}}！</p>
+                <div class="progress-row">
+                  <p class="secondary">{{indicator.first}} → {{indicator.recent}} {{indicator.unit}}</p>
+                  <button class="progress-link" type="button" @click="openDetail(indicator.share)">炫耀一下</button>
+                </div>
+              </div>
+            </van-tab>
+          </van-tabs>
+          <button class="progress-link progress-share" type="button" @click="openDetail(scoreShare)"><van-icon name="share-o" aria-hidden="true"></van-icon>晒晒我的进步<van-icon name="arrow" aria-hidden="true"></van-icon></button>
+        </section>
+      </template>
+
+      <section v-else-if="isConstitution" class="plan-metrics" aria-labelledby="metrics-title">
+        <div class="metrics-heading">
+          <h2 id="metrics-title">核心指标与目标</h2>
+          <button class="metrics-all secondary with-icon" type="button" @click="openDetail(allIndicators)">全部指标<van-icon name="arrow" aria-hidden="true"></van-icon></button>
+        </div>
+        <div class="metrics-strip" tabindex="0" role="group" aria-label="核心指标">
+          <article v-for="metric in metricCards" :key="metric.title" class="card metric-card">
+            <h3 class="with-icon"><van-icon :name="metric.icon" aria-hidden="true"></van-icon>{{metric.shortTitle || metric.title}}</h3>
+            <p class="metric-reading"><strong>{{metric.value}}</strong><small>{{metric.unit}}</small></p>
+            <p class="metric-target">本阶段目标 {{metric.target}} {{metric.unit}}</p>
+          </article>
+        </div>
+      </section>
+
+      <van-cell v-if="!personalPlan" class="package-card" title="建议服务包" icon="bag-o" is-link url="../../patient.html#services"></van-cell>
+
+      <section class="plan-modules" aria-labelledby="modules-title">
+        <h2 id="modules-title">方案内容</h2>
+        <van-cell v-for="entry in modules" :key="entry.title" class="module-card" :title="entry.title" :label="entry.summary" :icon="entry.icon" is-link @click="openDetail(entry, 'right')"></van-cell>
+      </section>
+
+      <section class="paired" aria-label="计划入口">
+        <button class="card shortcut" v-for="plan in plans" :key="plan.title" type="button" @click="openDetail(plan)">
+          <h2 class="with-icon"><van-icon :name="plan.icon" aria-hidden="true"></van-icon>{{plan.title}}</h2>
+          <p class="secondary">{{plan.summary}}</p>
+        </button>
+      </section>
+
+      <span class="bottom-help action-label"><van-icon name="chat-o" aria-hidden="true"></van-icon>问健康管家</span>
+
+      <section v-if="personalPlan" id="standard-cases" class="standard-cases" aria-labelledby="cases-title">
+        <h2 id="cases-title">标准方案案例</h2>
+        <div class="paired">
+          <van-cell v-for="item in standardCases" :key="item.id" class="standard-case" :title="item.name" is-link :url="'./care.html?case=' + item.id + '&amp;from=personal'"></van-cell>
+        </div>
+      </section>
+
+      <van-popup v-model:show="detailOpen" class="plan-detail" :position="detailPosition" round closeable :aria-label="selectedDetail?.title">
+        <template v-if="selectedDetail">
+          <h2>{{selectedDetail.title}}</h2>
+          <van-cell v-for="[title,description,feature] in selectedDetail.details" :key="title" :title="title" :label="description">
+            <template v-if="feature" #label>
+              <div class="plan-detail-feature">
+                <p class="secondary">{{description}}</p>
+                <img :src="feature.image" :alt="feature.alt">
+                <p>{{feature.copy}}</p>
+              </div>
+            </template>
+          </van-cell>
+          <section v-if="selectedDetail.meals" class="daily-plan" aria-labelledby="meal-title">
+            <div class="daily-heading">
+              <h3 id="meal-title">每日食谱</h3>
+              <button v-if="personalPlan.currentDay" class="daily-today" type="button" @click="showTodayPlan('meal')">今天 · 第{{personalPlan.currentDay}}天</button>
+            </div>
+            <ol class="daily-list" tabindex="0" aria-label="每日配餐计划">
+              <li v-for="meal in selectedDetail.meals" :id="'meal-day-' + meal.day" :key="meal.date" class="daily-row" :aria-current="meal.day === personalPlan.currentDay ? 'date' : undefined">
+                <div class="daily-date">
+                  <strong>第{{meal.day}}天</strong>
+                  <time class="secondary" :datetime="meal.date">{{meal.date.slice(5).replace('-', '/')}}</time>
+                  <span v-if="meal.day === personalPlan.currentDay">今天</span>
+                </div>
+                <div class="meal-dishes">
+                  <p><span>早餐</span>{{meal.breakfast}}</p>
+                  <p><span>午餐</span>{{meal.lunch}}</p>
+                  <p><span>晚餐</span>{{meal.dinner}}</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+          <section v-if="selectedDetail.sleepPlan" class="daily-plan" aria-labelledby="sleep-title">
+            <div class="daily-heading">
+              <h3 id="sleep-title">睡眠干预</h3>
+              <button v-if="personalPlan.currentDay" class="daily-today" type="button" @click="showTodayPlan('sleep')">今天 · 第{{personalPlan.currentDay}}天</button>
+            </div>
+            <p class="secondary">每周五睡前推送「晚安电台」</p>
+            <ol class="daily-list" tabindex="0" aria-label="30天睡眠计划">
+              <li v-for="night in selectedDetail.sleepPlan" :id="'sleep-day-' + night.day" :key="night.date" class="daily-row" :aria-current="night.day === personalPlan.currentDay ? 'date' : undefined">
+                <div class="daily-date">
+                  <strong>第{{night.day}}天</strong>
+                  <time class="secondary" :datetime="night.date">{{night.date.slice(5).replace('-', '/')}}</time>
+                  <span v-if="night.day === personalPlan.currentDay">今天</span>
+                </div>
+                <div class="sleep-details">
+                  <p>夜间睡眠 1 次 · 每次 7 小时</p>
+                  <p v-if="night.audio" class="secondary">睡前推送 · {{night.audio}}</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+          <section v-if="recommendedPackage && (selectedDetail.products || selectedDetail.packageFooter)" class="recommendation-detail" :class="{'report-package': selectedDetail.packageFooter}" aria-label="健康服务包">
+            <h3 v-if="selectedDetail.packageFooter" class="report-package-title">健康服务包</h3>
+            <section class="card" aria-labelledby="package-name">
+              <h3 id="package-name">{{recommendedPackage.name}}</h3>
+              <p class="recommendation-plan">{{planTitle}}</p>
+            </section>
+            <section class="card" aria-labelledby="package-advice">
+              <h3 id="package-advice">本期养护建议</h3>
+              <p>{{recommendedPackage.advice}}</p>
+              <p>{{recommendedPackage.choices}}</p>
+            </section>
+            <h3>服务包内项目</h3>
+            <article v-for="product in recommendedPackage.products" :key="product.name" class="card">
+              <h4 class="with-icon"><van-icon :name="product.icon" aria-hidden="true"></van-icon>{{product.name}}</h4>
+              <p>{{product.description}}</p>
+              <van-button v-if="product.url" class="purchase-link" type="primary" block :url="product.url" :aria-label="'前往互联网医院购买' + product.name">前往互联网医院购买</van-button>
+              <van-button v-else class="purchase-link" type="primary" block :aria-label="'前往互联网医院购买' + product.name" @click="showPurchaseUnavailable(product)">前往互联网医院购买</van-button>
+            </article>
+          </section>
+        </template>
+      </van-popup>
+    </main>
+
+    <nav class="preview-tabs" aria-label="底部导航">
+      <van-tabbar :fixed="false" model-value="养护">
+        <van-tabbar-item v-for="[label,icon] in tabs" :key="label" :name="label" :icon="icon">{{label}}</van-tabbar-item>
+      </van-tabbar>
+    </nav>
+  </div>
+  <script src="../../patient-20261027/vendor/vue.global.prod.mjs"></script>
+  <script src="../../patient-20261027/vendor/vant.min.mjs"></script>
+  <script type="module">
+    import { PATIENT_MANAGEMENT_INTROS } from '../../patient-management-intro.mjs';
+    import { DIABETES_INDICATORS } from '../../patient-preview-indicators.mjs';
+    import { liShufenCare, liShufenCareRecommendation } from './li-shufen-case.mjs';
+
+    const query = new URLSearchParams(location.search);
+    const personalPlan = query.get('view') === 'li-shufen' ? liShufenCare : null;
+    const recommendedPackage = personalPlan ? liShufenCareRecommendation : null;
+    const caseId = query.get('case');
+    const selectedCase = PATIENT_MANAGEMENT_INTROS.find(direction => direction.id === caseId);
+    const standardCases = PATIENT_MANAGEMENT_INTROS.filter(direction => direction.id !== 'general');
+    const caseBackHref = query.get('from') === 'personal' ? './care.html?view=li-shufen#standard-cases' : './home.html';
+    const standard = selectedCase || PATIENT_MANAGEMENT_INTROS.find(direction => direction.id === 'constitution');
+    const isConstitution = standard.id === 'constitution';
+    const planTitle = personalPlan?.title ?? (isConstitution ? '体质管理30天' : standard.name);
+    const planSummary = personalPlan?.summary ?? (isConstitution ? '平和质标准方案，关注饮食、作息和日常活动。' : standard.introduction);
+    const healthScore = { value: 78, total: 100, date: '2026.11.24', status: '状态良好' };
+    const scoreDetails = [
+      ['报告总分', `${healthScore.value} / ${healthScore.total}`],
+      ['评估状态', healthScore.status],
+      ['评估日期', healthScore.date],
+    ];
+    const scoreReport = {
+      title: '综合评估报告',
+      packageFooter: true,
+      details: [...scoreDetails, ['评估正文', '本次评估汇总了已填写的基线档案和日常记录。']],
+    };
+    const scoreShare = { title: '晒晒我的进步', details: scoreDetails };
+    const trends = DIABETES_INDICATORS.map(({ id, label, unit, records }) => {
+      const values = records.map(([, value]) => value);
+      const first = values[0];
+      const [date, recent] = records.at(-1);
+      const min = Math.min(...values);
+      const span = Math.max(...values) - min || 1;
+      const points = values.map((value, index) => [2 + 156 * index / Math.max(1, values.length - 1), 38 - 32 * (value - min) / span].join(',')).join(' ');
+      const decrease = (first - recent).toFixed(1) + (unit === '%' ? '个百分点' : ' ' + unit);
+      const share = { title: '分享预览', details: [[label, `${first} → ${recent} ${unit}`], ['记录日期', date]] };
+      return { id, label, unit, date, first, recent, points, decrease, records, share };
+    });
+    const metricCards = [
+      { title: '空腹血糖', icon: 'notes-o', value: '7.2', target: '7.0', unit: 'mmol/L' },
+      { title: '体重', icon: 'balance-o', value: '71.4', target: '71.0', unit: 'kg' },
+      { title: '糖化血红蛋白（HbA1c）', shortTitle: '糖化血红蛋白', icon: 'chart-trending-o', value: '7.4', target: '7.0', unit: '%' },
+    ];
+    const allIndicators = {
+      title: '全部指标',
+      details: metricCards.map(({ title, value, target, unit }) => [title, `${value} ${unit} · 本阶段目标 ${target} ${unit}`]),
+    };
+    const healthAssessment = { title: '健康评估', details: [['报告总分'], ['评估报告']] };
+    const modules = personalPlan?.modules ?? [
+      { title: '风险等级', icon: 'shield-o', summary: '了解这套方案重点关注哪些情况。', details: [
+        ['体质类型', '平和质'], ['关注指标', '作息规律、醒后恢复感、精力状态'], ['管理安排', '规律三餐，记录日常感受'],
+      ] },
+      { title: '生活干预', icon: 'flower-o', summary: '查看饮食、睡眠和作息方面的安排。', details: [
+        ['饮食干预', '看营养配餐图和营养师视频，了解家常三餐怎么搭配。', {
+          image: '../../assets/lifestyle-scenes/scene-food.png',
+          alt: '两位老人一起准备家常餐食',
+          copy: '每天吃什么，提前帮您想好。我们会结合您的口味、饮食习惯和实际情况，安排管理期内每天的早餐、午餐和晚餐。每餐吃什么、怎么搭配，都给您写清楚。',
+        }],
+        ['睡眠干预', '跟着晚安电台，给自己留一段睡前放松时间。', {
+          image: '../../assets/lifestyle-scenes/scene-read.png',
+          alt: '一位老人在家安静阅读',
+          copy: '忙了一天，睡前留一点时间给自己。管理期内，您可以听一段放松音乐，或跟着音频做一次简短冥想，按自己的节奏做好休息准备。',
+        }],
+      ] },
+      { title: '运动干预', icon: 'guide-o', summary: '查看日常活动和运动打卡的安排。', details: [
+        ['舒筋活络', '微运动视频'], ['活动记录', '户外活动天数、日常活动时长'],
+      ] },
+      { title: '心理支持', icon: 'like-o', summary: '了解情绪支持和日常关怀的内容。', details: [
+        ['心理课程', '知心栏目、共情语音和正念音频'], ['情感支持', '家庭关怀'],
+      ] },
+      { title: '非医疗调理', icon: 'hot-o', summary: '查看日常养生活动和服务安排。', details: [
+        ['非医疗养生活动', '记录参与次数与活动时长'], ['服务组合'],
+      ] },
+      { title: '用药提醒', icon: 'clock-o', summary: '按照已有用药安排提供提醒。', details: [
+        ['已有用药安排'], ['提醒时间'],
+      ] },
+      { title: '健康教育', icon: 'newspaper-o', summary: '查看日常健康知识和学习内容。', details: [
+        ['健康教育主题'], ['健康教育形式'], ['健康知识或技能掌握情况'],
+      ] },
+      { title: '持续监测', icon: 'chart-trending-o', summary: '了解哪些指标需要定期记录。', details: [
+        ['指标采集', '作息规律、夜间睡眠时长、精力状态'],
+      ] },
+      { title: '阶段评估', icon: 'records-o', summary: '了解每个阶段会回顾哪些方面。', details: [
+        ['饮食'], ['运动'], ['睡眠'], ['情绪'], ['情感'],
+      ] },
+    ];
+    const plans = personalPlan?.plans ?? [
+      { title: '执行计划', icon: 'todo-list-o', summary: '查看每日与周期安排', details: [
+        ['生活干预', '查看营养配餐和饮食课程，按安排收听晚安电台'], ['运动干预', '观看舒筋活络视频，记录日常活动'], ['心理支持', '查看知心栏目和放松音频'], ['指标记录', '记录作息规律、醒后恢复感和精力状态'],
+      ] },
+      { title: '随访计划', icon: 'calendar-o', summary: '查看随访安排', details: [
+        ['生活方式随访', '回顾饮食、睡眠和活动记录'], ['心理随访', '沟通近况和需要的支持'], ['随访安排', '随访日期由双方约定'],
+      ] },
+    ];
+    const tabs = [['问康', 'chat-o'], ['养护', 'like-o'], ['打卡', 'todo-list-o'], ['商城', 'shop-o'], ['我的', 'contact-o']];
+    Vue.createApp({
+      setup() {
+        const initialPackage = query.get('detail') === 'recommended-package' ? recommendedPackage : null;
+        const initialReport = personalPlan && query.get('detail') === 'health-report' ? scoreReport : null;
+        const selectedDetail = Vue.ref(initialPackage || initialReport);
+        const detailOpen = Vue.ref(Boolean(selectedDetail.value));
+        const detailPosition = Vue.ref(initialPackage ? 'right' : 'bottom');
+        const activeTrendIndex = Vue.ref(0);
+        const trendRecords = Vue.computed(() => {
+          const { label, unit, records } = trends[activeTrendIndex.value];
+          return { title: label + '记录', details: records.slice().reverse().map(([date, value]) => [date, `${value} ${unit}`]) };
+        });
+        function openDetail(entry, position = 'bottom') {
+          selectedDetail.value = !personalPlan && !isConstitution && entry.summary ? { title: entry.title, details: [[entry.summary]] } : entry;
+          detailPosition.value = position;
+          detailOpen.value = true;
+        }
+        function showTodayPlan(kind) {
+          document.getElementById(kind + '-day-' + personalPlan.currentDay)?.scrollIntoView({ block: 'nearest' });
+        }
+        function showPurchaseUnavailable(product) {
+          vant.showDialog({ title: product.name, message: '互联网医院的购买入口暂未开放。', confirmButtonText: '知道了' });
+        }
+        return { selectedCase, standardCases, caseBackHref, personalPlan, planTitle, planSummary, isConstitution, metricCards, allIndicators, healthAssessment, healthScore, scoreReport, scoreShare, trends, activeTrendIndex, trendRecords, modules, plans, tabs, selectedDetail, detailOpen, detailPosition, openDetail, showTodayPlan, recommendedPackage, showPurchaseUnavailable };
+      },
+    }).use(vant).mount('#app');
+    if (personalPlan && location.hash === '#standard-cases') {
+      document.getElementById('standard-cases').scrollIntoView();
+    }
+  </script>
+</body>
+</html>

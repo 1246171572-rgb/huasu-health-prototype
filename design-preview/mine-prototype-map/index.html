@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华溯问康 · 患者端页面关系</title>
+<link rel="stylesheet" href="./review-board.css?v=20261202-patient-sync">
+<link rel="stylesheet" href="../cross-client-relations.css?v=20261208-cross-map">
+<style>
+  :root {
+    color-scheme: light;
+    font: 15px/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #17264a;
+    --accent: #6657d6;
+    --line: #7e70df;
+    --board: #f2f5fb;
+    --card-width: 154px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 105px; }
+  body { margin: 0; background: #eef2f9; }
+  .navigation {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fff;
+    border-bottom: 1px solid #dce4f2;
+  }
+  .module-tabs, .sections-nav {
+    display: flex;
+    gap: 10px 22px;
+    padding: 12px clamp(20px, 4vw, 56px);
+  }
+  .module-tabs { gap: 8px; overflow: auto; }
+  .module-tabs a {
+    color: #35496c;
+    border-radius: 9px;
+    padding: 7px 15px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .module-tabs a:hover { background: #f1f4fa; }
+  .module-tabs a[aria-selected="true"] { background: #2651cf; color: #fff; }
+  .sections-nav { flex-wrap: wrap; padding-top: 0; }
+  .sections-nav:empty { display: none; }
+  .sections-nav a, .branch h3 a { color: #324ab0; text-decoration: none; }
+  .sections-nav a:hover, .branch h3 a:hover { text-decoration: underline; }
+  .map-section { border-top: 1px solid #dce4f2; }
+  .map-section > h2 { margin: 0; padding: 18px 0 2px 44px; font-size: 18px; }
+  .branch { margin-top: 18px; border-top: 1px solid #dce4f2; }
+  .branch h3 { margin: 0; padding: 10px 0 0 44px; font-size: 14px; font-weight: 600; }
+  .heading {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    min-height: 80px;
+    padding: 16px clamp(20px, 4vw, 56px);
+    background: #fff;
+    border-bottom: 1px solid #e0e7f2;
+  }
+  .brand {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    flex: none;
+    color: #fff;
+    background: #2651cf;
+    border-radius: 13px;
+  }
+  .brand svg { width: 24px; height: 24px; }
+  .context { margin: 0; color: #596a8c; font-size: 12px; font-weight: 600; }
+  h1 { margin: 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; }
+  .canvas-scroll {
+    overflow: auto;
+    min-height: calc(100vh - 80px);
+    background: radial-gradient(circle, #c9d3e8 0.8px, transparent 1.1px) 0 0 / 18px 18px var(--board);
+  }
+  .canvas { position: relative; margin-inline: auto; }
+  .single-module .canvas { margin-inline: 0 auto; }
+  .screen {
+    position: absolute;
+    display: block;
+    width: var(--card-width);
+    padding: 6px;
+    background: #fff;
+    border: 1px solid #d9e2f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px #30466a12;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .screen:hover, .screen:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px #6657d62b, 0 6px 20px #30466a1a;
+    outline: none;
+  }
+  .screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    background: #f5f8fd;
+    border: 1px solid #e6edf7;
+    border-radius: 9px;
+  }
+  .caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 2px;
+    padding: 6px 3px 3px;
+  }
+  .caption strong, .caption small { display: block; }
+  .caption strong { font-size: 13px; font-weight: 680; }
+  .caption small { color: #596a8c; font-size: 11px; }
+  .open-icon { flex: none; width: 14px; height: 14px; margin-top: 3px; color: #65789d; }
+  .screen:hover .open-icon, .screen:focus-visible .open-icon { color: var(--accent); }
+  .edges { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  .edge { fill: none; stroke: var(--line); stroke-width: 2; }
+  .edge.secondary { stroke: #9e94d0; stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .edge-label {
+    fill: #443b86;
+    stroke: var(--board);
+    stroke-width: 5;
+    paint-order: stroke;
+    text-anchor: middle;
+    font-size: 12px;
+    font-weight: 640;
+  }
+  @media (prefers-reduced-motion: reduce) { .screen { transition: none; } }
+</style>
+</head>
+<body>
+<header class="heading">
+  <span class="brand" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 4h6v6H4zM15 14h5v6h-5zM10 7h4a3 3 0 0 1 3 3v4M4 17h8m-3-3 3 3-3 3"/>
+    </svg>
+  </span>
+  <div>
+    <p class="context">华溯问康 · 患者端</p>
+    <h1>患者端页面关系</h1>
+  </div>
+</header>
+<div class="navigation">
+  <nav class="module-tabs" aria-label="患者端模块" role="tablist"></nav>
+  <nav class="sections-nav" aria-label="画布分区"></nav>
+</div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#7e70df" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+</svg>
+<main class="canvas-scroll" id="module-panel" role="tabpanel" tabindex="0"></main>
+<script type="module" src="./map-layout.mjs?v=20261211-care-no-plan"></script>
+</body>
+</html>

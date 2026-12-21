@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="448" height="460" viewBox="0 0 448 460" role="img" aria-labelledby="title desc">
+ <title id="title">看图选一选：调味先尝一尝</title>
+ <desc id="desc">饭菜调味先尝一尝，再按需少量加调味。酱油也含盐。</desc>
+ <rect x="1" y="1" width="446" height="458" rx="18" fill="#fff" stroke="#e1e9e3"/>
+ <g font-family="PingFang SC,Microsoft YaHei,sans-serif" fill="#233c35">
+  <text x="24" y="45" font-size="27" font-weight="600">看图选一选</text>
+  <text x="24" y="83" font-size="24">饭菜调味，怎么做更合适？</text>
+  <rect x="24" y="103" width="400" height="134" rx="14" fill="#edf4ed"/>
+  <path d="M24 207h400v16a14 14 0 0 1-14 14H38a14 14 0 0 1-14-14z" fill="#e7dcc6"/>
+  <path d="M120 164h133c-3 41-24 58-66 58s-63-17-67-58z" fill="#fff" stroke="#bcd1c0" stroke-width="3"/>
+  <ellipse cx="186.5" cy="164" rx="66.5" ry="13" fill="#ddeabf" stroke="#bcd1c0" stroke-width="3"/>
+  <ellipse cx="153" cy="160" rx="13" ry="4" fill="#80a075" transform="rotate(-15 153 160)"/>
+  <ellipse cx="187" cy="165" rx="14" ry="4" fill="#c69e67" transform="rotate(12 187 165)"/>
+  <ellipse cx="220" cy="160" rx="12" ry="4" fill="#80a075" transform="rotate(-14 220 160)"/>
+  <path d="m211 139 59-24" fill="none" stroke="#ba926d" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="203" cy="142" rx="19" ry="7" fill="#c9a280" transform="rotate(-22 203 142)"/>
+  <rect x="302" y="146" width="46" height="66" rx="8" fill="#fff" stroke="#bdcfc1" stroke-width="2"/>
+  <rect x="300" y="139" width="50" height="11" rx="4" fill="#7d9d84"/>
+  <text x="313" y="187" font-size="24" fill="#637a69">盐</text>
+  <rect x="24" y="257" width="400" height="56" rx="12" fill="#e8f2eb" stroke="#277862" stroke-width="2"/>
+  <text x="42" y="293" font-size="24" fill="#277862">先尝一尝，再少量加</text>
+  <circle cx="389" cy="285" r="15" fill="#277862"/>
+  <path d="m382 285 5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="325" width="400" height="56" rx="12" fill="#fafcfb" stroke="#dce6df"/>
+  <text x="42" y="361" font-size="24" fill="#63776e">多加酱油来提味</text>
+  <text x="24" y="424" font-size="22" fill="#536d60">酱油也含盐，调味先尝一尝。</text>
+ </g>
+</svg>

@@ -1,0 +1,121 @@
+@import url('./design-preview/patient-mine-member/reports.css');
+@import url('./design-preview/patient-mine-member/archive.css');
+@import url('./design-preview/patient-mine-member/assessment.css?v=20261126-mine');
+@import url('./design-preview/patient-mine-member/constitution-archive.css?v=20261126-mine');
+
+.patient-member-pages {
+  --ink: var(--van-text-color);
+  --muted: #5271a0;
+  --canvas: #f3f9ff;
+  --paper: #fff;
+  --wash: #edf6ff;
+  --line: #d8e8f8;
+  --fine-line: #e6f0fa;
+  min-width: 0;
+  color: var(--ink);
+  line-height: var(--van-line-height-md);
+}
+
+.patient-member-pages .stack {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+
+.patient-member-pages .card {
+  --van-cell-horizontal-padding: 0;
+  --van-border-color: var(--fine-line);
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+}
+
+.patient-member-pages .section-title {
+  margin: 0 0 10px;
+  font-size: var(--van-font-size-lg);
+  line-height: var(--van-line-height-lg);
+}
+
+.patient-member-pages .muted,
+.patient-member-pages .van-cell__value,
+.patient-member-pages .assess-version-name small { color: var(--muted); }
+
+.patient-member-pages .field-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.patient-member-pages :is(.van-cell__title,.van-cell__value,.van-field__label) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.patient-member-pages .van-radio-group--horizontal { flex-wrap: wrap; }
+.patient-member-pages .van-radio { min-height: 44px; }
+.patient-member-pages .card > .van-cell:last-child::after { display: none; }
+
+.patient-member-pages .action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.patient-member-pages .action-row > .van-button { min-width: 0; flex: 1 1 auto; }
+.patient-member-pages .report-save-actions { display: grid; }
+.patient-member-pages .assess-actions > .van-button { flex-basis: 136px; }
+.patient-member-pages .report-file { border-color: var(--line); }
+.patient-member-pages .report-error,
+.patient-member-pages .archive-error { color: var(--van-danger-color); }
+.patient-member-pages .archive-error { border-left-color: currentColor; }
+.patient-member-pages .archive-question { margin-inline: 0; border-color: var(--fine-line); }
+.patient-member-pages .archive-options button {
+  min-height: 44px;
+  border-color: var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: var(--van-font-size-sm);
+}
+
+.patient-member-pages .archive-options button[aria-pressed="true"] {
+  border-color: var(--van-primary-color);
+  background: var(--van-primary-color);
+  color: #fff;
+}
+
+.patient-member-pages .constitution-photo-preview {
+  width: min(100%, 480px);
+  left: 50%;
+  translate: -50% 0;
+}
+
+.patient-member-pages .ca-sheet .field-stack > label {
+  display: grid;
+  gap: 6px;
+}
+
+.patient-member-pages .ca-sheet .field-stack :is(input:not([type=file]),select) {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+
+.patient-member-pages .status-pill {
+  display: inline-flex;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--wash);
+  color: var(--muted);
+  font-size: var(--van-font-size-sm);
+}
+
+.patient-member-pages .assess-lead-heading > .van-icon,
+.patient-member-pages .assess-table-scroll thead { background: var(--wash); }
+.patient-member-pages .assess-table-scroll :is(th,td) { border-color: var(--fine-line); }

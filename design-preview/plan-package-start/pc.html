@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>健管方案</title>
+  <link rel="stylesheet" href="./styles.css?v=care-1">
+</head>
+<body data-surface="pc">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">华</span>华溯健康</div>
+      <button class="button subtle" id="template-toggle" type="button" aria-controls="stage">标准方案配置</button>
+    </div>
+  </header>
+  <main class="workspace">
+    <div class="page-heading"><h1>健管方案</h1></div>
+    <div class="layout">
+      <nav class="steps" aria-label="办理进度" id="steps"></nav>
+      <section class="stage" aria-labelledby="stage-title" id="stage"></section>
+      <aside class="summary" aria-label="本期概览" id="overview" aria-live="polite"></aside>
+    </div>
+  </main>
+  <script type="module" src="./app.mjs?v=care-1"></script>
+</body>
+</html>

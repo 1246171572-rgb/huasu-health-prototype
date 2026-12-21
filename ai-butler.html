@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0083E6">
+<title>AI健康管家</title>
+<link rel="stylesheet" href="ai-butler.css?v=demo1">
+</head>
+<body class="ab-body">
+<header class="ab-header">
+  <button class="ab-back" id="backBtn" type="button">返回</button>
+  <div><h1>AI健康管家</h1><p id="statusText">在线，随时为您服务</p></div>
+</header>
+<main class="ab-chat" id="chat"></main>
+<section class="ab-report" id="reportView" hidden>
+  <div class="ab-card">
+    <h2>健康评估报告</h2>
+    <p class="ab-muted">演示数据 · 非正式报告</p>
+    <div style="margin-top:16px">
+      <div class="ab-score">82<span style="font-size:18px;font-weight:400;color:#6b7280"> / 100</span></div>
+      <p class="ab-muted">整体状态：良好，有 2 项需要关注</p>
+    </div>
+    <h3>分项情况</h3>
+    <div class="ab-kv"><span>血压管理</span><strong>需要关注</strong></div>
+    <div class="ab-kv"><span>血糖管理</span><strong>良好</strong></div>
+    <div class="ab-kv"><span>睡眠质量</span><strong>需要关注</strong></div>
+    <div class="ab-kv"><span>运动情况</span><strong>一般</strong></div>
+    <div class="ab-kv"><span>用药依从</span><strong>良好</strong></div>
+    <h3>建议关注</h3>
+    <p>近两周血压偏高，建议每天早晚各量一次并记下来；睡眠偏浅，可以固定时间上床、睡前少看手机。</p>
+    <h3>下一步</h3>
+    <p>可以把最近的体检报告传上来，健康管家帮您一起看；也可以找真人健康管理师再确认一次。</p>
+    <p class="ab-notice">本页为原型演示数据，不作为医疗诊断或治疗依据；涉及医学判断请咨询正规医疗机构真人医生。</p>
+    <button class="ab-primary" type="button" id="reportBackBtn">返回对话</button>
+  </div>
+</section>
+
+<div class="ab-chips" id="chips">
+  <button type="button" data-say="我最近总觉得头晕">我最近总觉得头晕</button>
+  <button type="button" data-say="我想建个健康档案">我想建个健康档案</button>
+  <button type="button" data-say="上次说到哪了">上次说到哪了</button>
+  <button type="button" data-say="帮我看看体检报告怎么上传">体检报告怎么上传</button>
+</div>
+<form class="ab-composer" id="composer">
+  <textarea id="input" rows="1" maxlength="500" placeholder="点这里说话，也可以直接打字"></textarea>
+  <button type="submit" id="sendBtn">发送</button>
+</form>
+<script type="module" src="ai-butler.mjs?v=demo1"></script>
+</body>
+</html>

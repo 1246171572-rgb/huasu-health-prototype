@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-labelledby="title desc">
+ <title id="title">陪诊 · 真人医生</title><desc id="desc">长者与院方医生的插画，展示联系医生和预约陪诊两种入口，不代表医生已接手。</desc>
+ <rect width="640" height="300" rx="26" fill="#f2f7fd"/>
+ <circle cx="531" cy="87" r="101" fill="#e3f1ff"/>
+ <path d="M0 254Q170 209 330 256T640 240V300H0Z" fill="#d5eaff"/>
+ <g fill="#fff" stroke="#bbddfa" stroke-width="2"><path d="M460 112h113v142H460z"/><path d="M440 147h41v107h-41zM573 147h40v107h-40z"/></g>
+ <rect x="502" y="128" width="29" height="29" rx="6" fill="#0083e6"/>
+ <path d="M516.5 134v17M508 142.5h17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ <g fill="#cde8fa"><rect x="478" y="174" width="22" height="20" rx="3"/><rect x="533" y="174" width="22" height="20" rx="3"/><rect x="478" y="208" width="22" height="20" rx="3"/><rect x="533" y="208" width="22" height="20" rx="3"/></g>
+ <path d="M506 254v-38q11-14 22 0v38" fill="#87d5f6"/>
+ <text x="32" y="69" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="38" font-weight="600" fill="#20417d">陪诊 · 真人医生</text>
+ <g>
+  <path d="M254 252 242 290M280 250l11 40" fill="none" stroke="#476b99" stroke-width="17" stroke-linecap="round"/>
+  <path d="m234 284 14 2m34 1 18 1" fill="none" stroke="#20417d" stroke-width="11" stroke-linecap="round"/>
+  <path d="M238 193q0-23 28-23t30 23l5 61h-69z" fill="#e5ad7f"/>
+  <path d="m237 195-13 40m70-39 18 21" fill="none" stroke="#e5ad7f" stroke-width="15" stroke-linecap="round"/>
+  <path d="m224 236-4 17m92-35 15-11" fill="none" stroke="#eac5a5" stroke-width="11" stroke-linecap="round"/>
+  <path d="m219 251-4 42" stroke="#657996" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="267" cy="145" rx="25" ry="29" fill="#eac5a5"/>
+  <path d="M243 145q-8-34 24-35 31-1 26 34l-11-12-12 3-14-6z" fill="#d6e1ee"/>
+  <path d="M253 143h11m7 0h11m-18 0h7" stroke="#657996" stroke-width="2.5" fill="none"/><circle cx="258" cy="145" r="7" stroke="#657996" stroke-width="2" fill="none"/><circle cx="276" cy="145" r="7" stroke="#657996" stroke-width="2" fill="none"/>
+  <path d="m263 159 7 1" stroke="#a46d5b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m346 249-6 41m30-41 13 41" fill="none" stroke="#20417d" stroke-width="18" stroke-linecap="round"/>
+  <path d="m333 289 16 1m27-1h18" fill="none" stroke="#20417d" stroke-width="11" stroke-linecap="round"/>
+  <path d="M329 178q15-18 31-16 22 1 30 20l5 69h-74z" fill="#ffffff" stroke="#bbddfa" stroke-width="2"/>
+  <path d="m330 185-15 23m73-23 15 29" fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round"/>
+  <path d="m315 208-10 11m98-5 2 21" fill="none" stroke="#eac5a5" stroke-width="11" stroke-linecap="round"/>
+  <rect x="394" y="224" width="33" height="40" rx="5" fill="#fff" stroke="#bbddfa" stroke-width="2" transform="rotate(-8 394 224)"/>
+  <ellipse cx="357" cy="134" rx="24" ry="29" fill="#eac5a5"/>
+  <path d="M333 138q-7-38 24-38 33 0 28 39l-10-15q-20 7-30-4z" fill="#20417d"/>
+  <path d="m350 149 9 1" stroke="#a46d5b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="m349 166 9 15 10-15" fill="#f2f7fd"/>
+  <path d="M343 176v20q0 13 13 13t13-13v-20m-13 33v13q0 10 12 10" fill="none" stroke="#0083e6" stroke-width="4"/><circle cx="373" cy="231" r="6" fill="#0083e6"/>
+ </g>
+ <g fill="#87d5f6"><path d="M48 262v-49q22 7 14 24-5 11-14 12"/><path d="M48 245q-27-3-20-23 22 1 20 23"/><path d="M602 263v-48q-22 7-14 24 5 11 14 12"/></g>
+</svg>

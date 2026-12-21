@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>上传检查报告</title>
+<link rel="stylesheet" href="ai-butler.css?v=demo1">
+</head>
+<body class="ab-body">
+<header class="ab-header">
+  <button class="ab-back" type="button" onclick="location.href='ai-butler.html'">返回管家</button>
+  <div><h1>上传检查报告</h1><p class="ab-muted">拍照或从相册选一张照片</p></div>
+</header>
+<main class="ab-chat" style="overflow-y:auto">
+  <section class="ab-card">
+    <h2>把报告拍下来</h2>
+    <p class="ab-muted">手机端先支持照片。拍清楚一点，字要能看清。</p>
+    <label style="display:block;margin-top:18px">
+      <input id="file" type="file" accept="image/*" capture="environment" style="display:none">
+      <span class="ab-primary" style="display:block;text-align:center">选择照片或拍照</span>
+    </label>
+    <div id="preview" style="margin-top:16px"></div>
+    <p class="ab-muted" id="hint" style="margin-top:10px"></p>
+    <button class="ab-primary" type="button" id="saveBtn" hidden>保存这张报告</button>
+    <p class="ab-notice">演示版只保存在这台设备的浏览器里，不会上传到服务器。</p>
+  </section>
+</main>
+<script type="module">
+const KEY = 'huasuo-ai-butler-reports-v1';
+const fileInput = document.getElementById('file');
+const preview = document.getElementById('preview');
+const hint = document.getElementById('hint');
+const saveBtn = document.getElementById('saveBtn');
+let current = null;
+
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { hint.textContent = '请选择一张照片。'; return; }
+  if (file.size > 8 * 1024 * 1024) { hint.textContent = '照片有点大，请换一张小一点的。'; return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    current = {name: file.name, dataUrl: reader.result, at: new Date().toLocaleString('zh-CN')};
+    preview.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = current.dataUrl;
+    img.alt = '报告照片预览';
+    img.style.cssText = 'width:100%;border-radius:14px;border:1px solid #e5e7eb';
+    preview.append(img);
+    hint.textContent = '照片已选好，确认清楚就保存。';
+    saveBtn.hidden = false;
+  };
+  reader.readAsDataURL(file);
+});
+
+saveBtn.addEventListener('click', () => {
+  if (!current) return;
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { list = []; }
+  list.push(current);
+  localStorage.setItem(KEY, JSON.stringify(list));
+  hint.textContent = '已保存到本机。';
+  saveBtn.hidden = true;
+  setTimeout(() => { location.href = 'ai-butler.html'; }, 700);
+});
+</script>
+</body>
+</html>

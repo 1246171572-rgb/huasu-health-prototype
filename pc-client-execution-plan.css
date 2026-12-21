@@ -1,0 +1,52 @@
+/* Layout only. Tables, inputs, buttons, badges and dialogs use the shared PC UI. */
+body[data-app=pc] .cep-plan-summary{padding:12px 16px;border-bottom:1px solid var(--ui-line)}
+body[data-app=pc] .cep-plan-summary>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px}
+body[data-app=pc] .cep-plan-summary>.pc-list-context{margin:8px 0 0;white-space:normal}
+body[data-app=pc] .cep-table th:is(:first-child,:nth-child(3),:nth-child(6)){width:88px}
+body[data-app=pc] .cep-table th:nth-child(2){width:120px}
+body[data-app=pc] .cep-table th:is(:nth-child(4),:nth-child(5)){white-space:normal}
+body[data-app=pc] .cep-table th:nth-child(7){width:120px}
+body[data-app=pc] .cep-table th:last-child{width:68px}
+body[data-app=pc] .cep-table :is(th,td):is(:nth-child(-n+3),:nth-child(n+6)){text-align:center}
+body[data-app=pc] .cep-table td:nth-child(4) .text-button{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+body[data-app=pc] .modal:has([data-execution-plan-config]){width:min(1180px,calc(100vw - 48px));max-width:1180px}
+body[data-app=pc] .cep-config-scroll{overflow:auto;margin-top:16px;max-height:44vh}
+body[data-app=pc] .cep-config-scroll table{min-width:1060px}
+body[data-app=pc] .cep-config-scroll :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:90px}
+body[data-app=pc] .cep-config-scroll th:nth-child(2){width:180px}
+body[data-app=pc] .cep-config-scroll th:nth-child(3),body[data-app=pc] .cep-config-scroll th:nth-child(4){width:240px}
+body[data-app=pc] .cep-config-note{font-size:12px;color:var(--ui-secondary);margin-top:12px}
+body[data-app=pc] .pc-client-workspace table.cep-table th{min-width:0}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table th:first-child{width:64px;min-width:64px}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table th:nth-child(2){width:190px;min-width:190px}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table th{min-width:0}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table th:nth-child(3){width:110px}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table th:nth-child(4){width:120px}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table th:nth-child(5){width:180px}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table th:nth-child(7){width:100px}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table th:nth-child(8){width:96px;text-align:right}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table td:nth-child(8){text-align:right;font-variant-numeric:tabular-nums}
+body[data-app=pc] .pc-client-workspace .pc-client-checkins-table th[data-ui-operation]{width:180px;min-width:180px}
+body[data-app=pc] .modal:has(.pc-checkin-details){width:min(960px,calc(100vw - 48px));max-width:960px}
+body[data-app=pc] .pc-checkin-details>.pc-detail-table{margin-bottom:16px}
+body[data-app=pc] .pc-checkin-details>.pc-detail-table th{width:140px}
+body[data-app=pc] .pc-client-workspace .pc-client-point-ledger th{min-width:0}
+body[data-app=pc] .pc-client-point-ledger th:first-child{width:64px}
+body[data-app=pc] .pc-client-point-ledger th:nth-child(2){width:172px}
+body[data-app=pc] .pc-client-point-ledger th:nth-child(3){width:90px}
+body[data-app=pc] .pc-client-point-ledger th:nth-child(4),body[data-app=pc] .pc-client-point-ledger th:nth-child(5){width:104px}
+body[data-app=pc] .pc-client-point-ledger th:nth-child(7){width:96px}
+body[data-app=pc] .pc-client-point-ledger th:nth-child(8){width:112px}
+body[data-app=pc] .pc-client-point-ledger :is(th,td):nth-child(7),body[data-app=pc] .pc-client-point-ledger :is(th,td):nth-child(8){text-align:right;font-variant-numeric:tabular-nums}
+body[data-app=pc] .pc-client-point-ledger th[data-ui-operation]{width:120px;min-width:120px}
+body[data-app=pc] .modal:has(.pc-client-point-ledger),body[data-app=pc] .modal:has(.pc-point-ledger-detail){width:min(1120px,calc(100vw - 48px));max-width:1120px}
+body[data-app=pc] .pc-point-ledger-detail .pc-detail-table th{width:160px}
+body[data-app=pc] .modal:has(.cep-detail-content) .pc-detail-table th{width:140px}
+body[data-app=pc] .pc-client-workspace .pc-client-report-list th:first-child{width:64px;min-width:64px}
+body[data-app=pc] .pc-client-workspace .pc-client-report-list th:nth-child(3){width:160px;min-width:160px}
+body[data-app=pc] .pc-client-workspace .pc-client-report-list th:nth-child(4){width:172px;min-width:172px}
+body[data-app=pc] .pc-client-workspace .pc-client-followup-table th:first-child{width:64px;min-width:64px}
+body[data-app=pc] .pc-client-workspace .pc-client-followup-table th:nth-child(2){width:92px;min-width:92px}
+body[data-app=pc] .pc-client-workspace .pc-client-followup-table th:nth-child(4){width:172px}
+body[data-app=pc] .pc-client-workspace .pc-client-followup-table th:nth-child(6){width:100px}
+body[data-app=pc] .modal:has([data-ui-list^=client-followup-history-]){width:min(960px,calc(100vw - 48px))}

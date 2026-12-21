@@ -1,0 +1,133 @@
+{
+  "role": "林\n林管理员\n\n管理员",
+  "menus": [
+    {
+      "label": "工作台",
+      "children": []
+    },
+    {
+      "label": "客户档案",
+      "children": []
+    },
+    {
+      "label": "病种管理",
+      "children": []
+    },
+    {
+      "label": "报告与基线",
+      "children": []
+    },
+    {
+      "label": "跟踪随访",
+      "children": []
+    },
+    {
+      "label": "评估管理",
+      "children": []
+    },
+    {
+      "label": "健管方案",
+      "children": []
+    },
+    {
+      "label": "健管档案配置",
+      "children": [
+        {
+          "label": "分类表单库",
+          "route": "#archive-config/forms"
+        },
+        {
+          "label": "标准模板",
+          "route": "#archive-config/templates"
+        }
+      ]
+    },
+    {
+      "label": "商城管理",
+      "children": [
+        {
+          "label": "订单列表",
+          "route": "#commerce/orders"
+        },
+        {
+          "label": "单品管理",
+          "route": "#commerce/products"
+        },
+        {
+          "label": "套餐管理",
+          "route": "#commerce/packages"
+        },
+        {
+          "label": "商品类型",
+          "route": "#commerce/categories"
+        },
+        {
+          "label": "库存",
+          "route": "#commerce/inventory"
+        },
+        {
+          "label": "售后列表",
+          "route": "#commerce/aftersales"
+        }
+      ]
+    },
+    {
+      "label": "门店管理",
+      "children": [
+        {
+          "label": "A门店",
+          "route": "#stores/store-a/appointments"
+        },
+        {
+          "label": "B门店",
+          "route": "#stores/store-b/appointments"
+        },
+        {
+          "label": "C门店",
+          "route": "#stores/store-c/appointments"
+        },
+        {
+          "label": "D门店",
+          "route": "#stores/store-d/appointments"
+        }
+      ]
+    },
+    {
+      "label": "系统配置",
+      "children": [
+        {
+          "label": "角色配置",
+          "route": "#system/roles"
+        },
+        {
+          "label": "账号配置",
+          "route": "#system/accounts"
+        },
+        {
+          "label": "可穿戴设备配置",
+          "route": "#system/devices"
+        },
+        {
+          "label": "AI智能体配置",
+          "route": "#system/agents"
+        },
+        {
+          "label": "知识库管理",
+          "route": "#system/knowledge"
+        },
+        {
+          "label": "工作规则",
+          "route": "#system/rules"
+        },
+        {
+          "label": "字段字典",
+          "route": "#system/dictionary"
+        },
+        {
+          "label": "综合评分规则",
+          "route": "#system/design"
+        }
+      ]
+    }
+  ]
+}

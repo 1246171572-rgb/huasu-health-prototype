@@ -1,0 +1,17 @@
+/* A compact row after the existing image, away from its points balance. */
+.pp-reward-feedback-root{position:relative;display:flex;align-items:center;justify-content:center;min-height:40px;margin-top:6px;isolation:isolate;pointer-events:none}
+.pp-reward-feedback-status{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;color:var(--van-primary-color,#277862);font-family:inherit;font-size:var(--van-font-size-lg,18px);font-weight:600;line-height:1.5}
+.pp-reward-feedback-status>.van-icon{font-size:20px}
+.pp-reward-feedback-coins{position:absolute;inset:0;z-index:1;pointer-events:none}
+.pp-reward-feedback-coin{position:absolute;left:50%;top:3px;display:block;width:24px;height:24px;margin-left:-12px;color:#b97816;opacity:0;font-size:24px;line-height:1;animation:pp-reward-feedback-rise 720ms ease-out 1 both}
+.pp-reward-feedback-coin>.van-icon{display:block}
+@keyframes pp-reward-feedback-rise{
+ 0%{opacity:0;transform:translate(0,5px) rotate(0deg) scale(.75)}
+ 18%{opacity:1}
+ 70%{opacity:1}
+ 100%{opacity:0;transform:translate(var(--pp-reward-feedback-x),-64px) rotate(var(--pp-reward-feedback-turn)) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .pp-reward-feedback-coins{display:none}
+ .pp-reward-feedback-coin{animation:none}
+}

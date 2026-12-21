@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8">
+ <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#0083E6">
+ <title>华溯健康</title>
+ <link rel="stylesheet" href="patient-20261027/vendor/vant.css">
+ <link rel="stylesheet" href="mobile-theme.css">
+ <link rel="stylesheet" href="personal-plan-prototype.css?v=20261028-plan2">
+ <link rel="stylesheet" href="patient-preview.css?v=hospital-20261103-20261030-robot-reports">
+ <link rel="stylesheet" href="patient-preview-home-mine.css?v=20261030-card-visual">
+ <link rel="stylesheet" href="patient-preview-care.css?v=20261126-checkin-calendar">
+ <link rel="stylesheet" href="patient-preview-shop.css?v=20261105-shop-routing4">
+ <link rel="stylesheet" href="patient-preview-health-overview.css?v=20261126-score-gauge">
+ <link rel="stylesheet" href="patient-preview-progress-share.css?v=20261107-display-fill">
+ <link rel="stylesheet" href="patient-preview-senior.css?v=20261101-senior">
+ <link rel="stylesheet" href="patient-preview-indicator-help.css?v=20261101-senior">
+ <link rel="stylesheet" href="patient-preview-reward-feedback.css?v=20261101-senior">
+ <link rel="stylesheet" href="patient-preview-intake.css?v=20261130-baseline-entry">
+ <link rel="stylesheet" href="patient-preview-service-team.css?v=20261101-visible2">
+ <link rel="stylesheet" href="patient-preview-phase-summary.css?v=20261101-visible">
+ <link rel="stylesheet" href="patient-preview-plan-guide.css?v=20261101-visible">
+ <link rel="stylesheet" href="patient-service-experience.css?v=20261201-monthly-reviews2">
+<link rel="stylesheet" href="service-completion.css?v=20261107-display-fill"><link rel="stylesheet" href="report-integration.css?v=20261103-report-final"><link rel="stylesheet" href="patient-preview-primary.css?v=20261105-shop-routing4"><link rel="stylesheet" href="patient-preview-wenkang.css?v=20261105-ui2"><link rel="stylesheet" href="patient-preview-checkin.css?v=20261105-lottery-dual"><link rel="stylesheet" href="patient-preview-nurture.css?v=20261107-display-fill"><link rel="stylesheet" href="patient-health-questionnaire.css?v=20261105-q20"><link rel="stylesheet" href="patient-approved-blue-l1.css?v=20261126-unified"><link rel="stylesheet" href="patient-shop-purchase.css?v=20261126-shop-consistent"/>
+ <link rel="stylesheet" href="patient-approved-blue-details.css?v=20261126-unified">
+ <link rel="stylesheet" href="patient-full-case.css?v=20261107-independent-plans3">
+ <link rel="stylesheet" href="patient-plan-schedules.css?v=20261111-module-layout">
+ <link rel="stylesheet" href="patient-management-intro.css?v=20261110-standard1">
+ <link rel="stylesheet" href="patient-checkin-lottery.css?v=20261111-lottery-entry2">
+ <link rel="stylesheet" href="patient-human-chat.css?v=20261201-human-page">
+ <link rel="stylesheet" href="patient-accompany-wecom.css?v=20261130-accompany-wecom">
+ <link rel="stylesheet" href="patient-accompany-booking.css?v=20261201-accompany-step-order">
+ <link rel="stylesheet" href="patient-wenkang-chat.css?v=20261117">
+ <link rel="stylesheet" href="patient-module-chat.css?v=20261118-history">
+ <link rel="stylesheet" href="patient-scene-shell.css?v=20261202-device-return">
+ <link rel="stylesheet" href="patient-wenkang-home.css?v=20261201-guidance-scroll">
+ <link rel="stylesheet" href="patient-care-home.css?v=20261201-plan-arrow">
+ <link rel="stylesheet" href="patient-care-progress.css?v=20261201-execution-rating2">
+ <link rel="stylesheet" href="patient-care-pages.css?v=20261201-plan-white-cards">
+ <link rel="stylesheet" href="patient-checkin-scene.css?v=20261201-flat-rewards">
+ <link rel="stylesheet" href="patient-shop-scene.css?v=20261201-catalog-clean2">
+ <link rel="stylesheet" href="patient-mine-scene.css?v=20261202-ring-shortcut">
+ <link rel="stylesheet" href="patient-member.css?v=20261126-mine">
+ <link rel="stylesheet" href="patient-auth-states.css?v=20261127-register-form">
+ <link rel="stylesheet" href="patient-module-chat-home.css?v=20261201-chat-menu">
+ <link rel="stylesheet" href="patient-paper-report.css?v=20261201-paper-report">
+</head>
+<body data-app="patient" data-renderer="vue" data-prototype-version="20261030">
+ <main id="app"><div style="padding:25vh 20px;text-align:center">华溯健康</div></main>
+ <script src="patient-20261027/vendor/vue.global.prod.mjs"></script>
+ <script src="patient-20261027/vendor/vant.min.mjs"></script>
+ <script type="module">import {browserIntakeMode} from "./intake-browser-mode.mjs";await import(browserIntakeMode()?"./patient-preview.mjs?v=20261201-report-entry":"./patient.app.mjs?v=20261119-bundle4");</script>
+<script>
+(function(){
+  try{
+    if(new URLSearchParams(location.search).get('from')!=='home') return;
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label','返回演示入口');b.title='返回';
+    b.style.cssText='position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:2147483000;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(35,60,53,.78);color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.22);cursor:pointer;-webkit-tap-highlight-color:transparent;';
+    b.textContent='←';
+    b.addEventListener('click',function(){ var sc=new URLSearchParams(location.search).get('sharecode'); location.href='index.html'+(sc?'?sharecode='+encodeURIComponent(sc):''); });
+    document.body.appendChild(b);
+  }catch(e){}
+})();
+</script>
+<script type="module">import {browserIntakeMode} from "./intake-browser-mode.mjs";if(!browserIntakeMode())await import("./ai-butler-entry.mjs?v=demo3");</script>
+</body>
+</html>

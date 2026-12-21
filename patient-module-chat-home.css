@@ -1,0 +1,34 @@
+/* The four module chats share the Wenkang presentation and mobile theme. */
+.mc-surface{background:linear-gradient(180deg,#cce8fa,#eef6fd 240px);color:#10265f}
+.mc-surface :is(.mi-content,.ck-content,.sh-content,.ps-content){padding:12px var(--patient-gutter) 0}
+.mc-surface :is(.mi-chat,.ck-chat,.sh-chat,.ps-dialogue){min-height:0;padding:0}
+.mc-home{display:flex;flex-direction:column;gap:8px;min-width:0;margin-bottom:16px}
+.mc-home .mc-outreach.van-button{height:auto;margin:0;white-space:normal}
+.mc-outreach .van-button__content{width:100%;justify-content:flex-start}
+.mc-outreach .van-button__text{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.mc-outreach .wk-outreach-meta{flex-wrap:wrap}
+.mc-outreach .wk-outreach-copy small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mc-identity{text-align:center;padding-top:0}
+.mc-portrait{display:block;width:72px;height:84px;margin:0 auto 8px;overflow:hidden;clip-path:polygon(50% 0,98% 24%,98% 76%,50% 100%,2% 76%,2% 24%);background:linear-gradient(145deg,#e6f5ff,#a6d5fa)}
+.mc-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.35);transform-origin:50% 0}
+.mc-surface .mc-identity h2{margin:0;font-size:var(--patient-title);line-height:1.4;color:#071b51}
+.mc-surface .mc-identity p{margin:6px 0 0;font-size:var(--patient-text-assist);line-height:var(--patient-assist-line-height);color:#456292}
+.mc-surface .mc-opening p{margin:0;font-size:var(--van-font-size-lg);line-height:var(--van-line-height-lg);color:#10265f}
+.mc-questions .van-button{height:auto;min-height:var(--patient-target);padding:10px 14px;border:1px solid #ffffffed;white-space:normal;font-size:var(--patient-text-body);line-height:var(--patient-body-line-height)}
+.mc-questions .van-button__text{text-align:left;overflow-wrap:anywhere}
+.mc-surface :is(.mi-dock,.ck-dock,.sh-dock,.ps-dock){padding:0 var(--patient-gutter) 12px;background:transparent}
+.mc-surface .ck-dock .van-field{margin-right:0}
+.mc-surface .mc-shortcuts{margin-bottom:8px}
+.mc-shortcuts .wk-shortcut-rail{padding:4px 2px}
+.mc-shortcuts .van-button{margin:0;white-space:nowrap}
+.mc-return.van-button{align-self:flex-start;height:auto;min-height:var(--patient-target);margin:0 0 8px;padding:6px 12px;border-radius:24px;background:#ffffff80;border-color:#fff;color:#5271a0;font-size:var(--patient-text-assist)}
+.mc-return-bar{flex:none;padding:8px var(--patient-gutter) 0}
+.mc-return-bar .mc-return.van-button{margin-bottom:0}
+@media(max-height:880px){.mc-portrait{width:56px;height:64px}}
+
+.module-home-header{gap:8px}
+.module-home-tools{display:flex;align-items:center;flex:none;background:#ffffff99;border:1px solid #fff;border-radius:24px}
+.module-home-tools>.van-button,.module-home-tools .van-popover__wrapper>.van-button{width:var(--patient-target);height:var(--patient-target);min-height:var(--patient-target);padding:0;border:0;background:transparent;color:#10265f;font-size:22px}
+.module-home-tools .module-home-contact.van-button{width:auto;min-width:0;padding:0 10px;font-size:var(--patient-text-assist);white-space:nowrap}
+.module-home-tools .van-popover__wrapper{display:flex}
+@media(max-width:360px){.module-home-header :is(.ck-avatar-entry,.mi-avatar-entry,.sh-avatar-entry,.care-account){width:52px;min-width:52px}.module-home-tools .module-home-contact.van-button{padding-inline:6px}}

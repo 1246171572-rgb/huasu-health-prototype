@@ -1,0 +1,8 @@
+/* Shared presentation of schema requirements in PC configuration and record views. */
+.pc-field-requirement{display:grid;gap:4px;margin-top:7px;font-weight:400;line-height:18px;white-space:normal;overflow-wrap:anywhere}
+.pc-field-requirement>.pc-requirement-status{display:inline-block;justify-self:start;padding:1px 6px;border:1px solid var(--ui-line,#e4e7ed);border-radius:3px;background:var(--ui-bg,#f5f7fa);font-size:12px;font-weight:400;line-height:18px;color:var(--ui-muted,#909399)}
+.pc-field-requirement[data-requirement-kind=archive_profile]>.pc-requirement-status,.pc-field-requirement[data-requirement-kind=template_matching]>.pc-requirement-status,.pc-field-requirement[data-requirement-kind=blood_pressure_record]>.pc-requirement-status,.pc-field-requirement[data-requirement-kind=blood_pressure_comparison]>.pc-requirement-status{color:var(--ui-primary,#277862);background:var(--ui-hover,#f0f7f3);border-color:var(--ui-line,#e4e7ed)}
+.pc-field-requirement>.pc-requirement-condition,.arc-plan-preview .pc-requirement-condition,.pc-client-archive .pc-requirement-condition{display:block;color:var(--ui-secondary,#606266);font-size:12px!important;line-height:18px!important;font-weight:400;white-space:normal}
+.pc-client-archive p.pc-requirement-condition,.arc-plan-preview p.pc-requirement-condition{margin:0 0 8px;overflow-wrap:anywhere}
+.pca-system-record{display:grid;gap:4px}.pca-system-record>small{font-size:12px;color:var(--ui-muted,#909399)}
+@media print{.pc-field-requirement>.pc-requirement-status{background:none;border-color:#d8e0e9;color:inherit}}

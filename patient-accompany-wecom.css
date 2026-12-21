@@ -1,0 +1,19 @@
+.accompany-wecom.van-popup{display:flex;flex-direction:column;top:0;right:auto;left:50%;transform:translateX(-50%);width:min(100vw,480px);height:100dvh;max-height:none;background:#ededed;color:#202020;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.accompany-wecom-header{display:flex;align-items:center;gap:8px;flex:none;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #ddd;background:#ededed}
+.accompany-wecom-header .van-button{flex:none;width:44px;height:44px;padding:0;border:0;background:transparent;font-size:24px;color:#202020}
+.accompany-wecom-header>div{flex:1;min-width:0}
+.accompany-wecom-header h1{margin:0;font-size:20px;font-weight:600;line-height:1.4}
+.accompany-wecom-header p{margin:2px 0 0;font-size:16px;line-height:1.4;color:#53718e}
+.accompany-wecom-menu{flex:none;padding:0 6px;font-size:26px;letter-spacing:2px}
+.accompany-wecom-messages{flex:1;min-height:0;overflow:auto;padding:24px 14px;overscroll-behavior:contain}
+.accompany-wecom-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px}
+.accompany-wecom-avatar{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:7px;background:#e1d6c7;color:#695039;font-size:20px}
+.accompany-wecom-avatar.is-manager{background:#cbdff0;color:#325d80}
+.accompany-wecom-row>div{min-width:0;max-width:calc(100% - 62px)}
+.accompany-wecom-row small{display:block;margin:0 0 5px;color:#777;font-size:16px;line-height:1.3}
+.accompany-wecom-row p{position:relative;margin:0;padding:11px 13px;border:1px solid #e5e5e5;border-radius:7px;background:#fff;font-size:18px;line-height:1.6;overflow-wrap:anywhere}
+.accompany-wecom-row.is-patient{justify-content:flex-end}
+.accompany-wecom-row.is-patient p{max-width:calc(100% - 62px);border-color:#95ec69;background:#95ec69}
+.accompany-wecom-compose{display:flex;align-items:center;gap:12px;flex:none;padding:10px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid #ddd;background:#f7f7f7}
+.accompany-wecom-compose>.van-icon{flex:none;font-size:28px}
+.accompany-wecom-input{flex:1;height:40px;min-width:0;border-radius:5px;background:#fff}

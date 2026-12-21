@@ -1,0 +1,97 @@
+/* 移动端统一组件令牌 · ui-tokens v1
+ * 语义层。全部取自 mobile-theme.css 与《AI健康管理平台统一UI设计规范》11.5、晴蓝×杏橙定稿。
+ * 不在此新增色值与字号；新场景先查是否已有令牌可复用。
+ * 命名对齐 uni-app / CSS 自定义属性惯例，组件与页面一律引用语义名，不直接写色值数字。
+ */
+
+:root {
+  /* —— 品牌与强调 —— */
+  --ui-color-primary: #277862;
+  --ui-color-primary-dark: #1f6450;
+  --ui-color-primary-light: #f0f7f3;
+
+  /* —— 患者端一级页与详情页配色（晴蓝×杏橙，2026-11-05 定稿）—— */
+  --ui-color-brand-blue: #0083E6;
+  --ui-color-brand-navy: #20417D;
+  --ui-color-brand-blue-bg: #F2F7FD;
+  --ui-color-brand-apricot: #F6B56B;
+  --ui-color-brand-sky: #87D5F6;
+
+  /* —— 文字 —— */
+  --ui-text-primary: #233c35;
+  --ui-text-secondary: #60716c;
+  --ui-text-tertiary: #71817b;
+  --ui-text-inverse: #ffffff;
+
+  /* —— 背景与描边 —— */
+  --ui-bg-page: #f4f7f5;
+  --ui-bg-card: #ffffff;
+  --ui-bg-muted: #f5f7fa;
+  --ui-border-color: #e2eae6;
+  --ui-border-color-strong: #cbd8d2;
+
+  /* —— 状态语义（与 PC 五色定义同源，颜色只作辅助）—— */
+  --ui-color-success: #277862;
+  --ui-color-warning: #e6a23c;
+  --ui-color-danger: #f56c6c;
+  --ui-color-info: #909399;
+  --ui-color-pending: #409eff;
+  --ui-color-audit: #7c3aed;
+
+  /* —— 字号：正文 18、辅助不低于 16、标题 20/24 —— */
+  --ui-font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+  --ui-font-size-caption: 16px;   /* 辅助说明、标签、底部导航 */
+  --ui-font-size-body: 18px;      /* 正文、列表、输入 */
+  --ui-font-size-title: 20px;     /* 分区标题 */
+  --ui-font-size-page: 24px;      /* 页面标题 */
+  --ui-line-height-caption: 24px;
+  --ui-line-height-body: 28px;
+  --ui-line-height-title: 30px;
+
+  --ui-font-weight-regular: 400;
+  --ui-font-weight-medium: 500;
+  --ui-font-weight-semibold: 600;
+
+  /* —— 间距：4 的倍数，卡片内边距与页面边距统一 16 —— */
+  --ui-space-xs: 4px;
+  --ui-space-sm: 8px;
+  --ui-space-md: 12px;
+  --ui-space-lg: 16px;
+  --ui-space-xl: 24px;
+  --ui-space-xxl: 32px;
+
+  --ui-page-padding: 16px;
+  --ui-card-padding: 16px;
+  --ui-section-gap: 16px;
+  --ui-item-gap: 12px;
+
+  /* —— 圆角 —— */
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 12px;
+  --ui-radius-lg: 16px;
+  --ui-radius-pill: 999px;
+
+  /* —— 触达：主按钮 52，最小可点 44 —— */
+  --ui-tap-min: 44px;
+  --ui-control-height: 52px;
+  --ui-control-height-sm: 44px;
+
+  /* —— 层级 —— */
+  --ui-z-navbar: 100;
+  --ui-z-tabbar: 100;
+  --ui-z-float: 90;
+  --ui-z-popup: 2000;
+
+  /* —— 动效：遵循系统减少动态效果设置，见 ui-base.css —— */
+  --ui-duration-fast: 160ms;
+  --ui-duration-base: 240ms;
+  --ui-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+}
+
+/* 减少动态效果：系统开启后取消过渡，仅保留状态切换 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ui-duration-fast: 0ms;
+    --ui-duration-base: 0ms;
+  }
+}

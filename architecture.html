@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>系统架构图 · 华溯健康</title>
+  <link rel="stylesheet" href="architecture-navigation.css?v=20261102-final13">
+</head>
+<body>
+  <div class="diagram-shell">
+    <aside class="diagram-sidebar" id="diagram-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h7l2 3h9v10H3z"/><path d="M3 7V4h7l3 3h8v3"/></svg></div>
+        <div><strong>华溯健康</strong><span>业务流程与系统架构</span></div>
+      </div>
+      <nav id="diagram-nav" class="diagram-nav" aria-label="架构与流程图菜单"></nav>
+      <a class="sidebar-footer" href="index.html">← 返回原型入口</a>
+    </aside>
+    <button class="sidebar-shade" type="button" aria-label="关闭菜单" tabindex="-1"></button>
+    <main class="diagram-main">
+      <header class="diagram-header">
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="收起菜单" aria-expanded="true" aria-controls="diagram-sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <h1 id="diagram-title">系统架构图</h1>
+        <a id="open-diagram" class="open-diagram" href="architecture-diagrams/system-architecture.html" target="_blank" rel="noopener" aria-label="在新窗口查看当前图"><span>新窗口查看</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7M21 3 11 13M10 3H3v18h18v-7"/></svg></a>
+      </header>
+      <nav id="five-stage-headings" class="five-stage-headings" aria-label="健康管理五步主流程" hidden>
+        <a href="#intake"><span>01</span><strong>检测建档</strong></a>
+        <a href="#analysis"><span>02</span><strong>综合分析</strong></a>
+        <a href="#plan"><span>03</span><strong>制定方案</strong></a>
+        <a href="#intervention"><span>04</span><strong>干预执行</strong></a>
+        <a href="#followup"><span>05</span><strong>随访评估</strong></a>
+      </nav>
+      <nav id="service-flow-nav" class="service-flow-nav" aria-label="线上线下服务子流程" hidden></nav>
+      <div id="score-design-note" class="score-design-note" hidden><strong>规则草案</strong><span>当前82分为固定Mock；正式健康评分函数、权重与四档界值待确认。</span><a href="architecture-diagrams/score-rules.html" target="_blank" rel="noopener">查看采纳条件与完整公式说明 ↗</a></div>
+      <div id="diagram-frame-wrap" class="diagram-frame-wrap"></div>
+      <noscript>请启用JavaScript，或<a href="architecture-diagrams/system-architecture.html">直接查看系统架构图</a>。</noscript>
+    </main>
+  </div>
+  <!-- The standalone navigation also runs when this page opens as a local file. -->
+  <script defer src="architecture-navigation.mjs?v=20261116-linked-maps"></script>
+</body>
+</html>

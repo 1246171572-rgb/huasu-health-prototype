@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>标准方案</title>
+  <link rel="stylesheet" href="../../patient-20261027/vendor/vant.css">
+  <link rel="stylesheet" href="../patient-mine-member/styles.css?v=20261126-mine">
+  <style>
+    [v-cloak] { display: none; }
+    .standard-outline .preview-header h1 { font-size: 20px; }
+    .standard-outline .preview-content { display: grid; align-content: start; gap: 14px; }
+    .standard-outline .card h2 { margin: 0; }
+    .paired-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .paired-cards .card { display: flex; align-items: center; gap: 9px; min-height: 64px; text-align: left; }
+    .paired-cards .van-icon { font-size: 20px; color: var(--muted); }
+    .plan-cards .card { font-weight: 650; }
+    .plan-cards .van-icon:last-child { margin-inline-start: auto; font-size: 14px; }
+    .standard-outline .care-outline h2 { margin-bottom: 12px; }
+    .dimension-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .dimension-entry.van-button { min-width: 0; min-height: 58px; height: auto; padding: 8px 10px; border-radius: 10px; border-color: var(--line); background: var(--canvas); font-size: 16px; }
+    .dimension-entry .van-button__content { justify-content: flex-start; }
+    .dimension-entry .van-button__text { display: flex; align-items: center; gap: 8px; line-height: 1.35; text-align: left; }
+    .dimension-entry .van-icon { font-size: 18px; color: var(--muted); }
+    .plan-outline-sheet.van-popup--bottom { width: min(100%, 460px); left: 50%; translate: -50% 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); }
+    .plan-outline-sheet h2 { margin: 0 40px 10px 0; }
+  </style>
+</head>
+<body>
+  <div id="app" class="preview-shell standard-outline" v-cloak>
+    <header class="preview-header">
+      <van-nav-bar><template #title><h1>标准方案</h1></template></van-nav-bar>
+    </header>
+
+    <main class="preview-content">
+      <div class="paired-cards">
+        <section class="card"><van-icon name="contact-o"></van-icon><h2>基本资料</h2></section>
+        <section class="card"><van-icon name="records-o"></van-icon><h2>健康病史</h2></section>
+      </div>
+
+      <section class="card care-outline" aria-labelledby="care-title">
+        <h2 id="care-title">方案内容</h2>
+        <div class="dimension-grid">
+          <van-button v-for="section in dimensions" :key="section.title" class="dimension-entry" @click="openPreview(section)">
+            <van-icon :name="section.icon" aria-hidden="true"></van-icon><span>{{section.label || section.title}}</span>
+          </van-button>
+        </div>
+      </section>
+
+      <div class="paired-cards plan-cards">
+        <button v-for="plan in plans" :key="plan.title" type="button" class="card" @click="openPreview(plan)">
+          <van-icon :name="plan.icon" aria-hidden="true"></van-icon><span>{{plan.title}}</span><van-icon name="arrow" aria-hidden="true"></van-icon>
+        </button>
+      </div>
+
+      <van-popup v-model:show="showPreview" position="bottom" round closeable class="plan-outline-sheet" :aria-label="selectedPreview?.title">
+        <template v-if="selectedPreview">
+          <h2>{{selectedPreview.title}}</h2>
+          <van-cell v-for="item in selectedPreview.items" :key="item" :title="item"></van-cell>
+        </template>
+      </van-popup>
+    </main>
+  </div>
+
+  <script src="../../patient-20261027/vendor/vue.global.prod.mjs"></script>
+  <script src="../../patient-20261027/vendor/vant.min.mjs"></script>
+  <script>
+    const dimensions = [
+      { title: '风险等级与管理安排', label: '风险等级', icon: 'shield-o', items: ['风险等级', '管理安排'] },
+      { title: '生活干预', icon: 'flower-o', items: ['饮食干预', '睡眠干预'] },
+      { title: '运动干预', icon: 'guide-o', items: ['舒筋活络'] },
+      { title: '心理支持', icon: 'like-o', items: ['情绪管理', '情感支持'] },
+      { title: '非医疗调理', icon: 'hot-o', items: ['非医疗养生活动', '服务组合'] },
+      { title: '用药提醒', icon: 'clock-o', items: ['已有用药安排'] },
+      { title: '健康教育', icon: 'newspaper-o', items: ['健康知识与技能'] },
+      { title: '持续监测', icon: 'chart-trending-o', items: ['指标采集'] },
+      { title: '阶段评估', icon: 'records-o', items: ['饮食', '运动', '睡眠', '情绪', '情感'] },
+      { title: '健康评估', icon: 'bar-chart-o', items: ['报告总分', '评估报告'] },
+    ];
+    const plans = [
+      { title: '执行计划', icon: 'todo-list-o', items: ['每日干预安排', '指标记录'] },
+      { title: '随访计划', icon: 'calendar-o', items: ['随访安排', '随访问询'] },
+    ];
+    Vue.createApp({
+      setup() {
+        const selectedPreview = Vue.ref(null);
+        const showPreview = Vue.ref(false);
+        function openPreview(entry) {
+          selectedPreview.value = entry;
+          showPreview.value = true;
+        }
+        return { dimensions, plans, selectedPreview, showPreview, openPreview };
+      },
+    }).use(vant).mount('#app');
+  </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+.pp-health-overview-section {
+  margin: 0 0 16px;
+}
+.pp-health-overview-card {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  padding: 16px 18px 0;
+  border: 1px solid #277862;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 100% 0, #4d9b7a70, transparent 64%), linear-gradient(125deg, #165b4b, #277862);
+  color: #fff;
+  box-shadow: 0 6px 18px #1b65541a;
+  font: inherit;
+  text-align: left;
+}
+.pp-health-overview-card::before {
+  position: absolute;
+  z-index: -1;
+  top: -94px;
+  right: -58px;
+  width: 225px;
+  height: 225px;
+  border: 28px solid #ffffff08;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.pp-health-overview-score-link {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: inherit;
+}
+.pp-health-overview-score-link:focus-visible {
+  outline: 3px solid #277862;
+  outline-offset: 3px;
+}
+.pp-health-overview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+}
+.pp-health-overview-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+.pp-health-overview-arrow {
+  font-size: 22px;
+  color: #e4f3eb;
+}
+.pp-health-overview-body {
+  display: grid;
+  grid-template-columns: minmax(132px, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 124px;
+  padding: 8px 0 5px;
+}
+.pp-health-overview-gauge {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 152px;
+  max-width: 100%;
+  aspect-ratio: 200 / 112;
+  container-type: inline-size;
+}
+.pp-health-overview-arc {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pp-health-overview-track,
+.pp-health-overview-fill {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.pp-health-overview-track {
+  stroke: #ffffff28;
+}
+.pp-health-overview-fill {
+  stroke: #c0f0d3;
+}
+.pp-health-overview-score {
+  position: absolute;
+  inset: auto 0 6px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pp-health-overview-number {
+  font-size: var(--patient-value-size, 32px);
+  font-size: min(var(--patient-value-size, 32px), 21cqi);
+  font-weight: 650;
+  line-height: 1;
+}
+.pp-health-overview-total {
+  font-size: var(--patient-text-assist, 16px);
+  line-height: 1.4;
+  color: #e4f3eb;
+}
+.pp-health-overview-pending {
+  position: absolute;
+  inset: auto 0 10px;
+  text-align: center;
+  font-size: var(--patient-text-assist, 16px);
+  font-weight: 600;
+  line-height: 24px;
+}
+.pp-health-overview-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+.pp-health-overview-comparison {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 0;
+}
+.pp-health-overview-comparison-label {
+  color: #e4f3eb;
+  font-size: 18px;
+  line-height: 28px;
+}
+.pp-health-overview-change {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  font-variant-numeric: tabular-nums;
+}
+.pp-health-overview-status.van-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  white-space: normal;
+}
+.pp-health-overview-status-icon {
+  flex-shrink: 0;
+  font-size: 20px;
+}
+.pp-health-overview-empty {
+  color: #e4f3eb;
+  font-size: 18px;
+  line-height: 28px;
+}
+.pp-health-overview-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 47px;
+  margin: 0 -18px;
+  padding: 9px 18px;
+  border-top: 1px solid #ffffff1f;
+  background: #ffffff09;
+  color: #e4f3eb;
+}
+.pp-health-overview-date-icon {
+  flex-shrink: 0;
+  font-size: 20px;
+}
+.pp-health-overview-date {
+  font-size: 18px;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+}
+.pp-health-overview-report.van-button {
+  flex: none;
+  margin-left: auto;
+  min-height: 44px;
+  font-size: var(--van-font-size-md);
+}
+@media (max-width: 359px) {
+  .pp-health-overview-card { padding-right: 14px; padding-left: 14px; }
+  .pp-health-overview-body { gap: 8px; grid-template-columns: minmax(120px, 1fr) minmax(0, 1fr); }
+  .pp-health-overview-footer { margin-right: -14px; margin-left: -14px; padding-right: 14px; padding-left: 14px; }
+}

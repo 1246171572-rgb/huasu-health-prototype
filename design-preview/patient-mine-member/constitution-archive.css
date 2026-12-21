@@ -1,0 +1,16 @@
+.ca-tongue-intro { margin-bottom: 14px; color: var(--muted); }
+.ca-primary { display: block; font-size: 24px; line-height: 1.35; }
+.ca-meta { display: block; margin-top: 4px; color: var(--muted); font-size: 16px; overflow-wrap: anywhere; }
+.ca-history > summary { align-content: center; min-height: 44px; font-weight: 600; cursor: pointer; }
+.ca-history .van-cell__title, .ca-result-detail .van-cell__value, .ca-report-body { overflow-wrap: anywhere; }
+.ca-sheet { width: min(100%, 460px); max-height: 85dvh; left: 50%; translate: -50% 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom)); }
+.ca-sheet > h2 { padding-right: 36px; }
+.ca-sheet input[type=file] { width: 100%; min-width: 0; font-size: 16px; }
+.ca-secondary > summary { min-height: 44px; padding-block: 8px; }
+.ca-secondary > summary > span { color: var(--muted); font-size: 16px; }
+.ca-secondary .van-checkbox { min-height: 44px; }
+.ca-sheet-actions { margin-top: 4px; }
+.ca-report-original { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--fine-line); }
+.ca-report-original iframe, .ca-report-original img { width: 100%; max-height: 62dvh; border: 0; object-fit: contain; }
+.ca-report-original iframe { height: 62dvh; }
+.ca-report-body { white-space: pre-line; }
